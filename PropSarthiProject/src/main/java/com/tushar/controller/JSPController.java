@@ -10,5 +10,8 @@ public class JSPController {
 	  public String getLogin() {
 	    return "adminLogin";
 	  }
-
+	 
 }
+	 
+
+
