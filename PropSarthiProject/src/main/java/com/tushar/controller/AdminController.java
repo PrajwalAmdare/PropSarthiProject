@@ -1,0 +1,113 @@
+package com.tushar.controller;
+
+import java.util.Date;
+import java.util.List;
+
+import javax.servlet.http.HttpServletRequest;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.tushar.DTOs.ApiResponse;
+import com.tushar.Model.Admin;
+import com.tushar.enumClasses.IsActive;
+import com.tushar.util.UrlUtils;
+
+@RestController
+@CrossOrigin(origins = "*",allowedHeaders = "*")
+@RequestMapping("/api/Admin")
+public class AdminController  extends BaseControler{
+
+	@PostMapping("/SendOTP")
+	public ResponseEntity<ApiResponse<String>> sendOTPAPI(@RequestParam("MobileNo") String mobileNo) {
+	    try {
+	        Admin user = adminRepo.findByMobile(mobileNo);
+	        if (user == null) {
+	            user = new Admin();
+	            user.setMobile(mobileNo);
+	            user.setCreateAt(new Date());
+	            user.setIsActive(IsActive.Y); 
+	            adminRepo.save(user);
+	            user.setAdminId("PMA" + user.getId());
+	        }
+	        String otp = otpService.generateAndSendOtp(mobileNo);
+	        if (otp != null) {
+	            user.setLetestOtp(otp);
+	            adminRepo.save(user); 
+	            String message = (user.getAdminId() == null) 
+	                             ? "OTP sent successfully to existing Admin" 
+	                             : "New Admin created and OTP sent successfully";
+	            return ResponseEntity.ok(new ApiResponse<>(true, message, mobileNo));
+	        } else {
+	            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                    .body(new ApiResponse<>(false, "OTP sending failed", mobileNo));
+	        }
+	    } catch (Exception e) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                .body(new ApiResponse<>(false, "Unexpected error: " + e.getMessage(), mobileNo));
+	    }
+	}
+
+
+	 
+	
+	@PostMapping("/VerifyOTPandLogin")
+	public ResponseEntity<ApiResponse<Admin>> verifyOTPAndLogin(HttpServletRequest req,
+	        @RequestParam("MobileNo") String mobileNo,
+	        @RequestParam String otp) {
+
+	    try {
+	    	
+	    	String basePath = UrlUtils.getBaseImagePath(req);
+	    	System.out.println(mobileNo);
+	        Admin admin = adminRepo.findByMobile(mobileNo);
+	        if (admin == null || !otp.equals(admin.getLetestOtp())) {
+	            return ResponseEntity.ok(new ApiResponse<>(false, "OTP Verify Failed", null));
+	        }
+
+	        return ResponseEntity.ok(new ApiResponse<>(true, "OTP verified", admin));
+
+	    } catch (Exception e) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                .body(new ApiResponse<>(false, "Error verifying OTP: " + e.getMessage(), null));
+	    }
+	}
+
+
+
+    @PostMapping("/Login/Email")
+    public ResponseEntity<ApiResponse<Admin>> loginByEmail(@RequestParam String email,
+                                                           @RequestParam String password) {
+        try {
+            Admin a = adminRepo.findByEmail(email);
+            if (a != null && a.getPassword().equals(password)) {
+                return ResponseEntity.ok(new ApiResponse<>(true, "Login Success", a));
+            } else {
+                return ResponseEntity.ok(new ApiResponse<>(false, "Invalid Username or Password", null));
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ApiResponse<>(false, "Login Error: " + e.getMessage(), null));
+        }
+    }
+    
+    @GetMapping("/AllUser")
+	public ResponseEntity<ApiResponse<List<Admin>>> AllUser(HttpServletRequest req) {
+		try {
+		//	String basePath = req.getRequestURL().toString().split("/api/Admin/AllUser")[0] + "/images";
+			List<Admin> admins = adminRepo.findAllByOrderByIdDesc();
+
+			return ResponseEntity.ok(new ApiResponse<>(true, "Success", admins));
+		} catch (Exception e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
+		}
+	}
+
+}
