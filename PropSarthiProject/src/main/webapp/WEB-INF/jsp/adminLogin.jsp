@@ -189,6 +189,7 @@
     </style>
   </head>
   <body>
+  
     <div class="container">
       <div class="left-section">
         <div class="text">
@@ -207,7 +208,7 @@
         <div class="form-group">
           <input
             type="number"
-            placeholder="Your Mobile No."
+            placeholder="Entre Your Register Mobile No."
             value=""
             maxlength="10"
           />
@@ -222,7 +223,7 @@
         <button class="login-btn">Login</button>
         <div class="divider">or</div>
         <div class="register-link">
-          Don't have an account? <a href="#">Register</a>
+          Don't have an account? <a href="index">Register</a>
         </div>
       </div>
     </div>

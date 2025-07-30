@@ -11,6 +11,55 @@ public class JSPController {
 	    return "adminLogin";
 	  }
 	 
+
+	 @GetMapping({"/index"})
+	  public String getindex() {
+	    return "index";
+	  }
+
+	 
+	 @GetMapping({"/agent"})
+	  public String agent() {
+	    return "agent";
+	  }
+
+	 
+	 @GetMapping({"/customer"})
+	  public String customer() {
+	    return "customer";
+	  }
+
+	 
+	 @GetMapping({"/customerData"})
+	  public String customerData() {
+	    return "customerData";
+	  }
+
+	 
+	 @GetMapping({"/profile"})
+	  public String profile() {
+	    return "profile";
+	  }
+	 
+	 
+	 @GetMapping({"/property"})
+	  public String property() {
+	    return "property";
+	  }
+
+	 
+	 @GetMapping({"/propertyInquiries"})
+	  public String propertyInquiries() {
+	    return "propertyInquiries";
+	  }
+
+	 
+	 @GetMapping({"/soldProperties"})
+	  public String soldProperties() {
+	    return "soldProperties";
+	  }
+	 
+	
 }
 	 
 

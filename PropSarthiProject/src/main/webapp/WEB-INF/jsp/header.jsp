@@ -21,8 +21,8 @@ pageEncoding="ISO-8859-1"%> -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
     integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
     crossorigin="anonymous"></script>
-  <title>sold Properties</title>
-  <link rel="stylesheet" href="./soldProperties.css" />
+  <title>Header</title>
+  <link rel="stylesheet" href="css/admin.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Jost&display=swap" rel="stylesheet">
 
@@ -36,7 +36,7 @@ pageEncoding="ISO-8859-1"%> -->
 <header id="header" class="header fixed-top d-flex align-items-center">
     <div class="header-left d-flex">
       <a href="/" class="logo d-flex align-items-center">
-        <img src="./logo-b.png" style="width: 40px; height: 40px;" />
+        <img src="upload/logo-b.png" style="width: 40px; height: 40px;" />
         <span class="ml-1" style="color: #8C57FF; font-weight: 600; font-size: 20px;">MATERIO</span>
       </a>
       <i class="bi bi-list toggle-sidebar-btn"></i>
@@ -50,7 +50,7 @@ pageEncoding="ISO-8859-1"%> -->
           <p style="margin-bottom: 0px;font-family: Jost;">Admin</p>
         </div>
         <div class="profile-head-img">
-          <img src="profiledemo.webp" alt="" width="60px" height="60px">
+          <img src="upload/profiledemo.webp" alt="" width="60px" height="60px">
         </div>
         </div>
       </div>
