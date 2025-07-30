@@ -37,7 +37,7 @@ pageEncoding="ISO-8859-1"%> -->
     <div class="header-left d-flex">
       <a href="/" class="logo d-flex align-items-center">
         <img src="upload/logo-b.png" style="width: 40px; height: 40px;" />
-        <span class="ml-1" style="color: #8C57FF; font-weight: 600; font-size: 20px;">MATERIO</span>
+        <span class="ml-1" style="color: #8C57FF; font-weight: 600; font-size: 20px;">PROPSARTHI</span>
       </a>
       <i class="bi bi-list toggle-sidebar-btn"></i>
     </div>

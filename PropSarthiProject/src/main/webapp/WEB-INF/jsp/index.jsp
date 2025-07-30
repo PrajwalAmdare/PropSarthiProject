@@ -54,7 +54,7 @@ pageEncoding="ISO-8859-1"%> -->
             <div class="col-xxl-4 col-lg-4">
               <div class="card info-card sales-card">
                 <div class="card-body">
-                  <h5 class="card-title" style="font-family: Jost;">Congratulations John! 🎉</h5>
+                  <h5 class="card-title" style="font-family: Jost;">Congratulations John!</h5>
                   <p style="font-size: 15px; color: gray; margin: 0;">Best seller of the month</p>
 
                   <div class="d-flex align-items-center justify-content-between mt-3" style="gap: 0.6rem">
@@ -68,7 +68,7 @@ pageEncoding="ISO-8859-1"%> -->
                         Sales</button>
                     </div>
                     <div>
-                      <img src="./trophy.png" alt="Trophy" class="img-fluid"
+                      <img src="upload/trophy.png" alt="Trophy" class="img-fluid"
                         style="object-fit: contain; width: 90px; height: 90px;" />
                     </div>
                   </div>
@@ -84,7 +84,7 @@ pageEncoding="ISO-8859-1"%> -->
                   <div class="row mt-5">
                     <div class="col-xxl-3 col-lg-3 col-6 col-md-3 d-flex align-items-center" style="gap: 0.6rem;">
                       <div class="smallcards" style="background-color: #7E4EE5;">
-                        <img src="./home.png" style="width: 100%; height: 100%; object-fit: cover;" />
+                        <img src="upload/home.png" style="width: 100%; height: 100%; object-fit: cover;" />
                       </div>
                       <div>
                         <p style="font-size: 13px; margin: 0; font-weight: 500;">Total Properties</p>
@@ -94,7 +94,7 @@ pageEncoding="ISO-8859-1"%> -->
 
                     <div class="col-xxl-3 col-lg-3 col-6 col-md-3 d-flex align-items-center" style="gap: 0.6rem;">
                       <div class="smallcards" style="background-color: #56CA00;">
-                        <img src="./conversation.png" style="width: 100%; height: 100%; object-fit: cover;" />
+                        <img src="upload/conversation.png" style="width: 100%; height: 100%; object-fit: cover;" />
                       </div>
                       <div>
                         <p style="font-size: 13px; margin: 0; font-weight: 500;">Total Inquiries</p>
@@ -104,7 +104,7 @@ pageEncoding="ISO-8859-1"%> -->
 
                     <div class="col-xxl-3 col-lg-3 col-6 col-md-3 d-flex align-items-center" style="gap: 0.6rem;">
                       <div class="smallcards" style="background-color: #FFB400;">
-                        <img src="./businessman.png" style="width: 100%; height: 100%; object-fit: cover;" />
+                        <img src="upload/businessman.png" style="width: 100%; height: 100%; object-fit: cover;" />
                       </div>
                       <div>
                         <p style="font-size: 13px; margin: 0; font-weight: 500;">Total Agents</p>
@@ -114,7 +114,7 @@ pageEncoding="ISO-8859-1"%> -->
 
                     <div class="col-xxl-3 col-lg-3 col-6 col-md-3 d-flex align-items-center" style="gap: 0.6rem;">
                       <div class="smallcards" style="background-color: #16B1FF;">
-                        <img src="./out-of-stock.png" style="width: 100%; height: 100%; object-fit: cover;" />
+                        <img src="upload/out-of-stock.png" style="width: 100%; height: 100%; object-fit: cover;" />
                       </div>
                       <div>
                         <p style="font-size: 13px; margin: 0; font-weight: 500;">Sold Out</p>
@@ -132,7 +132,7 @@ pageEncoding="ISO-8859-1"%> -->
 
         <div class="card-container">
           <div class="card1">
-            <img src="AdobeStock_581997651_Preview.jpeg" alt="City Image" class="card-image">
+            <img src="upload/AdobeStock_581997651_Preview.jpeg" alt="City Image" class="card-image">
           </div>
         <div class="stats-card">
         <div class="card-header">
@@ -193,7 +193,7 @@ pageEncoding="ISO-8859-1"%> -->
         </div>
         <div class="right-section">
           <div class="mapbox">
-          <img src="OJO4YQ0.jpg" alt="Map" />
+          <img src="upload/OJO4YQ0.jpg" alt="Map" />
         </div>
         </div>
       </div>
@@ -202,7 +202,7 @@ pageEncoding="ISO-8859-1"%> -->
       
    </div>
   </main>
-  <script src="./adminscript.js"></script>
+  <script src="js/adminscript.js"></script>
 
   <script>
   function showTab(tab) {

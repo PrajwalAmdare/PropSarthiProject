@@ -72,149 +72,6 @@ pageEncoding="ISO-8859-1"%> -->
           
     </div>
   </div>
-
-        <!-- <div class="bottom-card">
-          <div class="table-wrapper">
-            <table>
-              <thead>
-                <div class="table-header">
-              <tr>
-                <th>Sr no.</th>
-                <th>Property Name</th>
-                <th>Date</th>
-                <th>Price Range</th>
-                <th>Status</th>
-                <th>Locaton</th>
-                <th>BHK size</th>
-                <th>Action</th>
-              </tr>
-              </div>
-            </thead>
-            <tbody>
-            <tr>
-              <td>1.</td>
-              <td>Ashirwad Apartments</td>
-              <td>2025-07-10</td>
-              <td>60-90 lacs</td>
-              <td>Assigned</td>
-              <td>3 BHK</td>
-              <td>Mumbai</td>
-              <td><div class="icon-box">
-                <i class="fa-regular fa-pen-to-square"></i>
-                <i class="fa-solid fa-trash"></i>
-              </div></td>
-            </tr>
-            <tr>
-              <td>2.</td>
-              <td>Ashirwad Apartments</td>
-              <td>2025-07-10</td>
-              <td>60-90 lacs</td>
-              <td>Assigned</td>
-              <td>3 BHK</td>
-              <td>Mumbai</td>
-              <td>
-                <div class="icon-box">
-                  <i class="fa-regular fa-pen-to-square"></i>
-                  <i class="fa-solid fa-trash"></i>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td>3.</td>
-              <td>Ashirwad Apartments</td>
-              <td>2025-07-10</td>
-              <td>60-90 lacs</td>
-              <td>Assgined</td>
-              <td>3 BHK</td>
-              <td>Mumbai</td>
-              <td>
-                <div class="icon-box">
-                  <i class="fa-regular fa-pen-to-square"></i>
-                  <i class="fa-solid fa-trash"></i>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td>4.</td>
-              <td>Ashirwad Apartments</td>
-              <td>2025-07-10</td>
-              <td>60-90 lacs</td>
-              <td>Not Assigned</td>
-              <td>3 BHK</td>
-              <td>Mumbai</td>
-              <td>
-                <div class="icon-box">
-                <i class="fa-regular fa-pen-to-square"></i>
-                <i class="fa-solid fa-trash"></i>
-              </div>
-              </td>
-            </tr>
-            <tr>
-              <td>5.</td>
-              <td>Ashirwad Apartments</td>
-              <td>2025-07-10</td>
-              <td>60-90 lacs</td>
-              <td>Assigned</td>
-              <td>3 BHK</td>
-              <td>Mumbai</td>
-              <td>
-                <div class="icon-box">
-                <i class="fa-regular fa-pen-to-square"></i>
-                <i class="fa-solid fa-trash"></i>
-              </div>
-              </td>
-            </tr>
-            <tr>
-              <td>6.</td>
-              <td>Ashirwad Apartments</td>
-              <td>2025-07-10</td>
-              <td>60-90 lacs</td>
-              <td>Assigned</td>
-              <td>3 BHK</td>
-              <td>Mumbai</td>
-              <td>
-                <div class="icon-box">
-                <i class="fa-regular fa-pen-to-square"></i>
-                <i class="fa-solid fa-trash"></i>
-              </div>
-              </td>
-            </tr>
-            <tr>
-              <td>7.</td>
-              <td>Ashirwad Apartments</td>
-              <td>2025-07-10</td>
-              <td>60-90 lacs</td>
-              <td>Assigned</td>
-              <td>3 BHK</td>
-              <td>Mumbai</td>
-              <td>
-                <div class="icon-box">
-                <i class="fa-regular fa-pen-to-square"></i>
-                <i class="fa-solid fa-trash"></i>
-              </div>
-              </td>
-            </tr>
-            <tr>
-              <td>8.</td>
-              <td>Ashirwad Apartments</td>
-              <td>2025-07-10</td>
-              <td>60-90 lacs</td>
-              <td>Assigned</td>
-              <td>3 BHK</td>
-              <td>Mumbai</td>
-              <td>
-                <div class="icon-box">
-                <i class="fa-regular fa-pen-to-square"></i>
-                <i class="fa-solid fa-trash"></i>
-              </div>
-              </td>
-            </tr>
-            
-            </tbody>
-            </table>
-          </div>
-        </div> -->
-
         <div class="main-container">
           <div class="section-header">
               <select class="location-select">
@@ -251,7 +108,7 @@ pageEncoding="ISO-8859-1"%> -->
               <div class="card-container">
               <div class="custom-card">
           <div class="card-image">
-              <img src="apartments.jpeg" alt="Card Image">
+              <img src="upload/apartments.jpeg" alt="Card Image">
           </div>
           <div class="card-text">
              <div class="card-text-head">
@@ -265,7 +122,7 @@ pageEncoding="ISO-8859-1"%> -->
               <p></p>
               </div>
                <div class="button-box">
-                <button><a href="propertyInquiries.html">View Details</a></button>
+                <button><a href="propertyInquiries">View Details</a></button>
                </div>
               </div>
           </div>

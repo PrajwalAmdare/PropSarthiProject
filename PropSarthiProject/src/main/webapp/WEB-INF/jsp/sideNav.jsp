@@ -78,6 +78,11 @@ pageEncoding="ISO-8859-1"%> -->
 				style="display: block"> <i class="fa-solid fa-users"></i> <span
 					style="font-family: 'Jost', sans-serif">Customers</span>
 			</a></li>
+			
+			<li class="nav-item"><a href="propertyInquiries" class="nav-link"
+				style="display: block"> <i class="fa-solid fa-circle-user"></i>
+					<span style="font-family: 'Jost', sans-serif">Inquiry</span>
+			</a></li>
 
 			<li class="nav-item"><a href="profile" class="nav-link"
 				style="display: block"> <i class="fa-solid fa-circle-user"></i>
