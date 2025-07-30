@@ -22,7 +22,8 @@ pageEncoding="ISO-8859-1"%> -->
     integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
     crossorigin="anonymous"></script>
   <title>Property Enquiry</title>
-  <link rel="stylesheet" href="./customerdata.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+   <link rel="stylesheet" href="css/property.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Jost&display=swap" rel="stylesheet">
 
@@ -30,84 +31,8 @@ pageEncoding="ISO-8859-1"%> -->
 
 
 <body>
-  <aside id="sidebar" class="sidebar">
-
-    <ul class="sidebar-nav" id="sidebar-nav">
-      <li class="nav-item">
-        <a href="index.html" class="nav-link" style="display: block">
-          <i class="fa-solid fa-house"></i>
-          <span style="font-family: 'Jost', sans-serif">Dashboards</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link collapsed" href="#components-nav" data-toggle="collapse">
-          <div class="d-flex" style="gap: 11px;">
-            <i class="fa-solid fa-building-columns"></i>
-            <span style="font-family: 'Jost', sans-serif">Properties</span>
-          </div>
-          <i class="fa-solid fa-caret-down"></i>
-        </a>
-
-        <ul id="components-nav" class="nav-content collapse" style="list-style-type: none;">
-          <li>
-            <a href="property.html">
-              <i class="fa-solid fa-building-circle-check"></i>
-              <span style="font-family: 'Jost'">View Properties</span>
-            </a>
-          </li>
-          <li>
-            <a href="soldProperties.html">
-              <i class="fa-solid fa-building-circle-check"></i>
-              <span style="font-family: 'Jost'">Sold Properties</span>
-            </a>
-          </li>    
-    </ul>
-    
-
-    <li class="nav-item">
-      <a href="agent.html" class="nav-link" style="display: block">
-        <i class="fa-solid fa-user-tie"></i>
-        <span style="font-family: 'Jost'">Agent</span>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a href="customer.html" class="nav-link" style="display: block">
-        <i class="fa-solid fa-users"></i>
-        <span style="font-family: 'Jost'">Customers</span>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a href="profile.html" class="nav-link" style="display: block">
-        <i class="fa-solid fa-circle-user"></i>
-        <span style="font-family: 'Jost', sans-serif">Profile</span>
-      </a>
-    </li>
-  </aside>
-  <header id="header" class="header fixed-top d-flex align-items-center">
-    <div class="header-left d-flex">
-      <a href="/" class="logo d-flex align-items-center">
-        <img src="./logo-b.png" style="width: 40px; height: 40px;" />
-        <span class="ml-1" style="color: #8C57FF; font-weight: 600; font-size: 20px;">MATERIO</span>
-      </a>
-      <i class="bi bi-list toggle-sidebar-btn"></i>
-    </div>
-    <div class="header-right">
-      <div class="d-flex align-items-center">
-        <i class="fa-solid fa-bell toggle-sidebar-btn"></i>
-        <div class="profile-head d-flex" style="gap:20px">
-          <div style="margin-top: 5px;">
-          <h4 style="margin-bottom: 0px;font-family: Jost;">John Doe</h4>
-          <p style="margin-bottom: 0px;font-family: Jost;">Admin</p>
-        </div>
-        <div class="profile-head-img">
-          <img src="profiledemo.webp" alt="" width="60px" height="60px">
-        </div>
-        </div>
-      </div>
-    </div>
-  </header>
+ <jsp:include page="sideNav.jsp"></jsp:include>
+	<jsp:include page="header.jsp"></jsp:include>
  <main id="main" class="main">
     <!DOCTYPE html>
 <html lang="en">
