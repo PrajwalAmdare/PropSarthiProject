@@ -11,6 +11,7 @@ public class JSPController {
 	    return "adminLogin";
 	  }
 	 
+
 	 @GetMapping({"/index"})
 	  public String getindex() {
 	    return "index";
@@ -60,3 +61,6 @@ public class JSPController {
 	 
 	
 }
+	 
+
+
