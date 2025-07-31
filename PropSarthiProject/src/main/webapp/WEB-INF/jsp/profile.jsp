@@ -23,7 +23,6 @@ pageEncoding="ISO-8859-1"%> -->
     crossorigin="anonymous"></script>
   <title>Profile</title>
   <link rel="stylesheet" href="css/admin.css" />
-   <link rel="stylesheet" href="css/profile.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Jost&display=swap" rel="stylesheet">
 
@@ -48,7 +47,7 @@ pageEncoding="ISO-8859-1"%> -->
 <div id="edit-section" class="profile-section">
   <div class="edit-profile-content">
     <!-- Profile Image -->
-    <div class="profile-image-wrapper">
+    <div class="profile-image-wrapper"  id="prof-img">
       <img src="https://i.pravatar.cc/150?img=5" alt="Profile" class="profile-image" />
       <button class="edit-icon">
         <i class="fas fa-pen"></i>
@@ -167,6 +166,7 @@ pageEncoding="ISO-8859-1"%> -->
 
     </div>
   </main>
+
   <script src="./profile.js"></script>
 
   <script>

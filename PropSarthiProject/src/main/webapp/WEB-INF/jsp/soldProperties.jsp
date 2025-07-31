@@ -29,9 +29,20 @@ pageEncoding="ISO-8859-1"%> -->
 	src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
 	integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
 	crossorigin="anonymous"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Select2 CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+	rel="stylesheet" />
+
+<!-- Select2 JS -->
+<script
+	src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 <title>sold Properties</title>
 <link rel="stylesheet" href="css/admin.css" />
- <link rel="stylesheet" href="css/soldProperties.css" />
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Jost&display=swap"
@@ -40,6 +51,7 @@ pageEncoding="ISO-8859-1"%> -->
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
+
 </head>
 <body>
 	<jsp:include page="sideNav.jsp"></jsp:include>
@@ -47,20 +59,33 @@ pageEncoding="ISO-8859-1"%> -->
 	<main id="main" class="main">
 		<div class="main-container">
 			<div class="section-header">
-				<select class="location-select">
+				<select class="location-select" id="locationDropdown1"
+					style="width: 100%;">
 					<option value="">Select Location</option>
 					<option value="mumbai">Mumbai</option>
 					<option value="noida">Noida</option>
 					<option value="green-heights">Green Heights</option>
 				</select>
 			</div>
+
+			<div class="section-header">
+				<select class="location-select" id="locationDropdown2"
+					style="width: 100%;">
+					<option value="">Select Location</option>
+					<option value="mumbai">Mumbai</option>
+					<option value="noida">Noida</option>
+					<option value="green-heights">Green Heights</option>
+				</select>
+			</div>
+
+
 		</div>
 
 		<div class="scroll-wrapper">
 			<div class="card-container">
 				<div class="custom-card">
 					<div class="card-image">
-						<img src="apartments.jpeg" alt="Card Image">
+						<img src="upload/apartments.jpeg" alt="Card Image">
 					</div>
 					<div class="card-text">
 						<h2>Green Heights</h2>
@@ -90,7 +115,7 @@ pageEncoding="ISO-8859-1"%> -->
 				<!-- second card -->
 				<div class="custom-card">
 					<div class="card-image">
-						<img src="apartments.jpeg" alt="Card Image">
+						<img src="upload/apartments.jpeg" alt="Card Image">
 					</div>
 					<div class="card-text">
 						<h2>Green Heights</h2>
@@ -121,7 +146,7 @@ pageEncoding="ISO-8859-1"%> -->
 				<!-- third card -->
 				<div class="custom-card">
 					<div class="card-image">
-						<img src="apartments.jpeg" alt="Card Image">
+						<img src="upload/apartments.jpeg" alt="Card Image">
 					</div>
 					<div class="card-text">
 						<h2>Green Heights</h2>
@@ -152,7 +177,7 @@ pageEncoding="ISO-8859-1"%> -->
 
 				<div class="custom-card">
 					<div class="card-image">
-						<img src="apartments.jpeg" alt="Card Image">
+						<img src="upload/apartments.jpeg" alt="Card Image">
 					</div>
 					<div class="card-text">
 						<h2>Green Heights</h2>
@@ -182,7 +207,7 @@ pageEncoding="ISO-8859-1"%> -->
 
 				<div class="custom-card">
 					<div class="card-image">
-						<img src="apartments.jpeg" alt="Card Image">
+						<img src="upload/apartments.jpeg" alt="Card Image">
 					</div>
 					<div class="card-text">
 						<h2>Green Heights</h2>
@@ -212,7 +237,7 @@ pageEncoding="ISO-8859-1"%> -->
 
 				<div class="custom-card">
 					<div class="card-image">
-						<img src="apartments.jpeg" alt="Card Image">
+						<img src="upload/apartments.jpeg" alt="Card Image">
 					</div>
 					<div class="card-text">
 						<h2>Green Heights</h2>
@@ -248,9 +273,31 @@ pageEncoding="ISO-8859-1"%> -->
 
 
 	</main>
+	<!-- Select2 CSS -->
+	<link
+		href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+		rel="stylesheet" />
+
+	<!-- jQuery (required) -->
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+	<!-- Select2 JS -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
 
 	<script src="js/adminscript.js"></script>
+	<script>
+		$(document).ready(function() {
+			$('.location-select').select2({
+				placeholder : "Select Location",
+				allowClear : true
+			});
+		});
+	</script>
+
+
 </body>
+
 
 </html>

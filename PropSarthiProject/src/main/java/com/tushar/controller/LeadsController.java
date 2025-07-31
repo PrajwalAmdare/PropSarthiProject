@@ -138,82 +138,9 @@ public class LeadsController extends BaseControler {
 		return ResponseEntity.ok(response);
 	}
 
-	/*
-	 * @GetMapping("/GetById/{id}") public ResponseEntity<ApiResponse<Lead>>
-	 * getById(@PathVariable String id, HttpServletRequest req) { try { String
-	 * basePath = req.getRequestURL().toString().split("/api/Leads/GetById")[0] +
-	 * "/images";
-	 * 
-	 * Lead Lead = leadsRepo.getById(Long.parseLong(id));
-	 * Lead.setCustomers(customerRepo.getById(Long.parseLong(lead.getCustomerId())))
-	 * ; lead.setPropertySite(propertySiteRepository.getById(Long.parseLong(leads.
-	 * getPropertyId()))); leads.setLeadHistory(leadHistoryRepo.findByLeadId(id));
-	 * 
-	 * // Optionally add basePath in a wrapper class or as part of data if needed
-	 * 
-	 * ApiResponse<Leads> response = new ApiResponse<>(true, "Success", leads);
-	 * return new ResponseEntity<>(response, HttpStatus.OK); } catch (Exception e) {
-	 * ApiResponse<Leads> response = new ApiResponse<>(false, e.getMessage(), null);
-	 * return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR); } }
-	 * 
-	 * @GetMapping("/AllLead") public ResponseEntity<ApiResponse<List<Leads>>>
-	 * allLead() { List<Leads> leadsList = leadsRepo.findAllByOrderByIdDesc();
-	 * ApiResponse<List<Leads>> response = new ApiResponse<>(true, "Success",
-	 * leadsList); return new ResponseEntity<>(response, HttpStatus.OK); }
-	 */
+	
 
-	@GetMapping("/LeadsByCustomer")
-	public ResponseEntity<ApiResponse<Object>> leadsByCustomer(@RequestParam("CustomerId") String customerId) {
-		return ResponseEntity
-				.ok(new ApiResponse<>(true, "Fetched Successfully", leadsRepo.findByCustomerId(customerId)));
-	}
-
-	@GetMapping("/LeadsByProperty")
-	public ResponseEntity<ApiResponse<Object>> leadsByProperty(@RequestParam("PropertyId") String propertyId) {
-		return ResponseEntity
-				.ok(new ApiResponse<>(true, "Fetched Successfully", leadsRepo.findByPropertyId(propertyId)));
-	}
-
-	@GetMapping("/LeadsByAgent")
-	public ResponseEntity<ApiResponse<Object>> leadsByAgent(@RequestParam("AgentId") String agentId) {
-		return ResponseEntity.ok(new ApiResponse<>(true, "Fetched Successfully", leadsRepo.findByAgentId(agentId)));
-	}
-
-	@GetMapping("/LeadsByCustomer/Status")
-	public ResponseEntity<ApiResponse<Object>> leadsByCustomerAndStatus(
-
-			@RequestParam("CustomerId") String customerId,
-
-			@RequestParam String status) {
-		return ResponseEntity.ok(new ApiResponse<>(true, "Fetched Successfully",
-				leadsRepo.findByCustomerIdAndStatus(customerId, LeadStatus.valueOf(status))));
-	}
-
-	@GetMapping("/LeadsByProperty/Status")
-	public ResponseEntity<ApiResponse<Object>> leadsByPropertyAndStatus(
-
-			@RequestParam("PropertyId") String propertyId,
-
-			@RequestParam String status) {
-		return ResponseEntity.ok(new ApiResponse<>(true, "Fetched Successfully",
-				leadsRepo.findByPropertyIdAndStatus(propertyId, LeadStatus.valueOf(status))));
-	}
-
-	@GetMapping("/LeadsByAgent/Status")
-	public ResponseEntity<ApiResponse<Object>> leadsByAgentAndStatus(
-
-			@RequestParam("AgentId") String agentId,
-
-			@RequestParam String status) {
-		return ResponseEntity.ok(new ApiResponse<>(true, "Fetched Successfully",
-				leadsRepo.findByAgentIdAndStatus(agentId, LeadStatus.valueOf(status))));
-	}
-
-	@GetMapping("/Leads/Status")
-	public ResponseEntity<ApiResponse<Object>> leadsByStatus(@RequestParam String status) {
-		return ResponseEntity.ok(
-				new ApiResponse<>(true, "Fetched Successfully", leadsRepo.findByStatus(LeadStatus.valueOf(status))));
-	}
+	
 
 	
 
