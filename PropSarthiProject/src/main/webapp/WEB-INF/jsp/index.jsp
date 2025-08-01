@@ -32,7 +32,7 @@ pageEncoding="ISO-8859-1"%> -->
 <body>
   <jsp:include page="sideNav.jsp"></jsp:include>
 	<jsp:include page="header.jsp"></jsp:include>
-  <main id="main" class="main">
+   <main id="main" class="main">
     <!-- <div class="pagetitle">
       <h1>Dashboard</h1>
       <nav>
@@ -54,7 +54,7 @@ pageEncoding="ISO-8859-1"%> -->
             <div class="col-xxl-4 col-lg-4">
               <div class="card info-card sales-card">
                 <div class="card-body">
-                  <h5 class="card-title" style="font-family: Jost;">Congratulations John!</h5>
+                  <h5 class="card-title" style="font-family: Jost;">Congratulations John! 🎉</h5>
                   <p style="font-size: 15px; color: gray; margin: 0;">Best seller of the month</p>
 
                   <div class="d-flex align-items-center justify-content-between mt-3" style="gap: 0.6rem">
@@ -130,7 +130,7 @@ pageEncoding="ISO-8859-1"%> -->
         </div>
       </div>
 
-        <div class="card-container">
+        <div class="card-container-dashboard">
           <div class="card1">
             <img src="upload/AdobeStock_581997651_Preview.jpeg" alt="City Image" class="card-image">
           </div>
@@ -154,8 +154,8 @@ pageEncoding="ISO-8859-1"%> -->
 
         </div>
 
-        <div class="bottom-card">
-        <div class="left-section">
+        <div class="bottom-card-index">
+        <div class="left-section-index">
           <h3 style="font-family: Jost;">Property Map Location</h3>
             <div class="location">
             <span>Nagpur <span class="light">500</span></span>
@@ -191,7 +191,7 @@ pageEncoding="ISO-8859-1"%> -->
 
           <!-- right section  -->
         </div>
-        <div class="right-section">
+        <div class="right-section-index">
           <div class="mapbox">
           <img src="upload/OJO4YQ0.jpg" alt="Map" />
         </div>
@@ -202,6 +202,7 @@ pageEncoding="ISO-8859-1"%> -->
       
    </div>
   </main>
+
   <script src="js/adminscript.js"></script>
 
   <script>

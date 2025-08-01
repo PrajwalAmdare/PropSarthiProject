@@ -23,7 +23,6 @@ pageEncoding="ISO-8859-1"%> -->
     crossorigin="anonymous"></script>
   <title>Customer Data</title>
    <link rel="stylesheet" href="css/admin.css" />
-  <link rel="stylesheet" href="css/customerdata.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Jost&display=swap" rel="stylesheet">
 
