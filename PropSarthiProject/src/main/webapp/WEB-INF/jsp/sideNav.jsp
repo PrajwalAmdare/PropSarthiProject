@@ -69,6 +69,24 @@ pageEncoding="ISO-8859-1"%> -->
 							style="font-family: 'Jost', sans-serif">Sold Properties</span>
 					</a></li>
 				</ul>
+			<li class="nav-item"><a class="nav-link collapsed"
+				href="#area-master-nav" data-toggle="collapse">
+					<div class="d-flex" style="gap: 11px;">
+						<i class="fa-solid fa-map-location-dot"></i> <span
+							style="font-family: 'Jost', sans-serif">Area Master</span>
+					</div> <i class="fa-solid fa-caret-down"></i>
+			</a>
+
+				<ul id="area-master-nav" class="nav-content collapse"
+					style="list-style-type: none;">
+					<li><a href="addArea"> <i class="fa-solid fa-plus"></i> <span
+							style="font-family: 'Jost'">Approval Pending Area Master</span>
+					</a></li>
+					<li><a href="areaMaster"> <i class="fa-solid fa-map-pin"></i>
+							<span style="font-family: 'Jost'">Joined Areas</span>
+					</a></li>
+				</ul></li>
+
 			<li class="nav-item"><a href="agent" class="nav-link"
 				style="display: block"> <i class="fa-solid fa-user-tie"></i> <span
 					style="font-family: 'Jost', sans-serif">Agent</span>
@@ -78,10 +96,11 @@ pageEncoding="ISO-8859-1"%> -->
 				style="display: block"> <i class="fa-solid fa-users"></i> <span
 					style="font-family: 'Jost', sans-serif">Customers</span>
 			</a></li>
-			
-			<li class="nav-item"><a href="propertyInquiries" class="nav-link"
-				style="display: block"> <i class="fa-solid fa-circle-user"></i>
-					<span style="font-family: 'Jost', sans-serif">Inquiry</span>
+
+			<li class="nav-item"><a href="propertyInquiries"
+				class="nav-link" style="display: block"> <i
+					class="fa-solid fa-circle-user"></i> <span
+					style="font-family: 'Jost', sans-serif">Inquiry</span>
 			</a></li>
 
 			<li class="nav-item"><a href="profile" class="nav-link"

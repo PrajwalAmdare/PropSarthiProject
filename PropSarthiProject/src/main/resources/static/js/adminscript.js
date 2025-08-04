@@ -3,10 +3,12 @@ const handleToggleSidebar = () => {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-	const toggleSidebarBtn = document.querySelector('.toggle-sidebar-btn');
-	if (toggleSidebarBtn) {
-		toggleSidebarBtn.addEventListener('click', handleToggleSidebar);
-	}
+  const toggleSidebarBtn = document.querySelector('.toggle-sidebar-btn');
+  if (toggleSidebarBtn) {
+    toggleSidebarBtn.addEventListener('click', handleToggleSidebar);
+  } else {
+    console.warn("No element found with class 'toggle-sidebar-btn'");
+  }
 });
 
 
@@ -198,4 +200,15 @@ function showTab(tabName) {
     // Show Security content
   }
 }
+document.addEventListener("DOMContentLoaded", function () {
+  const adminId = sessionStorage.getItem("adminId");
+  const mobile = sessionStorage.getItem("mobile");
 
+  // Optional: fallback if session is empty
+  if (adminId && mobile) {
+    document.getElementById("adminName").textContent = adminId;
+    document.getElementById("adminRole").textContent = mobile;
+  }
+});  if (!sessionStorage.getItem("adminId")) {
+    window.location.href = "/"; // Update path if needed
+  }

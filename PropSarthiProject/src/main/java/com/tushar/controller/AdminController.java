@@ -29,21 +29,15 @@ public class AdminController  extends BaseControler{
 	    try {
 	        Admin user = adminRepo.findByMobile(mobileNo);
 	        if (user == null) {
-	            user = new Admin();
-	            user.setMobile(mobileNo);
-	            user.setCreateAt(new Date());
-	            user.setIsActive(IsActive.Y); 
-	            adminRepo.save(user);
-	            user.setAdminId("PMA" + user.getId());
+	            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+	                    .body(new ApiResponse<>(false, "Invalid Mobile number", mobileNo));
 	        }
+
 	        String otp = otpService.generateAndSendOtp(mobileNo);
 	        if (otp != null) {
 	            user.setLetestOtp(otp);
-	            adminRepo.save(user); 
-	            String message = (user.getAdminId() == null) 
-	                             ? "OTP sent successfully to existing Admin" 
-	                             : "New Admin created and OTP sent successfully";
-	            return ResponseEntity.ok(new ApiResponse<>(true, message, mobileNo));
+	            adminRepo.save(user);
+	            return ResponseEntity.ok(new ApiResponse<>(true, "OTP sent successfully", mobileNo));
 	        } else {
 	            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
 	                    .body(new ApiResponse<>(false, "OTP sending failed", mobileNo));
@@ -54,7 +48,6 @@ public class AdminController  extends BaseControler{
 	    }
 	}
 
-
 	 
 	
 	@PostMapping("/VerifyOTPandLogin")
@@ -63,12 +56,18 @@ public class AdminController  extends BaseControler{
 	        @RequestParam String otp) {
 
 	    try {
-	    	
-	    	String basePath = UrlUtils.getBaseImagePath(req);
-	    	System.out.println(mobileNo);
+	        String basePath = UrlUtils.getBaseImagePath(req);
 	        Admin admin = adminRepo.findByMobile(mobileNo);
-	        if (admin == null || !otp.equals(admin.getLetestOtp())) {
-	            return ResponseEntity.ok(new ApiResponse<>(false, "OTP Verify Failed", null));
+
+	        if (admin == null) {
+	            // Explicit rejection if mobile is not registered
+	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+	                    .body(new ApiResponse<>(false, "Mobile number is not registered", null));
+	        }
+
+	        if (!otp.equals(admin.getLetestOtp())) {
+	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+	                    .body(new ApiResponse<>(false, "OTP verification failed", null));
 	        }
 
 	        return ResponseEntity.ok(new ApiResponse<>(true, "OTP verified", admin));

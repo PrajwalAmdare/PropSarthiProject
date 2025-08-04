@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -23,6 +24,7 @@ import com.tushar.DTOs.AddNotesDTO;
 import com.tushar.DTOs.ApiResponse;
 import com.tushar.DTOs.LeadDTO;
 import com.tushar.Model.AddNotes;
+import com.tushar.Model.AddOwnLead;
 import com.tushar.Model.Inquiry;
 import com.tushar.Model.Lead;
 import com.tushar.Model.agentUser;
@@ -99,6 +101,23 @@ public class LeadsController extends BaseControler {
 
 		return ResponseEntity.ok(new ApiResponse<>(true, "Leads fetched successfully", leadDTOs));
 	}
+	
+	@GetMapping("/getLeadsByAreaAdmin")
+	public ResponseEntity<ApiResponse<List<LeadDTO>>> getLeadsByAreaAdmin(@RequestParam String areaAdminId) {
+
+	    List<Lead> leads = leadsRepo.findByAssingBy(areaAdminId);
+
+	    if (leads.isEmpty()) {
+	        return ResponseEntity.ok(new ApiResponse<>(true, "No leads found", Collections.emptyList()));
+	    }
+
+	    List<LeadDTO> leadDTOs = leads.stream()
+	            .map(LeadDTO::fromEntity)
+	            .collect(Collectors.toList());
+
+	    return ResponseEntity.ok(new ApiResponse<>(true, "Leads fetched successfully", leadDTOs));
+	}
+
 
 	@GetMapping("/getLeadsByAgentCpIdAndStatus")
 	public ResponseEntity<ApiResponse<List<LeadDTO>>> getLeadsByAgentCpIdAndStatus(@RequestParam String cpId,
@@ -133,6 +152,24 @@ public class LeadsController extends BaseControler {
 
 		return ResponseEntity.ok(new ApiResponse<>(true, "Leads count fetched by status", responseMap));
 	}
+	
+	@PostMapping("/saveOwnLead")
+    public ResponseEntity<?> saveOwnLead(@RequestBody AddOwnLead lead) {
+        lead.setCreateAt(LocalDateTime.now());
+        lead.setLeadFlag(true);
+        AddOwnLead saved = addOwnLeadRepository.save(lead);
+        return ResponseEntity.ok(new ApiResponse<>(true, "Lead saved", saved));
+    }
+
+    @GetMapping("/getOwnLeadByAgent")
+    public ResponseEntity<List<AddOwnLead>> getByCpId(@RequestParam String cpId) {
+        return ResponseEntity.ok(addOwnLeadRepository.findByAddedByCpId(cpId));
+    }
+
+    @GetMapping("/getOwnLeadByAreaAdmin")
+    public ResponseEntity<List<AddOwnLead>> getByAmId(@RequestParam String amId) {
+        return ResponseEntity.ok(addOwnLeadRepository.findByAddedByAmId(amId));
+    }
 
 	// ✅ 1. Save note by agent for a lead
 	@PostMapping("/{leadId}/saveNotes")
@@ -187,6 +224,64 @@ public class LeadsController extends BaseControler {
 		responseDTO.setLeadId(saved.getLead().getId());
 
 		return ResponseEntity.ok(new ApiResponse<>(true, "Note saved successfully", responseDTO));
+	}
+	
+	@GetMapping("/notes/by-lead/{leadId}")
+	public ResponseEntity<ApiResponse<List<AddNotesDTO>>> getNotesByLeadId(@PathVariable Long leadId) {
+	    List<AddNotes> notes = addNotesRepo.findByLead_IdAndStatus(leadId, IsActive.Y); // optional: filter active
+
+	    if (notes.isEmpty()) {
+	        return ResponseEntity.ok(new ApiResponse<>(true, "No notes found for leadId: " + leadId, Collections.emptyList()));
+	    }
+
+	    List<AddNotesDTO> noteDTOs = notes.stream()
+	            .map(note -> {
+	                AddNotesDTO dto = new AddNotesDTO();
+	                dto.setLeadId(note.getLead().getId());
+	                dto.setVisitType(note.getVisitType());
+	                dto.setTitle(note.getTitle());
+	                dto.setRemark(note.getRemark());
+	                dto.setDate(note.getDate());
+	                dto.setTime(note.getTime());
+	                return dto;
+	            })
+	            .collect(Collectors.toList());
+
+	    return ResponseEntity.ok(new ApiResponse<>(true, "Notes fetched successfully", noteDTOs));
+	}
+
+
+	@GetMapping("/notes/by-lead-and-visit")
+	public ResponseEntity<ApiResponse<List<AddNotesDTO>>> getNotesByLeadIdAndVisitType(
+	        @RequestParam Long leadId,
+	        @RequestParam(required = false) String visitType) {
+
+	    List<AddNotes> notes;
+
+	    if (visitType != null && !visitType.trim().isEmpty()) {
+	        notes = addNotesRepo.findByLead_IdAndVisitTypeIgnoreCaseAndStatus(leadId, visitType.trim(), IsActive.Y);
+	    } else {
+	        notes = addNotesRepo.findByLead_IdAndStatus(leadId, IsActive.Y);
+	    }
+
+	    if (notes.isEmpty()) {
+	        return ResponseEntity.ok(new ApiResponse<>(true, "No notes found", Collections.emptyList()));
+	    }
+
+	    List<AddNotesDTO> dtoList = notes.stream()
+	            .map(note -> {
+	                AddNotesDTO dto = new AddNotesDTO();
+	                dto.setLeadId(note.getLead().getId());
+	                dto.setVisitType(note.getVisitType());
+	                dto.setTitle(note.getTitle());
+	                dto.setRemark(note.getRemark());
+	                dto.setDate(note.getDate());
+	                dto.setTime(note.getTime());
+	                return dto;
+	            })
+	            .collect(Collectors.toList());
+
+	    return ResponseEntity.ok(new ApiResponse<>(true, "Notes fetched successfully", dtoList));
 	}
 
 }

@@ -16,5 +16,5 @@ public interface LeadsRepo extends JpaRepository<Lead, Long>{
 
 	List<Lead> findByAssignedAgent_CpId(String cpId);
 	List<Lead> findByAssingByAndStatus(String assingBy, LeadStatus status);
-
+	List<Lead> findByAssingBy(String assingBy);
 }

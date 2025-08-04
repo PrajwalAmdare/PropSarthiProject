@@ -61,25 +61,22 @@ public class CustomerController extends BaseControler {
 	}
 
 	@PostMapping("/verifyOtpForRegistration")
-	public ResponseEntity<ApiResponse<String>> verifyOtp(@RequestParam String MobileNo,
-	                                                     @RequestParam String otp) {
-	    try {
-	        boolean isVerified = otpService.verifyOtp(MobileNo, otp);
+	public ResponseEntity<ApiResponse<String>> verifyOtp(@RequestParam String MobileNo, @RequestParam String otp) {
+		try {
+			boolean isVerified = otpService.verifyOtp(MobileNo, otp);
 
-	        if (isVerified) {
-	            return ResponseEntity.ok(new ApiResponse<>(true, "OTP Verify Success", null));
-	        } else {
-	            return ResponseEntity
-	                    .status(HttpStatus.BAD_REQUEST)
-	                    .body(new ApiResponse<>(false, "Invalid or Expired OTP", null));
-	        }
+			if (isVerified) {
+				return ResponseEntity.ok(new ApiResponse<>(true, "OTP Verify Success", null));
+			} else {
+				return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+						.body(new ApiResponse<>(false, "Invalid or Expired OTP", null));
+			}
 
-	    } catch (Exception e) {
-	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	                .body(new ApiResponse<>(false, "Error verifying OTP: " + e.getMessage(), null));
-	    }
+		} catch (Exception e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body(new ApiResponse<>(false, "Error verifying OTP: " + e.getMessage(), null));
+		}
 	}
-
 
 	@PostMapping("/SendOTP")
 	public ResponseEntity<ApiResponse<String>> sendOTPAPI(@RequestParam String MobileNo) {
@@ -100,24 +97,22 @@ public class CustomerController extends BaseControler {
 	}
 
 	@PostMapping("/VerifyOTPandLogin")
-	public ResponseEntity<ApiResponse<CustomerDTO>> VerifyOTP(@RequestParam String MobileNo,
-	                                                          @RequestParam String otp) {
-	    try {
-	        Customers customer = customerRepo.findByMobileAndLetestOtp(MobileNo, otp);
+	public ResponseEntity<ApiResponse<CustomerDTO>> VerifyOTP(@RequestParam String MobileNo, @RequestParam String otp) {
+		try {
+			Customers customer = customerRepo.findByMobileAndLetestOtp(MobileNo, otp);
 
-	        if (customer == null) {
-	            return ResponseEntity.ok(new ApiResponse<>(false, "OTP Verify Failed", null));
-	        }
+			if (customer == null) {
+				return ResponseEntity.ok(new ApiResponse<>(false, "OTP Verify Failed", null));
+			}
 
-	        CustomerDTO dto = CustomerDTO.fromEntity(customer);
+			CustomerDTO dto = CustomerDTO.fromEntity(customer);
 
-	        return ResponseEntity.ok(new ApiResponse<>(true, "OTP Verify Success", dto));
+			return ResponseEntity.ok(new ApiResponse<>(true, "OTP Verify Success", dto));
 
-	    } catch (Exception e) {
-	        return ResponseEntity.ok(new ApiResponse<>(false, "Error verifying OTP", null));
-	    }
+		} catch (Exception e) {
+			return ResponseEntity.ok(new ApiResponse<>(false, "Error verifying OTP", null));
+		}
 	}
-
 
 	@PostMapping("/SignUp")
 	public ResponseEntity<ApiResponse<Map<String, Object>>> signup(@RequestParam String name, @RequestParam String adrs,
@@ -293,126 +288,130 @@ public class CustomerController extends BaseControler {
 	}
 
 	@PostMapping("/createInquiry/{customerId}/{propertyId}")
-	public ResponseEntity<ApiResponse<?>> saveInquiry(
-	        @RequestBody Inquiry inquiryData,
-	        @PathVariable long propertyId,
-	        @PathVariable String customerId) {
-	    try {
-	        PropertySite property = propertySiteRepository.findById(propertyId)
-	                .orElse(null);
+	public ResponseEntity<ApiResponse<?>> saveInquiry(@RequestBody Inquiry inquiryData, @PathVariable long propertyId,
+			@PathVariable String customerId) {
+		try {
+			PropertySite property = propertySiteRepository.findById(propertyId).orElse(null);
 
-	        if (property == null) {
-	            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	                    .body(new ApiResponse<>(false, "Error: Property with ID " + propertyId + " not found", null));
-	        }
+			if (property == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND)
+						.body(new ApiResponse<>(false, "Error: Property with ID " + propertyId + " not found", null));
+			}
 
-	        Customers customer = customerRepo.findBycId(customerId)
-	                .orElse(null);
+			Customers customer = customerRepo.findBycId(customerId).orElse(null);
 
-	        if (customer == null) {
-	            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	                    .body(new ApiResponse<>(false, "Error: Customer with ID " + customerId + " not found", null));
-	        }
+			if (customer == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND)
+						.body(new ApiResponse<>(false, "Error: Customer with ID " + customerId + " not found", null));
+			}
 
-	        inquiryData.setProperty(property);
-	        inquiryData.setCustomer(customer);
-	        inquiryData.setLeadFlag(false);
-	        inquiryData.setInquiryDate(LocalDate.now());
-	        inquiryData.setCreateAt(LocalDateTime.now());
+			inquiryData.setProperty(property);
+			inquiryData.setCustomer(customer);
+			inquiryData.setLeadFlag(false);
+			inquiryData.setInquiryDate(LocalDate.now());
+			inquiryData.setCreateAt(LocalDateTime.now());
 
-	        Inquiry savedInquiry = inquiryRepository.save(inquiryData);
-	        InquiryDTO dto = InquiryDTO.fromEntity(savedInquiry);
+			Inquiry savedInquiry = inquiryRepository.save(inquiryData);
+			InquiryDTO dto = InquiryDTO.fromEntity(savedInquiry);
 
-	        return ResponseEntity.ok(new ApiResponse<>(true, "Inquiry saved successfully", dto));
+			return ResponseEntity.ok(new ApiResponse<>(true, "Inquiry saved successfully", dto));
 
-	    } catch (Exception e) {
-	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	                .body(new ApiResponse<>(false, "Something went wrong: " + e.getMessage(), null));
-	    }
+		} catch (Exception e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body(new ApiResponse<>(false, "Something went wrong: " + e.getMessage(), null));
+		}
 	}
-
 
 	@GetMapping("/getInquiriesByPropertyId/{propertyId}")
 	public ResponseEntity<ApiResponse<List<InquiryDTO>>> getInquiriesByPropertyId(@PathVariable Long propertyId) {
-	    List<Inquiry> inquiries = inquiryRepository.findByProperty_Id(propertyId);
+		List<Inquiry> inquiries = inquiryRepository.findByProperty_Id(propertyId);
 
-	    if (inquiries.isEmpty()) {
-	        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	                .body(new ApiResponse<>(false, "No inquiries found for this property", null));
-	    }
+		if (inquiries.isEmpty()) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND)
+					.body(new ApiResponse<>(false, "No inquiries found for this property", null));
+		}
 
-	    List<InquiryDTO> dtoList = inquiries.stream()
-	            .map(InquiryDTO::fromEntity)
-	            .collect(Collectors.toList());
+		List<InquiryDTO> dtoList = inquiries.stream().map(InquiryDTO::fromEntity).collect(Collectors.toList());
 
-	    return ResponseEntity.ok(new ApiResponse<>(true, "Inquiries fetched successfully", dtoList));
+		return ResponseEntity.ok(new ApiResponse<>(true, "Inquiries fetched successfully", dtoList));
 	}
 
 	@GetMapping("/GetInquiryById/{id}")
 	public ResponseEntity<ApiResponse<InquiryDTO>> getInquiryById(@PathVariable Long id) {
-	    Inquiry inquiry = inquiryRepository.findById(id)
-	            .orElseThrow(() -> new RuntimeException("Inquiry not found"));
+		Inquiry inquiry = inquiryRepository.findById(id).orElseThrow(() -> new RuntimeException("Inquiry not found"));
 
-	    InquiryDTO dto = InquiryDTO.fromEntity(inquiry);
-	    return ResponseEntity.ok(new ApiResponse<>(true, "Inquiry fetched successfully", dto));
+		InquiryDTO dto = InquiryDTO.fromEntity(inquiry);
+		return ResponseEntity.ok(new ApiResponse<>(true, "Inquiry fetched successfully", dto));
 	}
 
 	@GetMapping("/getInquiriesByCustomerId/{cId}")
 	public ResponseEntity<ApiResponse<List<InquiryDTO>>> getInquiriesByCustomerId(@PathVariable String cId) {
-	    List<Inquiry> inquiries = inquiryRepository.findByCustomer_cId(cId); // ✅ corrected here
+		List<Inquiry> inquiries = inquiryRepository.findByCustomer_cId(cId); // ✅ corrected here
 
-	    if (inquiries.isEmpty()) {
-	        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	                .body(new ApiResponse<>(false, "No inquiries found for customer ID: " + cId, null));
-	    }
+		if (inquiries.isEmpty()) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND)
+					.body(new ApiResponse<>(false, "No inquiries found for customer ID: " + cId, null));
+		}
 
-	    List<InquiryDTO> dtoList = inquiries.stream()
-	            .map(InquiryDTO::fromEntity)
-	            .collect(Collectors.toList());
+		List<InquiryDTO> dtoList = inquiries.stream().map(InquiryDTO::fromEntity).collect(Collectors.toList());
 
-	    return ResponseEntity.ok(new ApiResponse<>(true, "Inquiries fetched successfully", dtoList));
+		return ResponseEntity.ok(new ApiResponse<>(true, "Inquiries fetched successfully", dtoList));
 	}
 
 	@GetMapping("/inquiriesByAreaAdminAmId/{areaAdminAmId}/{isActive}")
-	public ResponseEntity<ApiResponse<Page<InquiryDTO>>> getActiveInquiries(
-	        @PathVariable String areaAdminAmId,
-	        @PathVariable IsActive isActive,
-	        @RequestParam(defaultValue = "0") int page,
-	        @RequestParam(defaultValue = "10") int size) {
+	public ResponseEntity<ApiResponse<Page<InquiryDTO>>> getActiveInquiries(@PathVariable String areaAdminAmId,
+			@PathVariable IsActive isActive, @RequestParam(defaultValue = "0") int page,
+			@RequestParam(defaultValue = "10") int size) {
 
-	    Page<InquiryDTO> result = customerServices.getActiveInquiriesByAreaAdmin(areaAdminAmId, isActive, page, size);
+		Page<InquiryDTO> result = customerServices.getActiveInquiriesByAreaAdmin(areaAdminAmId, isActive, page, size);
 
-	    ApiResponse<Page<InquiryDTO>> response = new ApiResponse<>(
-	        true,
-	        "Fetched inquiries successfully",
-	        result
-	    );
+		ApiResponse<Page<InquiryDTO>> response = new ApiResponse<>(true, "Fetched inquiries successfully", result);
 
-	    return ResponseEntity.ok(response);
+		return ResponseEntity.ok(response);
+	}
+	
+	@GetMapping("/countInquiriesByAreaAdmin/{amId}")
+	public ResponseEntity<ApiResponse<Long>> countInquiriesByAreaAdmin(@PathVariable String amId) {
+	    try {
+	        Long count = inquiryRepository.countByProperty_AreaAdmin_AmId(amId);
+	        return ResponseEntity.ok(new ApiResponse<>(true, "Inquiry count fetched successfully", count));
+	    } catch (Exception e) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                .body(new ApiResponse<>(false, "Error fetching inquiry count: " + e.getMessage(), null));
+	    }
+	}
+
+	@GetMapping("/countAllInquiries")
+	public ResponseEntity<ApiResponse<Long>> countAllInquiries() {
+	    try {
+	        Long count = inquiryRepository.count();
+	        return ResponseEntity.ok(new ApiResponse<>(true, "Total inquiries fetched", count));
+	    } catch (Exception e) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                .body(new ApiResponse<>(false, "Error fetching total inquiry count: " + e.getMessage(), null));
+	    }
+	}
+
+
+
+	@GetMapping("/getInquiriesByStateDistrict/{stateName}/{districtName}")
+	public ResponseEntity<ApiResponse<List<InquiryDTO>>> getInquiriesByStateDistrictAndLeadFlag(
+			@PathVariable String stateName, @PathVariable String districtName, @RequestParam boolean leadFlag) {
+
+		List<Inquiry> inquiries = inquiryRepository
+				.findByProperty_StateNameIgnoreCaseAndProperty_DistrictNameIgnoreCaseAndLeadFlag(stateName,
+						districtName, leadFlag);
+
+		if (inquiries.isEmpty()) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND)
+					.body(new ApiResponse<>(false, "No inquiries found with given filters", null));
+		}
+
+		List<InquiryDTO> dtoList = inquiries.stream().map(InquiryDTO::fromEntity).collect(Collectors.toList());
+
+		return ResponseEntity.ok(new ApiResponse<>(true, "Inquiries fetched successfully", dtoList));
 	}
 
 	
-	@GetMapping("/getInquiriesByStateDistrict/{stateName}/{districtName}")
-	public ResponseEntity<ApiResponse<List<InquiryDTO>>> getInquiriesByStateDistrictAndLeadFlag(
-	        @PathVariable String stateName,
-	        @PathVariable String districtName
-	        ) {
-
-	    List<Inquiry> inquiries = inquiryRepository
-	            .findByProperty_StateNameIgnoreCaseAndProperty_DistrictNameIgnoreCaseAndLeadFlag(
-	                    stateName, districtName, false);
-
-	    if (inquiries.isEmpty()) {
-	        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	                .body(new ApiResponse<>(false, "No inquiries found with given filters", null));
-	    }
-
-	    List<InquiryDTO> dtoList = inquiries.stream()
-	            .map(InquiryDTO::fromEntity)
-	            .collect(Collectors.toList());
-
-	    return ResponseEntity.ok(new ApiResponse<>(true, "Inquiries fetched successfully", dtoList));
-	}
-
 
 }
