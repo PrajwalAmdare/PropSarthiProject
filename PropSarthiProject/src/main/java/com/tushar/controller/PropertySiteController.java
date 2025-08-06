@@ -358,4 +358,28 @@ public class PropertySiteController extends BaseControler {
 					.body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
 		}
 	}
+	
+	@GetMapping("/countByAreaAdmin/{amId}")
+	public ResponseEntity<ApiResponse<Long>> countPropertiesByAreaAdmin(@PathVariable String amId) {
+	    try {
+	        Long count = propertySiteRepository.countByAreaAdmin_AmId(amId);
+	        return ResponseEntity.ok(new ApiResponse<>(true, "Total properties fetched", count));
+	    } catch (Exception ex) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	            .body(new ApiResponse<>(false, "Error occurred: " + ex.getMessage(), null));
+	    }
+	}
+
+	@GetMapping("/countAllProperties")
+	public ResponseEntity<ApiResponse<Long>> countAllProperties() {
+	    try {
+	        Long count = propertySiteRepository.count();
+	        return ResponseEntity.ok(new ApiResponse<>(true, "Total properties in system", count));
+	    } catch (Exception ex) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	            .body(new ApiResponse<>(false, "Error occurred: " + ex.getMessage(), null));
+	    }
+	}
+
+
 }

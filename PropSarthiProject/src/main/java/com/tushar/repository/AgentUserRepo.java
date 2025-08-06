@@ -25,4 +25,8 @@ public interface AgentUserRepo extends JpaRepository<agentUser, Long>{
 
 	Optional<agentUser> getByCpId(String agentId);
 
+	List<agentUser> findByIsActiveOrderByCreateAtDesc(IsActive status);
+
+	Long countByIsActive(IsActive status);
+
 }

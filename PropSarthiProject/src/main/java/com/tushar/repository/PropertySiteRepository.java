@@ -45,5 +45,11 @@ public interface PropertySiteRepository extends JpaRepository<PropertySite, Long
 	List<PropertySite> findByIsActiveAndStateNameIgnoreCaseAndDistrictNameIgnoreCaseOrderByIdDesc(
 	        IsActive isActive, String stateName, String districtName);
 
+	Long countByAreaAdmin_AmId(String amId);
+
+	Long countByIsActive(IsActive status);
+
+	List<PropertySite> findByIsActiveOrderByCreateAtDesc(IsActive status);
+
 
 }

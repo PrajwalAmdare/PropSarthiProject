@@ -3,6 +3,7 @@ package com.tushar.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.tushar.repository.AddNotesRepo;
+import com.tushar.repository.AddOwnLeadRepository;
 import com.tushar.repository.AdminRepo;
 import com.tushar.repository.AgentUserRepo;
 import com.tushar.repository.ApiReqResDtlsRepo;
@@ -77,4 +78,6 @@ public class BaseControler {
 	@Autowired StateDistrictRepository stateDistrictRepository;
 	
 	@Autowired InquiryRepository  inquiryRepository;
+	
+	@Autowired AddOwnLeadRepository addOwnLeadRepository;
 }

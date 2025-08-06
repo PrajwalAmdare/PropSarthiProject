@@ -19,10 +19,20 @@ public class LeadDTO {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    private Long inquiryId;
-    private String inquiryCategory;
+    private InquiryDTO inquiry;
+
     private String assignedAgentId;
     private String assignedAgentName;
+    
+
+    public InquiryDTO getInquiry() {
+        return inquiry;
+    }
+
+    public void setInquiry(InquiryDTO inquiry) {
+        this.inquiry = inquiry;
+    }
+
 
     // ==================== Static Mapper ====================
 
@@ -41,9 +51,9 @@ public class LeadDTO {
 
         Inquiry inquiry = lead.getInquiry();
         if (inquiry != null) {
-            dto.setInquiryId(inquiry.getId());
-            dto.setInquiryCategory(inquiry.getCategory());
+            dto.setInquiry(InquiryDTO.fromEntity(inquiry));
         }
+
 
         agentUser agent = lead.getAssignedAgent();
         if (agent != null) {
@@ -128,21 +138,6 @@ public class LeadDTO {
         this.updatedAt = updatedAt;
     }
 
-    public Long getInquiryId() {
-        return inquiryId;
-    }
-
-    public void setInquiryId(Long inquiryId) {
-        this.inquiryId = inquiryId;
-    }
-
-    public String getInquiryCategory() {
-        return inquiryCategory;
-    }
-
-    public void setInquiryCategory(String inquiryCategory) {
-        this.inquiryCategory = inquiryCategory;
-    }
 
     public String getAssignedAgentId() {
         return assignedAgentId;

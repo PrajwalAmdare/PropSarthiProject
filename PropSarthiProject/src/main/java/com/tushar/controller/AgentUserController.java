@@ -290,8 +290,47 @@ public class AgentUserController extends BaseControler {
 	                .body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
 	    }
 	}
+	
+	
+	@GetMapping("/getAgentsByStatus/{status}")
+	public ResponseEntity<ApiResponse<List<AgentUserDTO>>> getAgentsByStatus(
+	        @PathVariable IsActive status,
+	        HttpServletRequest req) {
+	    try {
+	        String basePath = UrlUtils.getBaseImagePath(req);
 
+	        List<agentUser> agents = agentUserRepo.findByIsActiveOrderByCreateAtDesc(status);
 
+	        List<AgentUserDTO> dtoList = agents.stream()
+	                .map(entity -> {
+	                    AgentUserDTO dto = AgentUserDTO.fromEntity(entity);
+	                    dto.setBasePath(basePath);
+	                    return dto;
+	                })
+	                .collect(Collectors.toList());
+
+	        String message = (status == IsActive.Y ? "Active" : "Inactive") + " agents fetched";
+
+	        return ResponseEntity.ok(new ApiResponse<>(true, message, dtoList));
+
+	    } catch (Exception e) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                .body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
+	    }
+	}
+	
+	@GetMapping("/countAgentsByStatus/{status}")
+	public ResponseEntity<ApiResponse<Long>> countAgentsByStatus(@PathVariable IsActive status) {
+	    try {
+	        Long count = agentUserRepo.countByIsActive(status);
+	        String message = (status == IsActive.Y ? "Active" : "Inactive") + " agent count fetched";
+
+	        return ResponseEntity.ok(new ApiResponse<>(true, message, count));
+	    } catch (Exception e) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                .body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
+	    }
+	}
 
 
 	@PutMapping("/updateAgentStatus/{cpId}")
