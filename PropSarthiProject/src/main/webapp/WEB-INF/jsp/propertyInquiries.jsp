@@ -1,6 +1,8 @@
-
+<!-- <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+pageEncoding="ISO-8859-1"%> -->
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,27 +29,29 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
 	integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
 	crossorigin="anonymous"></script>
-<title>Property Enquiry</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Select2 CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+	rel="stylesheet" />
+
+<!-- Select2 JS -->
+<script
+	src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<title>Property Enquireies</title>
 <link rel="stylesheet" href="css/admin.css" />
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Jost&display=swap"
 	rel="stylesheet">
 
-</head>
-<body class="bg-light">
- <jsp:include page="sideNav.jsp"></jsp:include>
-	<jsp:include page="header.jsp"></jsp:include>
-<main id="main-part">
-    <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recent Payments Queue</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-  <style>
+<style>
     a {
       text-decoration: none;
     }
@@ -56,50 +60,7 @@
       text-decoration: none;
     }
 
-    .badge {
-      display: inline-block;
-      width: 80px;  
-    }   
-    .badge-success {
-      background-color: #34d16b;
-      color: #ffffff;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-    }
-
-      .badge-cancel {
-      background-color: #f57356;
-      color: #ffffff;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-    }
-
-      .badge-pending {
-      background-color: #ffc042;
-      color: #ffffff;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-    }
-   
-    .badge-danger {
-      background-color: #fee2e2;
-      color: #991b1b;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-    }
-
-    .badge-warning {
-      background-color: #fef3c7;
-      color: #92400e;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-    }
-
+    
     .action-btn {
       background-color: #f3f4f6;
       border: none;
@@ -154,6 +115,10 @@
   background-color: #f0f0f0;
 }
 
+.action-btn:hover{
+ cursor:pointer
+}
+
 .action-btn.active {
   background-color: rgb(108, 219, 108);
   color: white;
@@ -174,320 +139,82 @@ tbody tr{
 
   </style>
 </head>
-<body class="bg-light">
+<body>
+	<jsp:include page="sideNav.jsp"></jsp:include>
+	<jsp:include page="header.jsp"></jsp:include>
+	<main id="main" class="main">
+	<input type="hidden" id="id" name="id">
+		<div class="main-container">
+			<div class="section-header">
+				<select class="location-select" id="locationDropdown1"
+					style="width: 100%;">
+					<option value="">Select State</option>
+					
+				</select>
+			</div>
 
-  <div class="container py-4" style="margin-left: none;">
+			<div class="section-header">
+				<select class="location-select" id="locationDropdown2"
+					style="width: 100%;">
+					<option value="">Select District</option>
+					
+				</select>
+			</div>
+
+
+		</div>
+
+		<div class="container py-4" style="margin-left: none;">
     <div class="card p-3">
-      <h5 class="card-title">Property Enquiry</h5>
+      <h5 class="card-title">Sold Properties</h5>
       <div class="table-responsive">
         <table class="table table-hover align-middle">
            <thead>
             <tr>
               <th style="width: 50px; text-align:center;">Sr No.</th>
-              <th style="width: 200px; text-align:center;">Name</th>
-              <th style="width: 80px; text-align:center;">Date</th>
               <th style="width: 200px; text-align:center;">Property Name</th>
               <th style="width: 80px; text-align:center;">Price</th>
-              <th style="width: 150px; text-align:center;">Agent</th>
-              <th style="width: 120px; text-align:center;">Status</th>
+              <th style="width: 150px; text-align:center;">Area</th>
               <th style="width: 100px; text-align:center;">Action</th>
             </tr>
           </thead>
           <tbody>
-             
-            <tr>
-              <td>01</td>
-              <td>Mr. Bobby singh rao Verma</td>
-              <td>01/09/2020</td>
-              <td>Capital height Building</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-success">Successful</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>              
-            </tr>
-             <tr>
-              <td>02</td>
-              <td>Mr. Bobby</td>
-              <td>01/08/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-cancel">Cancelled</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
-             <tr>
-              <td>03</td>
-              <td>Mr. Bobby</td>
-              <td>01/05/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-pending">Pending</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
-             <tr>
-              <td>04</td>
-              <td>Mr. Bobby</td>
-              <td>01/04/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-success">Successful</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
-              <tr>
-              <td>05</td>
-              <td>Mr. Bobby</td>
-              <td>01/08/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-cancel">Cancelled</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
-              <tr>
-              <td>06</td>
-              <td>Mr. Bobby</td>
-              <td>01/02/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-success">Successful</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
-              <tr>
-              <td>07</td>
-              <td>Mr. Bobby</td>
-              <td>01/07/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-pending">Pending</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
-              <tr>
-              <td>08</td>
-              <td>Mr. Bobby</td>
-              <td>01/06/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-success">Successful</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
-
-             <tr>
-              <td>09</td>
-              <td>Mr. Bobby</td>
-              <td>01/06/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-success">Successful</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
-
-             <tr>
-              <td>10</td>
-              <td>Mr. Bobby</td>
-              <td>01/06/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-success">Successful</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
-
-             <tr>
-              <td>11</td>
-              <td>Mr. Bobby</td>
-              <td>01/06/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-success">Successful</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
-
-             <tr>
-              <td>12</td>
-              <td>Mr. Bobby</td>
-              <td>01/06/2020</td>
-              <td>Capital height</td>
-              <td>$21.56</td>
-              <td>Mr. Joe</td>
-              <td><span class="badge badge-success">Successful</span></td>
-              <td>
-              <div class="action-container">
-                <button class="action-btn" onclick="toggleMenu(this)">...</button>
-                <div class="dropdown-menu">
-                  <a href="#">Edit</a>
-                  <a href="#">Delete</a>
-                </div>
-              </div>
-            </td>
-            </tr>
+           
             
           </tbody>
         </table>
       </div>
     </div>
   </div>
+		
+
+	</main>
+	<!-- Select2 CSS -->
+	<link
+		href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+		rel="stylesheet" />
+
+	<!-- jQuery (required) -->
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+	<!-- Select2 JS -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
 
-
-
-  </main>
-	<script src="./adminscript.js"></script>
-
+<script src="js/propertyenquiry.js"></script>
+	<script src="js/adminscript.js"></script>
 	<script>
-  function showTab(tab) {
-    const edit = document.getElementById('edit-section');
-    const security = document.getElementById('security-section');
-    const buttons = document.querySelectorAll('.tab-button');
-
-    buttons.forEach(btn => btn.classList.remove('active'));
-
-    if (tab === 'edit') {
-      edit.style.display = 'block';
-      security.style.display = 'none';
-      buttons[0].classList.add('active');
-    } else {
-      edit.style.display = 'none';
-      security.style.display = 'block';
-      buttons[1].classList.add('active');
-    }
-  }
-</script>
-
-
-
-	<script>
-  function toggleMenu() {
-    const menu = document.getElementById('menu');
-    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-  }
-
-  // Close the menu if clicked outside
-  document.addEventListener('click', function(event) {
-    const menu = document.getElementById('menu');
-    const button = document.querySelector('.menu-button');
-    if (!menu.contains(event.target) && !button.contains(event.target)) {
-      menu.style.display = 'none';
-    }
-  });
-</script>
-	<script>
-  function toggleMenu(button) {
-    const menu = button.nextElementSibling;
-    const isOpen = menu.style.display === 'block';
-
-    document.querySelectorAll('.dropdown-menu').forEach(m => m.style.display = 'none');
-    document.querySelectorAll('.action-btn').forEach(b => b.classList.remove('active'));
-
-    if (!isOpen) {
-      menu.style.display = 'block';
-      button.classList.add('active');
-    }
-  }
-
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.action-container')) {
-      document.querySelectorAll('.dropdown-menu').forEach(m => m.style.display = 'none');
-      document.querySelectorAll('.action-btn').forEach(b => b.classList.remove('active'));
-    }
-  });
-</script>
+		$(document).ready(function() {
+			$('.location-select').select2({
+				placeholder : "Select Location",
+				allowClear : true
+			});
+		});
+	</script>
 
 
 </body>
+
 
 </html>
