@@ -226,7 +226,7 @@ public class LeadsController extends BaseControler {
 		return ResponseEntity.ok(new ApiResponse<>(true, "Note saved successfully", responseDTO));
 	}
 	
-	@GetMapping("/notes/by-lead/{leadId}")
+	@GetMapping("/notesByLead/{leadId}")
 	public ResponseEntity<ApiResponse<List<AddNotesDTO>>> getNotesByLeadId(@PathVariable Long leadId) {
 	    List<AddNotes> notes = addNotesRepo.findByLead_IdAndStatus(leadId, IsActive.Y); // optional: filter active
 
@@ -251,7 +251,7 @@ public class LeadsController extends BaseControler {
 	}
 
 
-	@GetMapping("/notes/by-lead-and-visit")
+	@GetMapping("/notesByLeadAndVisitType")
 	public ResponseEntity<ApiResponse<List<AddNotesDTO>>> getNotesByLeadIdAndVisitType(
 	        @RequestParam Long leadId,
 	        @RequestParam(required = false) String visitType) {
