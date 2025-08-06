@@ -59,8 +59,19 @@ public class JSPController {
 	    return "soldProperties";
 	  }
 	 
+	 
+	 @GetMapping({"/viewproperty"})
+	  public String viewproperty() {
+	    return "viewproperty";
+	  }
+	 
+	 @GetMapping({"viewagent"})
+	 public String viewagent() {
+		 return "viewagent";
+	 }
+	 
 	
-}
+} 
 	 
 
 

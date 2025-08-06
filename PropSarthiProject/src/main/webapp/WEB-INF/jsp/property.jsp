@@ -35,6 +35,92 @@ pageEncoding="ISO-8859-1"%> -->
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Jost&display=swap"
 	rel="stylesheet">
+	
+	
+	<style>
+    a {
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: none;
+    }
+
+    
+
+    .action-btn {
+      background-color: #f3f4f6;
+      border: none;
+      border-radius: 20%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #6b7280;
+    }
+
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      min-width: 1370px;
+    }
+
+    .card-title {
+      font-weight: 600;
+      padding: 10px 0;
+    }
+
+    .action-container {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  min-width: 100px;
+  border-radius: 5px;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 8px 12px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f0f0f0;
+}
+
+.action-btn.active {
+  background-color: rgb(108, 219, 108);
+  color: white;
+}
+
+thead th {
+  text-align: center;
+  vertical-align: middle;
+  height: 70px;
+}
+tbody tr{
+    text-align: center;
+  vertical-align: middle;
+
+}
+
+
+
+  </style>
 
 </head>
 
@@ -51,215 +137,46 @@ pageEncoding="ISO-8859-1"%> -->
 			<div class="section-header">
 				<select class="location-select" id="locationDropdown1"
 					style="width: 100%;">
-					<option value="">Select Location</option>
-					<option value="mumbai">Mumbai</option>
-					<option value="noida">Noida</option>
-					<option value="green-heights">Green Heights</option>
+					<option value="">Select State</option>
+					
 				</select>
 			</div>
 
 			<div class="section-header">
 				<select class="location-select" id="locationDropdown2"
 					style="width: 100%;">
-					<option value="">Select Location</option>
-					<option value="mumbai">Mumbai</option>
-					<option value="noida">Noida</option>
-					<option value="green-heights">Green Heights</option>
+					<option value="">Select District</option>
+					
 				</select>
 			</div>
 
 
 		</div>
 
-		<div class="scroll-wrapper">
-			<div class="card-container">
-				<div class="custom-card">
-					<div class="card-image">
-						<img src="upload/apartments.jpeg" alt="Card Image">
-					</div>
-					<div class="card-text">
-						<h2>Green Heights</h2>
-						<p>
-							<i class="fa-solid fa-location-dot"></i> Nagpur, Maharashtra,
-							India
-						</p>
-						<div class="property-row">
-							<p>
-								<i class="fa-solid fa-house"></i> 3 BHK
-							</p>
-							<p class="price">
-								<strong>Rs.3000</strong>
-							</p>
-						</div>
-						<div class="horizontal-line"></div>
-
-						<div class="profile-image-wrapper-sold">
-							<div class="profile-left">
-								<img src="https://i.pravatar.cc/150?img=5" alt="Profile"
-									class="profile-image-sold" />
-								<h2>Jane Cooper</h2>
-							</div>
-						</div>
-					</div>
-				</div>
-				<!-- second card -->
-				<div class="custom-card">
-					<div class="card-image">
-						<img src="upload/apartments.jpeg" alt="Card Image">
-					</div>
-					<div class="card-text">
-						<h2>Green Heights</h2>
-						<p>
-							<i class="fa-solid fa-location-dot"></i> Nagpur, Maharashtra,
-							India
-						</p>
-						<div class="property-row">
-							<p>
-								<i class="fa-solid fa-house"></i> 3 BHK
-							</p>
-							<p class="price">
-								<strong>Rs.3000</strong>
-							</p>
-						</div>
-						<div class="horizontal-line"></div>
-
-						<div class="profile-image-wrapper-sold">
-							<div class="profile-left">
-								<img src="https://i.pravatar.cc/150?img=5" alt="Profile"
-									class="profile-image-sold" />
-								<h2>Jane Cooper</h2>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- third card -->
-				<div class="custom-card">
-					<div class="card-image">
-						<img src="upload/apartments.jpeg" alt="Card Image">
-					</div>
-					<div class="card-text">
-						<h2>Green Heights</h2>
-						<p>
-							<i class="fa-solid fa-location-dot"></i> Nagpur, Maharashtra,
-							India
-						</p>
-						<div class="property-row">
-							<p>
-								<i class="fa-solid fa-house"></i> 3 BHK
-							</p>
-							<p class="price">
-								<strong>Rs.3000</strong>
-							</p>
-						</div>
-						<div class="horizontal-line"></div>
-
-						<div class="profile-image-wrapper-sold">
-							<div class="profile-left">
-								<img src="https://i.pravatar.cc/150?img=5" alt="Profile"
-									class="profile-image-sold" />
-								<h2>Jane Cooper</h2>
-							</div>
-						</div>
-					</div>
-				</div>
-
-
-				<div class="custom-card">
-					<div class="card-image">
-						<img src="upload/apartments.jpeg" alt="Card Image">
-					</div>
-					<div class="card-text">
-						<h2>Green Heights</h2>
-						<p>
-							<i class="fa-solid fa-location-dot"></i> Nagpur, Maharashtra,
-							India
-						</p>
-						<div class="property-row">
-							<p>
-								<i class="fa-solid fa-house"></i> 3 BHK
-							</p>
-							<p class="price">
-								<strong>Rs.3000</strong>
-							</p>
-						</div>
-						<div class="horizontal-line"></div>
-
-						<div class="profile-image-wrapper-sold">
-							<div class="profile-left">
-								<img src="https://i.pravatar.cc/150?img=5" alt="Profile"
-									class="profile-image-sold" />
-								<h2>Jane Cooper</h2>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<div class="custom-card">
-					<div class="card-image">
-						<img src="upload/apartments.jpeg" alt="Card Image">
-					</div>
-					<div class="card-text">
-						<h2>Green Heights</h2>
-						<p>
-							<i class="fa-solid fa-location-dot"></i> Nagpur, Maharashtra,
-							India
-						</p>
-						<div class="property-row">
-							<p>
-								<i class="fa-solid fa-house"></i> 3 BHK
-							</p>
-							<p class="price">
-								<strong>Rs.3000</strong>
-							</p>
-						</div>
-						<div class="horizontal-line"></div>
-
-						<div class="profile-image-wrapper-sold">
-							<div class="profile-left">
-								<img src="https://i.pravatar.cc/150?img=5" alt="Profile"
-									class="profile-image-sold" />
-								<h2>Jane Cooper</h2>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<div class="custom-card">
-					<div class="card-image">
-						<img src="upload/apartments.jpeg" alt="Card Image">
-					</div>
-					<div class="card-text">
-						<h2>Green Heights</h2>
-						<p>
-							<i class="fa-solid fa-location-dot"></i> Nagpur, Maharashtra,
-							India
-						</p>
-						<div class="property-row">
-							<p>
-								<i class="fa-solid fa-house"></i> 3 BHK
-							</p>
-							<p class="price">
-								<strong>Rs.3000</strong>
-							</p>
-						</div>
-						<div class="horizontal-line"></div>
-
-						<div class="profile-image-wrapper-sold">
-							<div class="profile-left">
-								<img src="https://i.pravatar.cc/150?img=5" alt="Profile"
-									class="profile-image-sold" />
-								<h2>Jane Cooper</h2>
-							</div>
-						</div>
-					</div>
-				</div>
-
-			</div>
-
-
-		</div>
-
+		<div class="container py-4" style="margin-left: none;">
+    <div class="card p-3">
+      <h5 class="card-title">Property Enquiry</h5>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+           <thead>
+            <tr>
+              <th style="width: 50px; text-align:center;">Sr No.</th>
+              <th style="width: 200px; text-align:center;">Property Name</th>
+              <th style="width: 80px; text-align:center;">Price</th>
+              <th style="width: 150px; text-align:center;">Area</th>
+              <th style="width: 100px; text-align:center;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+             
+           
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+		
 
 
 	</main>
@@ -276,6 +193,9 @@ pageEncoding="ISO-8859-1"%> -->
 		src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
 
+<script src="js/viewProperty.js"></script>
+
+   
 	<script src="js/adminscript.js"></script>
 	<script>
 		$(document).ready(function() {

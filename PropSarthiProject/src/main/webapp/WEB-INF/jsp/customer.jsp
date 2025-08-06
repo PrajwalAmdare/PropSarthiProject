@@ -40,6 +40,7 @@ pageEncoding="ISO-8859-1"%> -->
 	crossorigin="anonymous"></script>
 <title>Our Customers</title>
 <link rel="stylesheet" href="css/admin.css" />
+
 </head>
 
 <body style="overflow-y: auto" class="dimmed">
@@ -48,341 +49,41 @@ pageEncoding="ISO-8859-1"%> -->
 	<main id="main" class="main">
 		<div class="main-content">
 
-			<div class="main-container">
-				<div class="section-header">
-					<select class="location-select" id="locationDropdown1"
-						style="width: 100%;">
-						<option value="">Select Location</option>
-						<option value="mumbai">Mumbai</option>
-						<option value="noida">Noida</option>
-						<option value="green-heights">Green Heights</option>
-					</select>
-				</div>
-
-				<div class="section-header">
-					<select class="location-select" id="locationDropdown2"
-						style="width: 100%;">
-						<option value="">Select Location</option>
-						<option value="mumbai">Mumbai</option>
-						<option value="noida">Noida</option>
-						<option value="green-heights">Green Heights</option>
-					</select>
-				</div>
-
-
-			</div>
-			<!-- Add this if your layout has fixed header/sidebar -->
-			<div class="container-fluid px-3 pt-3 con">
-				<div class="row justify-content-start g-3">
-
-					<!-- Repeat this block for each card -->
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-					<div
-						class="col-12 col-sm-12 col-md-6 col-xl-4 d-flex justify-content-center">
-						<div class="custom-card-customer">
-							<div class="left-section">
-								<img src="upload/cityview.jpg" alt="Profile" class="profile-img">
-							</div>
-							<div class="right-section">
-								<h5 class="name">Robert Patilson</h5>
-								<p class="id">#C01234</p>
-								<p class="date">Joined: 26 Apr 2020, 12:42 AM</p>
-								<button class="btn btn-primary btn-sm open-profile">
-									<a href="customerData.html">View Profile</a>
-								</button>
-							</div>
-						</div>
-					</div>
-
-					<!-- <div class="modal-overlay"></div> -->
-
-					<!-- Universal Modal container -->
-					<!-- <div class="custom-modal" id="universalModal">
-      <div class="modwrapper">
-      <span class="modal-close closeBtn close-modal">&times;</span>
-      <div class="modal-header"> -->
-					<!-- Customer name -->
-					<!-- <h3 id="modalName">Robert Patilson</h3>
-      </div>
-
-      <div class="modal-subtext" id="subtext">Recent Property Inquiries</div>
-      <div class="table-wrapper" style="overflow-x: scroll;">
-        <table class="modal-table" id="modalTable" style="overflow-x: scroll;">
-          <thead>
+			<div class="container py-4" style="margin-left: none;">
+    <div class="card p-3">
+      <h5 class="card-title">Customer Enquiry</h5>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+           <thead>
             <tr>
-              <th>Sr No.</th>
-              <th>Property Name</th>
-              <th>BHK Size</th>
-              <th>Location</th>
-              <th>Price Range</th>
-              <th>Status</th>
+              <th style="width: 50px; text-align:center;">Sr No.</th>
+              <th style="width: 200px; text-align:center;">Customer ID</th>
+              <th style="width: 80px; text-align:center;">Customer Name</th>
+              <th style="width: 150px; text-align:center;">Address</th>
+              <th style="width: 100px; text-align:center;">Mobile No</th>
+              
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>1.</td>
-              <td>Linking Heights</td>
-              <td>3 BHK</td>
-              <td>Mumbai</td>
-              <td>60-70 lacs</td>
-              <td>Hot</td>
-            </tr>
-            <tr>
-              <td>2.</td>
-              <td>Ocean view Apartments</td>
-              <td>2 BHK</td>
-              <td>Banglore</td>
-              <td>45-52 lacs</td>
-              <td>Cool</td>
-            </tr>
-            <tr>
-              <td>3.</td>
-              <td>SkyHigh Towers</td>
-              <td>4 BHK</td>
-              <td>Goa</td>
-              <td>80-90 lacs</td>
-              <td>Cool</td>
-            </tr>
-            <tr>
-              <td>3.</td>
-              <td>SkyHigh Towers</td>
-              <td>4 BHK</td>
-              <td>Goa</td>
-              <td>80-90 lacs</td>
-              <td>Cool</td>
-            </tr>
-            <tr>
-              <td>3.</td>
-              <td>SkyHigh Towers</td>
-              <td>4 BHK</td>
-              <td>Goa</td>
-              <td>80-90 lacs</td>
-              <td>Cool</td>
-            </tr>
-            <tr>
-              <td>3.</td>
-              <td>SkyHigh Towers</td>
-              <td>4 BHK</td>
-              <td>Goa</td>
-              <td>80-90 lacs</td>
-              <td>Cool</td>
-            </tr>
-            <tr>
-              <td>3.</td>
-              <td>SkyHigh Towers</td>
-              <td>4 BHK</td>
-              <td>Goa</td>
-              <td>80-90 lacs</td>
-              <td>Cool</td>
-            </tr>
+             
+           
+            
           </tbody>
         </table>
       </div>
     </div>
-    </div> */ -->
-
-
-				</div>
-			</div>
+  </div>
+			
 		</div>
 	</main>
 
-	<link
-		href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
-		rel="stylesheet" ></link>
-
-	<!-- jQuery (required) -->
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-	<!-- Select2 JS -->
-	<script
-		src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
+	
 
 	<script src="js/adminscript.js"></script>
-	<script>
-		$(document).ready(function() {
-			$('.location-select').select2({
-				placeholder : "Select Location",
-				allowClear : true
-			});
-		});
-	</script>
+	<script src="js/customer.js"></script>
+	
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	
 	<script src="https://kit.fontawesome.com/a076d05399.js"
 		crossorigin="anonymous"></script>
 	<script>
