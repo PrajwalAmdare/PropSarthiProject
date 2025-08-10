@@ -70,6 +70,11 @@ public class JSPController {
 		 return "viewagent";
 	 }
 	 
+	 @GetMapping({"viewenquiry"})
+	 public String viewenquiry() {
+		 return "viewenquiry";
+	 }
+ 
 	
 } 
 	 

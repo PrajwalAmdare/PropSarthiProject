@@ -164,9 +164,29 @@ h1, h2, h3, h4, h5, h6 {
 
 
 
+
+
+
+
+
+
+
+
+
+
 %
 {
 opacity
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -184,7 +204,27 @@ opacity
 
 
 
+
+
+
+
+
+
+
+
+
+
 1
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -202,9 +242,29 @@ opacity
 
 
 
+
+
+
+
+
+
+
+
+
+
 %
 {
 opacity
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -222,7 +282,27 @@ opacity
 
 
 
+
+
+
+
+
+
+
+
+
+
 0
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -246,9 +326,29 @@ keyframes dropdown-animate { 0% {
 
 
 
+
+
+
+
+
+
+
+
+
+
 %
 {
 opacity
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -266,7 +366,27 @@ opacity
 
 
 
+
+
+
+
+
+
+
+
+
+
 1
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -284,9 +404,29 @@ opacity
 
 
 
+
+
+
+
+
+
+
+
+
+
 %
 {
 opacity
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -304,7 +444,27 @@ opacity
 
 
 
+
+
+
+
+
+
+
+
+
+
 0
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -859,21 +1019,15 @@ main {
 						alt="Property Image">
 				</div>
 				<div class="customer-card">
-					<img src="https://i.pravatar.cc/150?img=5" alt="Profile Picture"
-						class="profile-img" />
+					<img id="profileImage" src="default-profile.png"
+						alt="Profile Picture" class="profile-img" />
+
 
 					<div class="customer-details">
 						<div id="customerName" class="customername">--</div>
 						<p id="customerState" class="customerstate">--</p>
 					</div>
-					<div class="customer-actions">
-						<button class="action-btn">
-							<i class="fas fa-pen"></i>
-						</button>
-						<button class="action-btn">
-							<i class="fas fa-share-nodes"></i>
-						</button>
-					</div>
+					
 				</div>
 
 				<div class="info-row">
@@ -901,19 +1055,19 @@ main {
 		<!-- card -->
 		<div class="card-container">
 			<div class="lead-card hot-lead">
-				<h3>8/25</h3>
+				<h3>8</h3>
 				<p>Hot Lead</p>
 			</div>
 			<div class="lead-card warm-lead">
-				<h3>15/25</h3>
+				<h3>15</h3>
 				<p>Warm Lead</p>
 			</div>
 			<div class="lead-card cold-lead">
-				<h3>6/25</h3>
+				<h3>6</h3>
 				<p>Cold Lead</p>
 			</div>
 			<div class="lead-card1">
-				<h3>6/25</h3>
+				<h3>29</h3>
 				<p>Total Lead</p>
 			</div>
 		</div>
@@ -1060,28 +1214,30 @@ updateSlider();
 	            if (response.status && response.data && response.data.data) {
 	                const agent = response.data.data;
 
-	                // ✅ Get the correct online image path directly from API
-	                const imageBasePath = response.data["image path"];
-	                console.log("🖼 Image Base Path from API:", imageBasePath);
-	                console.log("🖼 Image Name from API:", agent.photo);
+	                // ✅ Force working path to avoid localhost problem
+	                const imageBasePath = "http://103.14.99.198:8082/PropSarthiProject/images";
 
-	                // 🧹 Clear any existing image
-	                $("#profileImage").attr("src", "");
+	                console.log("📷 Agent photo from API:", agent.photo);
 
-	                if (imageBasePath && agent.photo) {
-	                    const imgUrl = `${imageBasePath}/${agent.photo}`;
+	                if (agent.photo && agent.photo.trim() !== "") {
+	                    const imgUrl = imageBasePath + "/" + agent.photo;
 	                    console.log("✅ Final Image URL:", imgUrl);
 
 	                    $("#profileImage")
 	                        .attr("src", imgUrl)
+	                        .off("error")
 	                        .on("error", function () {
-	                            $(this).attr("src", "default-profile.png");
+	                            console.warn("⚠ Image not found, loading default.");
+	                            $(this)
+	                                .off("error")
+	                                .attr("src", "/PropSarthiProject/resources/images/default-profile.png");
 	                        });
 	                } else {
-	                    $("#profileImage").attr("src", "default-profile.png");
+	                    console.warn("⚠ No photo in API, using default.");
+	                    $("#profileImage").attr("src", "/PropSarthiProject/resources/images/default-profile.png");
 	                }
 
-	                // Fill other fields
+	                // Fill other details
 	                $("#customerName").text(agent.name || "--");
 	                $("#customerState").text(agent.stateName || "--");
 	                $("#customerEmail").text(agent.email || "--");
@@ -1092,18 +1248,18 @@ updateSlider();
 	                    locationText += (locationText ? ", " : "") + agent.subArea;
 	                }
 	                $("#customerLocation").text(locationText || "--");
-
 	                $("#customerStatus").text(agent.isActive === "Y" ? "Available" : "Inactive");
 	            } else {
 	                alert("Agent not found.");
 	            }
 	        },
 	        error: function (xhr) {
-	            console.error("Error fetching agent data:", xhr);
+	            console.error("❌ Error fetching agent data:", xhr);
 	            alert("Error fetching data.");
 	        }
 	    });
 	});
+
 
 </script>
 	<script src="js/adminscript.js"></script>

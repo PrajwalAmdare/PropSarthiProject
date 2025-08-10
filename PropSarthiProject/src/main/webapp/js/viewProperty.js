@@ -140,7 +140,7 @@ $(document).ready(function() {
 		$('#superBuiltupAreaValue').text(property.builtupArea || 'N/A');
 		$('#constructionStatusValue').text(property.constructionStatus || 'N/A');
 		$('#waterSourceValue').text(property.waterSource || 'N/A');
-		$('#floorValue').text(property.floor || 'N/A');
+		$('#floorValue').text(property.bhkConfiguration || 'N/A');
 		$('#ownershipTypeValue').text(property.ownershipType || 'N/A');
 		$('#furnishingStatusValue').text(property.furnishingStatus || 'N/A');
 
