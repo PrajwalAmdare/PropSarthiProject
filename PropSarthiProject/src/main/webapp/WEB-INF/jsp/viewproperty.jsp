@@ -840,16 +840,13 @@ main {
 						<span class="label">Layout:</span> <span class="value"
 							id="layoutValue"></span>
 					</div>
-					<div class="detail-item">
-						<span class="label">Ownership:</span> <span class="value"
-							id="ownershipValue"></span>
-					</div>
+					
 					<div class="detail-item">
 						<span class="label">Super Built-up Area:</span> <span
 							class="value" id="superBuiltupAreaValue"></span>
 					</div>
 					<div class="detail-item">
-						<span class="label">Overlooking:</span> <span class="value"
+						<span class="label">Possesion Type :</span> <span class="value"
 							id="constructionStatusValue"></span>
 					</div>
 					<div class="detail-item">
@@ -857,11 +854,11 @@ main {
 							id="waterSourceValue"></span>
 					</div>
 					<div class="detail-item">
-						<span class="label">Floor:</span> <span class="value"
+						<span class="label">BHK:</span> <span class="value"
 							id="floorValue"></span>
 					</div>
 					<div class="detail-item">
-						<span class="label">Ownership</span> <span class="value"
+						<span class="label">Owner5ship</span> <span class="value"
 							id="ownershipTypeValue"></span>
 					</div>
 					<div class="detail-item">

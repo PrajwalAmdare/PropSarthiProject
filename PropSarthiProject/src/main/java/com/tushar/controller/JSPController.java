@@ -84,6 +84,12 @@ public class JSPController {
 	 public String viewPendingAreaMaster() {
 		 return "viewPendingAreaMaster";
 	 }
+
+	 @GetMapping({"viewenquiry"})
+	 public String viewenquiry() {
+		 return "viewenquiry";
+	 }
+ 
 	
 } 
 	 
