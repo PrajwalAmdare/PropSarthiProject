@@ -468,7 +468,7 @@ opacity:0;
 /* Main section */
 main {
 	margin-top: 10px;
-	margin-left: 10px;
+	margin-left: 250px;
 	padding: 20px;
 }
 
@@ -478,9 +478,9 @@ main {
 }
 
 .property-card1 {
-	width: 85%;
-	margin-left: 15%;
-	margin-right: auto;
+	width: 100%;
+	/* margin-left: 15%;
+	margin-right: auto; */
 	margin-top: 10px;
 	border: 1px solid #ddd;
 	border-radius: 12px;

@@ -171,6 +171,12 @@ public class LeadsController extends BaseControler {
         return ResponseEntity.ok(addOwnLeadRepository.findByAddedByAmId(amId));
     }
 
+    @GetMapping("/getAllOwnLeads")
+    public ResponseEntity<List<AddOwnLead>> getAllOwnLeads() {
+        return ResponseEntity.ok(addOwnLeadRepository.findAll());
+    }
+
+    
 	// ✅ 1. Save note by agent for a lead
 	@PostMapping("/{leadId}/saveNotes")
 	public ResponseEntity<ApiResponse<AddNotesDTO>> addNote(@RequestParam(required = false) String visitType,

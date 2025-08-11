@@ -52,158 +52,130 @@ pageEncoding="ISO-8859-1"%> -->
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
 <style>
-    a {
-      text-decoration: none;
-    }
+main {
+	margin-top: 10px;
+	padding: 20px;
+	margin-left: 250px;
+}
 
-    a:hover {
-      text-decoration: none;
-    }
+a {
+	text-decoration: none;
+}
 
-    
-    .action-btn {
-      background-color: #f3f4f6;
-      border: none;
-      border-radius: 20%;
-      width: 35px;
-      height: 35px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      color: #6b7280;
-    }
+a:hover {
+	text-decoration: none;
+}
 
-    .card {
-      border-radius: 15px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      min-width: 1370px;
-    }
+.action-btn {
+	background-color: #f3f4f6;
+	border: none;
+	border-radius: 20%;
+	width: 35px;
+	height: 35px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 20px;
+	color: #6b7280;
+}
 
-    .card-title {
-      font-weight: 600;
-      padding: 10px 0;
-    }
+.card {
+	border-radius: 15px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	min-width: 1370px;
+}
 
-    .action-container {
-  position: relative;
-  display: inline-block;
+.card-title {
+	font-weight: 600;
+	padding: 10px 0;
+}
+
+.action-container {
+	position: relative;
+	display: inline-block;
 }
 
 .dropdown-menu {
-  display: none;
-  position: absolute;
-  top: 40px;
-  right: 0;
-  background: #fff;
-  border: 1px solid #ccc;
-  min-width: 100px;
-  border-radius: 5px;
-  z-index: 1000;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	display: none;
+	position: absolute;
+	top: 40px;
+	right: 0;
+	background: #fff;
+	border: 1px solid #ccc;
+	min-width: 100px;
+	border-radius: 5px;
+	z-index: 1000;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .dropdown-menu a {
-  display: block;
-  padding: 8px 12px;
-  color: #333;
-  text-decoration: none;
-  font-size: 14px;
+	display: block;
+	padding: 8px 12px;
+	color: #333;
+	text-decoration: none;
+	font-size: 14px;
 }
 
 .dropdown-menu a:hover {
-  background-color: #f0f0f0;
+	background-color: #f0f0f0;
 }
 
-.action-btn:hover{
- cursor:pointer
+.action-btn:hover {
+	cursor: pointer
 }
 
 .action-btn.active {
-  background-color: rgb(108, 219, 108);
-  color: white;
+	background-color: rgb(108, 219, 108);
+	color: white;
 }
 
 thead th {
-  text-align: center;
-  vertical-align: middle;
-  height: 70px;
-}
-tbody tr{
-    text-align: center;
-  vertical-align: middle;
-
+	text-align: center;
+	vertical-align: middle;
+	height: 70px;
 }
 
-
-
-  </style>
+tbody tr {
+	text-align: center;
+	vertical-align: middle;
+}
+</style>
 </head>
 <body>
 	<jsp:include page="sideNav.jsp"></jsp:include>
 	<jsp:include page="header.jsp"></jsp:include>
 	<main id="main" class="main">
-	
-	<!-- 	<div class="main-container">
-			<div class="section-header">
-				<select class="location-select" id="locationDropdown1"
-					style="width: 100%;">
-					<option value="">Select State</option>
-					
-				</select>
-			</div>
-
-			<div class="section-header">
-				<select class="location-select" id="locationDropdown2"
-					style="width: 100%;">
-					<option value="">Select District</option>
-					
-				</select>
-			</div>
-
-
-		</div> -->
-
 		<div class="container py-4" style="margin-left: none;">
-    <div class="card p-3">
-      <h5 class="card-title">Pending Area Master</h5>
-      <div class="table-responsive">
-        <table class="table table-hover align-middle">
-           <thead>
-            <tr>
-              <th style="width: 50px; text-align:center;">Sr No.</th>
-              <th style="width: 200px; text-align:center;">AM Name</th>
-              <th style="width: 80px; text-align:center;">Mobile No</th>
-               <th style="width: 150px; text-align:center;">District</th>
-              <th style="width: 150px; text-align:center;">Area</th>
-              <th style="width: 100px; text-align:center;">Status</th>
-              <th style="width: 100px; text-align:center;">Action</th>
-            </tr>
-          </thead>
-          <tbody>
-           
-            
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-		
+			<div class="card p-3">
+				<h5 class="card-title">Pending Area Master</h5>
+				<div class="table-responsive">
+					<table class="table table-hover align-middle">
+						<thead>
+							<tr>
+								<th style="width: 50px; text-align: center;">Sr No.</th>
+								<th style="width: 200px; text-align: center;">AM Name</th>
+								<th style="width: 80px; text-align: center;">Mobile No</th>
+								<th style="width: 150px; text-align: center;">District</th>
+								<th style="width: 150px; text-align: center;">Area</th>
+								<th style="width: 100px; text-align: center;">Status</th>
+								<th style="width: 100px; text-align: center;">Action</th>
+							</tr>
+						</thead>
+						<tbody>
+
+
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
 
 	</main>
-	<!-- Select2 CSS -->
-	<link
-		href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
-		rel="stylesheet" />
-
-	<!-- jQuery (required) -->
 	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-	<!-- Select2 JS -->
 	<script
 		src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
-    <script src="js/pendingAreaMaster.js"></script>
+	<script src="js/pendingAreaMaster.js"></script>
 	<script src="js/adminscript.js"></script>
 	<script>
 		$(document).ready(function() {

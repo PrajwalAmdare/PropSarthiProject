@@ -30,13 +30,14 @@ pageEncoding="ISO-8859-1"%> -->
 	integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
 	crossorigin="anonymous"></script>
 <title>Properties</title>
-<link rel="stylesheet" href="property2.css" />
+<link rel="stylesheet" href="admin.css" />
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Jost&display=swap"
 	rel="stylesheet">
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
 
 <style>
 @import
@@ -156,18 +157,36 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 100
+
+
 %
 {
 opacity
+
+
 :
-1;
+
+
+1
+;
+
+
 }
 0
+
+
 %
 {
 opacity
+
+
 :
-0;
+
+
+0
+;
+
+
 }
 }
 @
@@ -176,18 +195,36 @@ keyframes dropdown-animate { 0% {
 }
 
 100
+
+
 %
 {
 opacity
+
+
 :
-1;
+
+
+1
+;
+
+
 }
 0
+
+
 %
 {
 opacity
+
+
 :
-0;
+
+
+0
+;
+
+
 }
 }
 
@@ -481,27 +518,28 @@ opacity
 
 /* Main section */
 main {
-	margin-top: 10px;
-	margin-left: 10px;
+	margin-top: 70px;
 	padding: 20px;
+	margin-left: 250px;
 }
 
-.property-container {
+.view-container {
 	display: flex;
+	/* background-color: red; */
 	width: 100%;
+	gap: 10px
 }
 
-.property-card {
-	width: 85%;
-	margin-left: 15%;
-	margin-right: auto;
-	margin-top: 60px;
+.view-card {
+	width: 70%;
+	/* margin-left: 15%; 
+  margin-right: auto; */
+	/* margin-top: 60px; */
 	border: 1px solid #ddd;
 	border-radius: 12px;
 	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 	overflow: hidden;
 	font-family: 'Segoe UI', sans-serif;
-	background-color: #fff;
 }
 
 .image-wrapper {
@@ -515,28 +553,28 @@ main {
 	width: 100%;
 	height: 500px;
 	object-fit: cover;
-	border-radius: 10px 10px 0 0; /* Rounded top only */
+	border-radius: 10px;
 	display: block;
 }
 
-.property-card .content {
+.view-card .content-view {
 	padding: 20px;
 }
 
-.property-card .title {
+.view-card .title-view {
 	font-size: 23px;
 	font-weight: bold;
 	color: #333;
 	margin-bottom: 10px;
 }
 
-.property-card .description {
+.view-card .description {
 	font-size: 15px;
 	color: #666;
 	line-height: 1.5;
 }
 
-.title1 {
+.title1-view {
 	font-size: 16px;
 	font-weight: normal;
 	display: flex;
@@ -560,37 +598,37 @@ main {
 	margin-right: 6px;
 }
 
-.description {
+.description-view {
 	font-size: 14px;
 	color: #444;
 	margin-top: 8px;
 	line-height: 1.5;
 }
 
-.description1 {
+.description1-view {
 	font-size: 18px;
 	color: #444;
 	margin-top: 8px;
 	line-height: 1.5;
 }
 
-.price-row {
+.price-row-view {
 	display: flex;
 	justify-content: flex-end;
 	align-items: flex-end;
 }
 
-.price-text {
+.price-text-view {
 	text-align: right;
 }
 
-.description-price {
+.description-price-view {
 	font-size: 15px;
 	color: #333;
 	margin: 0;
 }
 
-.price {
+.price-view {
 	font-size: 22px;
 	color: #007BFF;
 	font-weight: bold;
@@ -605,9 +643,9 @@ main {
 /* side card */
 .side-card {
 	width: 35%;
-	margin-left: 10px;
-	margin-right: auto;
-	margin-top: 60px;
+	/* margin-left: 10px;
+  margin-right: auto; */
+	background-color: blue;
 	border: 1px solid #ddd;
 	border-radius: 12px;
 	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
@@ -660,7 +698,7 @@ main {
 }
 
 /* photo */
-.photo-gallery {
+.photo-gallery-view {
 	background-color: #fff;
 	border: 1px solid #ddd;
 	border-radius: 12px;
@@ -670,9 +708,9 @@ main {
 	position: relative;
 	overflow: hidden;
 	min-height: 350px;
-	width: 80%;
-	margin-left: 15%;
-	margin-right: auto;
+	width: 100%;
+	/* margin-left: 15%;
+	margin-right: auto; */
 }
 
 .photo-track {
@@ -718,26 +756,26 @@ main {
 }
 
 /*  */
-.property-card.feature-card {
+.view-card.feature-card-view {
 	padding: 25px;
 	border: 1px solid #ddd;
 	border-radius: 12px;
 	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 	background-color: #fff;
 	font-family: 'Segoe UI', sans-serif;
-	width: 80%;
-	margin-left: 15%;
-	margin-right: auto;
-	margin-top: 20px;
+	width: 100%;
+	/* margin-left: 15%;*/ */
+		/* margin-right: auto; */
+	margin-top: 40px;
 }
 
-.property-card.feature-card h3 {
+.view-card.feature-card-view h3 {
 	font-size: 20px;
 	font-weight: bold;
 	margin-bottom: 20px;
 }
 
-.feature-list {
+.feature-list-view {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	gap: 12px 30px;
@@ -768,9 +806,10 @@ main {
 }
 
 .check-icon::before {
-	content: "✓"; /* Unicode check mark */
+	content: "\2714"; /* Unicode check mark */
 }
 </style>
+
 
 </head>
 
@@ -783,26 +822,26 @@ main {
 
 	<main>
 
-		<input type="hidden" id="id" name="id">
-		<div class="property-container">
-			<div class="property-card">
+		<!-- <input type="hidden" id="id" name="id"> -->
+		<div class="view-container">
+			<div class="view-card">
 				<div class="image-wrapper">
 					<img
 						src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
 						alt="Property Image">
 				</div>
 
-				<div class="content">
-					<div class="title">98AB Alexander Court, London</div>
-					<div class="title1">
+				<div class="content-view">
+					<div class="title-view">98AB Alexander Court, London</div>
+					<div class="title1-view">
 						<i class="fa-solid fa-location-dot"
 							style="color: #8C57FF; margin-right: 6px;"></i> <span
 							style="font-weight: normal;">45 Connor St. London, 44523</span>
 					</div>
-					<div class="price-row">
-						<div class="price-text">
-							<p class="description-price">Price Range</p>
-							<span class="price">₹ 75,00,000 - 85,00,000</span>
+					<div class="price-row-view">
+						<div class="price-text-view">
+							<p class="description-price-view">Price Range</p>
+							<span class="price-view">&#8377; 75,00,000 - 85,00,000</span>
 						</div>
 					</div>
 
@@ -810,24 +849,23 @@ main {
 						<i class="fa-solid fa-tools"></i> Under Construction
 					</div>
 
-					<p class="description">Completion by Mar, 2026</p>
+					<p class="description-view">Completion by Mar, 2026</p>
 
-					<p class="description1">3 BHK</p>
+					<p class="description1-view">3 BHK</p>
 
 					<p class="long-description">
 					<h4>
 						<strong>Description</strong>
 					</h4>
-					This luxurious 3 BHK apartment offers spacious interiors, modern
-					amenities, and a prime location in the heart of the city. Designed
-					with attention to detail, the unit features high ceilings, large
-					windows for ample natural light, and top-quality fittings. Ideal
-					for families looking for comfort, convenience, and a prestigious
-					address. Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-					Odit, eveniet corrupti tenetur, ratione voluptas iusto commodi sit
-					totam soluta, repellendus doloremque. Facere fuga exercitationem
-					voluptatum saepe nihil expedita et iusto?
-					</p>
+					<p>This luxurious 3 BHK apartment offers spacious interiors,
+						modern amenities, and a prime location in the heart of the city.
+						Designed with attention to detail, the unit features high
+						ceilings, large windows for ample natural light, and top-quality
+						fittings. Ideal for families looking for comfort, convenience, and
+						a prestigious address. Lorem ipsum dolor sit, amet consectetur
+						adipisicing elit. Odit, eveniet corrupti tenetur, ratione voluptas
+						iusto commodi sit totam soluta, repellendus doloremque. Facere
+						fuga exercitationem voluptatum saepe nihil expedita et iusto?</p>
 
 				</div>
 			</div>
@@ -840,7 +878,7 @@ main {
 						<span class="label">Layout:</span> <span class="value"
 							id="layoutValue"></span>
 					</div>
-					
+
 					<div class="detail-item">
 						<span class="label">Super Built-up Area:</span> <span
 							class="value" id="superBuiltupAreaValue"></span>
@@ -872,7 +910,7 @@ main {
 		</div>
 
 		<!-- photo -->
-		<div class="photo-gallery">
+		<div class="photo-gallery-view">
 			<button class="scroll-btn left" onclick="scrollGallery(-1)">&#10094;</button>
 			<div class="photo-track" id="galleryTrack2">
 				<img
@@ -890,9 +928,9 @@ main {
 
 
 		<!--  -->
-		<div class="property-card feature-card">
+		<div class="view-card feature-card-view" style="margin-top: 20px">
 			<h3>Amenities</h3>
-			<ul class="feature-list">
+			<ul class="feature-list-view">
 				<li><span class="check-icon"></span> Swimming pool</li>
 				<li><span class="check-icon"></span> Terrace</li>
 				<li><span class="check-icon"></span> GYM</li>
@@ -906,9 +944,9 @@ main {
 			</ul>
 		</div>
 
-		<div class="property-card feature-card">
+		<div class="view-card feature-card-view" style="margin-top: 20px">
 			<h3>Landmark</h3>
-			<ul class="landmark-list">
+			<ul class="feature-list-view">
 				<li><span class="check-icon"></span> University</li>
 				<li><span class="check-icon"></span> Market Area</li>
 				<li><span class="check-icon"></span> GYM</li>
