@@ -25,11 +25,18 @@ import com.tushar.DTOs.AgentUserDTO;
 import com.tushar.DTOs.ApiResponse;
 import com.tushar.Model.agentUser;
 import com.tushar.enumClasses.IsActive;
+import com.tushar.repository.AgentUserRepo;
 import com.tushar.util.UrlUtils;
 
 @RestController
 @RequestMapping("/api/AgentUser")
 public class AgentUserController extends BaseControler {
+
+    private final AgentUserRepo agentUserRepo;
+
+    AgentUserController(AgentUserRepo agentUserRepo) {
+        this.agentUserRepo = agentUserRepo;
+    }
 
 	@PostMapping("/sendOtpForRegistration")
 	public ResponseEntity<ApiResponse<String>> sendOtp(@RequestParam String MobileNo) {
@@ -104,6 +111,9 @@ public class AgentUserController extends BaseControler {
 	        String basePath = UrlUtils.getBaseImagePath(request);
 
 	        AgentUserDTO dto = AgentUserDTO.fromEntity(a);
+	        
+	        a.setLetestOtp(null);
+	        agentUserRepo.save(a);
 
 	        return ResponseEntity.ok(new ApiResponse<>(true, "OTP Verify Success", dto));
 

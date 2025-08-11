@@ -17,12 +17,19 @@ import org.springframework.web.bind.annotation.RestController;
 import com.tushar.DTOs.ApiResponse;
 import com.tushar.Model.Admin;
 import com.tushar.enumClasses.IsActive;
+import com.tushar.repository.AdminRepo;
 import com.tushar.util.UrlUtils;
 
 @RestController
 @CrossOrigin(origins = "*",allowedHeaders = "*")
 @RequestMapping("/api/Admin")
 public class AdminController  extends BaseControler{
+
+    private final AdminRepo adminRepo;
+
+    AdminController(AdminRepo adminRepo) {
+        this.adminRepo = adminRepo;
+    }
 
 	@PostMapping("/SendOTP")
 	public ResponseEntity<ApiResponse<String>> sendOTPAPI(@RequestParam("MobileNo") String mobileNo) {
@@ -64,12 +71,16 @@ public class AdminController  extends BaseControler{
 	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
 	                    .body(new ApiResponse<>(false, "Mobile number is not registered", null));
 	        }
+	        
+	        
 
 	        if (!otp.equals(admin.getLetestOtp())) {
 	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
 	                    .body(new ApiResponse<>(false, "OTP verification failed", null));
 	        }
 
+	        admin.setLetestOtp(null);
+	        adminRepo.save(admin);
 	        return ResponseEntity.ok(new ApiResponse<>(true, "OTP verified", admin));
 
 	    } catch (Exception e) {

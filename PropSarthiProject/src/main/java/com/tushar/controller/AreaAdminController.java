@@ -110,7 +110,9 @@ public class AreaAdminController extends BaseControler {
 	            return ResponseEntity.ok(new ApiResponse<>(false, "OTP Verify Failed", null));
 	        }
 
-	        // Set base path (e.g., http://localhost:8080/images or /uploads)
+	        a.setLetestOtp(null); 
+	        areaAdminRepo.save(a);
+	       
 	        String basePath = UrlUtils.getBaseImagePath(request);
 
 	        // Map to DTO

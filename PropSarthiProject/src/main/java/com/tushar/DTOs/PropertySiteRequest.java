@@ -19,10 +19,10 @@ public class PropertySiteRequest {
 
     private String ageOfProperty;
     private String waterSource;
-    private String powerBackup;
+    private IsActive powerBackup;
     private String priceRange;
 
-    private IsActive allInclusivePrice;          // expect Y / N
+    private IsActive allIncluivePrice;          // expect Y / N
     private IsActive priceNegotable;             // expect Y / N
     private IsActive taxAndGovChargesExcluded;   // expect Y / N
 
@@ -131,23 +131,19 @@ public class PropertySiteRequest {
 	public void setWaterSource(String waterSource) {
 		this.waterSource = waterSource;
 	}
-	public String getPowerBackup() {
-		return powerBackup;
-	}
-	public void setPowerBackup(String powerBackup) {
-		this.powerBackup = powerBackup;
-	}
+	
 	public String getPriceRange() {
 		return priceRange;
 	}
 	public void setPriceRange(String priceRange) {
 		this.priceRange = priceRange;
 	}
-	public IsActive getAllInclusivePrice() {
-		return allInclusivePrice;
+	
+	public IsActive getAllIncluivePrice() {
+		return allIncluivePrice;
 	}
-	public void setAllInclusivePrice(IsActive allInclusivePrice) {
-		this.allInclusivePrice = allInclusivePrice;
+	public void setAllIncluivePrice(IsActive allIncluivePrice) {
+		this.allIncluivePrice = allIncluivePrice;
 	}
 	public IsActive getPriceNegotable() {
 		return priceNegotable;
@@ -292,6 +288,12 @@ public class PropertySiteRequest {
 	}
 	public void setDistrictName(String districtName) {
 		this.districtName = districtName;
+	}
+	public IsActive getPowerBackup() {
+		return powerBackup;
+	}
+	public void setPowerBackup(IsActive powerBackup) {
+		this.powerBackup = powerBackup;
 	}
 	
 }

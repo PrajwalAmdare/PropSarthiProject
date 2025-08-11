@@ -33,12 +33,19 @@ import com.tushar.Model.Customers;
 import com.tushar.Model.Inquiry;
 import com.tushar.Model.PropertySite;
 import com.tushar.enumClasses.IsActive;
+import com.tushar.repository.CustomerRepo;
 import com.tushar.util.UrlUtils;
 
 @RestController
 @CrossOrigin(origins = "*", allowedHeaders = "*")
 @RequestMapping("/api/Customer")
 public class CustomerController extends BaseControler {
+
+    private final CustomerRepo customerRepo;
+
+    CustomerController(CustomerRepo customerRepo) {
+        this.customerRepo = customerRepo;
+    }
 
 	@PostMapping("/sendOtpForRegistration")
 	public ResponseEntity<ApiResponse<String>> sendOtp(@RequestParam String MobileNo) {
@@ -106,6 +113,9 @@ public class CustomerController extends BaseControler {
 			}
 
 			CustomerDTO dto = CustomerDTO.fromEntity(customer);
+			
+			customer.setLetestOtp(null);
+			customerRepo.save(customer);
 
 			return ResponseEntity.ok(new ApiResponse<>(true, "OTP Verify Success", dto));
 
@@ -116,7 +126,7 @@ public class CustomerController extends BaseControler {
 
 	@PostMapping("/SignUp")
 	public ResponseEntity<ApiResponse<Map<String, Object>>> signup(@RequestParam String name, @RequestParam String adrs,
-			@RequestParam String email, @RequestParam String mobile, @RequestParam String password) {
+			@RequestParam String email, @RequestParam String mobile, @RequestParam(required = false) String password) {
 
 		Map<String, Object> data = new HashMap<>();
 

@@ -65,11 +65,25 @@ public class JSPController {
 	    return "viewproperty";
 	  }
 	 
-	 @GetMapping({"viewagent"})
+	 @GetMapping({"/viewagent"})
 	 public String viewagent() {
 		 return "viewagent";
 	 }
 	 
+	 @GetMapping({"/pendingAreaMaster"})
+	 public String pendingAreaMaster() {
+		 return "pendingAreaMaster";
+	 }
+	 
+	 @GetMapping({"/propSarthiAreaMaster"})
+	 public String propSarthiAreaMaster() {
+		 return "propSarthiAreaMaster";
+	 }
+	 
+	 @GetMapping({"/viewPendingAreaMaster"})
+	 public String viewPendingAreaMaster() {
+		 return "viewPendingAreaMaster";
+	 }
 	
 } 
 	 

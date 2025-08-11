@@ -79,17 +79,17 @@ pageEncoding="ISO-8859-1"%> -->
 
 				<ul id="area-master-nav" class="nav-content collapse"
 					style="list-style-type: none;">
-					<li><a href="addArea"> <i class="fa-solid fa-plus"></i> <span
+					<li><a href="pendingAreaMaster"> <i class="fa-solid fa-plus"></i> <span
 							style="font-family: 'Jost'">Approval Pending Area Master</span>
 					</a></li>
-					<li><a href="areaMaster"> <i class="fa-solid fa-map-pin"></i>
-							<span style="font-family: 'Jost'">Joined Areas</span>
+					<li><a href="propSarthiAreaMaster"> <i class="fa-solid fa-map-pin"></i>
+							<span style="font-family: 'Jost'">PropSarthi Area Master</span>
 					</a></li>
 				</ul></li>
 
 			<li class="nav-item"><a href="agent" class="nav-link"
 				style="display: block"> <i class="fa-solid fa-user-tie"></i> <span
-					style="font-family: 'Jost', sans-serif">Agent</span>
+					style="font-family: 'Jost', sans-serif">Channel Partner</span>
 			</a></li>
 
 			<li class="nav-item"><a href="customer" class="nav-link"

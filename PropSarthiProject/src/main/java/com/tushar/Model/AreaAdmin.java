@@ -59,7 +59,7 @@ public class AreaAdmin {
 	@Column(unique = true)
 	private String amId;
 	
-	@OneToMany(mappedBy = "areaAdmin",cascade = CascadeType.ALL,orphanRemoval = true,fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "areaAdmin",fetch = FetchType.LAZY)
 	private List<PropertySite> propertySites = new ArrayList<>();
 
 	
