@@ -154,26 +154,40 @@ h1, h2, h3, h4, h5, h6 {
 -webkit-keyframes dropdown-animate { 0% {
 	opacity: 0;
 }
-100%
+
+100
+%
 {
-opacity:1;
+opacity
+:
+1;
 }
-0%
+0
+%
 {
-opacity:0;
+opacity
+:
+0;
 }
 }
 @
 keyframes dropdown-animate { 0% {
 	opacity: 0;
 }
-100%
+
+100
+%
 {
-opacity:1;
+opacity
+:
+1;
 }
-0%
+0
+%
 {
-opacity:0;
+opacity
+:
+0;
 }
 }
 
@@ -585,7 +599,7 @@ main {
 	background-color: #afa8a8;
 }
 
-/* contact */
+/*  contact 
 .info-row {
 	display: flex;
 	justify-content: space-between;
@@ -596,12 +610,12 @@ main {
 }
 
 .info-box {
-	/* background-color: #f7f7f7; */
+	background-color: #f7f7f7;
 	border-radius: 10px;
 	padding: 15px;
 	min-width: 250px;
 	flex: 1;
-	/* box-shadow: 0 0 5px rgba(0,0,0,0.05); */
+	 box-shadow: 0 0 5px rgba(0,0,0,0.05); 
 }
 
 .info-box label {
@@ -624,11 +638,218 @@ main {
 	border-radius: 20px;
 	width: fit-content;
 	color: white;
-	background-color: #28a745; /* Green color */
+	background-color: #28a745;  Green color 
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+ */
+
+/* New portion start */
+.info-row {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	margin-top: 25px;
+	margin-left: 10px;
+	gap: 10px;
+}
+
+.info-box {
+	border-radius: 10px;
+	padding: 15px;
+	min-width: 250px;
+	flex: 1;
+}
+
+.info-box label {
+	font-weight: bold;
+	display: block;
+	margin-bottom: 5px;
+	padding-left: 25px;
+	position: relative;
+}
+
+.info-box1 {
+	border-radius: 10px;
+	padding: 15px;
+	min-width: 250px;
+	flex: 1;
+}
+
+.info-box1 label {
+	font-weight: bold;
+	display: block;
+	margin-bottom: 5px;
+	padding-left: 0px;
+	position: relative;
+}
+
+.info-box p, .info-box span {
+	margin: 0;
+}
+
+.info-box1 p, .info-box1 span {
+	margin: 0;
+}
+
+.phone-text {
+	color: blue;
+	font-weight: bold;
+}
+
+.info-box.email label::before {
+	content: "\2709";
+	position: absolute;
+	left: 0;
+	color: #007bff;
+}
+
+.info-box.phone label::before, .info-box.alt-phone label::before {
+	content: "\260E";
+	position: absolute;
+	left: 0;
+	color: #007bff;
+}
+
+.info-box.location label::before {
+	content: "\1F4CD";
+	position: absolute;
+	left: 0;
+	color: red;
+}
+
+.info-box.status1 label::before {
+	content: "\2714";
+	position: absolute;
+	left: 0;
+	color: green;
+}
+
+.status {
+	display: block;
+	padding: 5px 12px;
+	font-size: 14px;
+	font-weight: 600;
+	border-radius: 20px;
+	width: fit-content;
+	color: white;
+	background-color: #28a745;
 	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+.info-box.property label::before {
+	content: "\1F3E0";
+	position: absolute;
+	left: 0;
+	color: #007bff;
+}
+
+.info-box.id label::before {
+	content: "\1F4B0";
+	position: absolute;
+	left: 0;
+	color: #007bff;
+}
+
+/* View button */
+.view-btn {
+	background: #007bff;
+	color: white;
+	border: none;
+	padding: 4px 8px;
+	font-size: 12px;
+	border-radius: 4px;
+	margin-left: 0px;
+	cursor: pointer;
+}
+
+.view-btn:hover {
+	background: #0056b3;
+}
+
+/* Popup styling */
+.popup {
+	display: none;
+	position: fixed;
+	z-index: 1000;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.6);
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.popup.show {
+	display: block;
+	opacity: 1;
+}
+
+.popup-content {
+	background: white;
+	margin: 8% auto;
+	padding: 20px;
+	border-radius: 8px;
+	width: 80%;
+	max-width: 600px;
+	max-height: fit-content;
+	position: relative;
+}
+
+.popup-content img {
+	width: 100%;
+	height: 100%;
+	border-radius: 5px;
+}
+
+.close {
+	position: absolute;
+	top: 10px;
+	right: 15px;
+	font-size: 24px;
+	cursor: pointer;
+	color: red;
+}
+
+.btn-group1 {
+	margin-top: 10px;
+	display: flex;
+	margin-right: 20px;
+	margin-bottom: 20px;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.approve-btn {
+	background: #28a745;
+	color: white;
+	border: none;
+	min-width: 100px;
+	padding: 6px 12px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.reject-btn {
+	background: #dc3545;
+	color: white;
+	border: none;
+	min-width: 100px;
+	padding: 6px 12px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.approve-btn:hover {
+	background: #218838;
+}
+
+.reject-btn:hover {
+	background: #c82333;
+}
+/* End New portion */
 /* card */
 .card-container {
 	display: flex;
@@ -713,15 +934,18 @@ main {
 
 		<div class="property-container1">
 			<div class="property-card1">
-				
-				<!-- Property Image -->
+
+				<!--  Property Image 
 				<div class="image-wrapper">
-					<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Property Image">
-				</div>
+					<img
+						src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+						alt="Property Image">
+				</div> -->
 
 				<!-- Customer Profile -->
 				<div class="customer-card">
-					<img id="profileImage" src="default-profile.png" alt="Profile Picture" class="profile-img" />
+					<img id="profileImage" src=""
+						alt="Profile Picture" class="profile-img" />
 
 					<div class="customer-details">
 						<div id="customerName" class="customername">--</div>
@@ -729,58 +953,79 @@ main {
 					</div>
 
 					<div class="customer-actions">
-						<button class="action-btn"><i class="fas fa-pen"></i></button>
-						<button class="action-btn"><i class="fas fa-share-nodes"></i></button>
+						<button class="action-btn">
+							<i class="fas fa-pen"></i>
+						</button>
+						<button class="action-btn">
+							<i class="fas fa-share-nodes"></i>
+						</button>
 					</div>
 				</div>
 
-				<!-- Info Rows -->
+				<!-- new portion -->
 				<div class="info-row">
-					<div class="info-box">
+					<div class="info-box email">
 						<label>Email Address</label>
 						<p id="customerEmail">--</p>
 					</div>
-					<div class="info-box">
+					<div class="info-box phone">
 						<label>Phone Number</label>
 						<p id="customerPhone">--</p>
 					</div>
-					<div class="info-box">
+					<div class="info-box alt-phone">
 						<label>Alternate Phone</label>
 						<p id="customerAltPhone">--</p>
 					</div>
-					<div class="info-box">
+					<div class="info-box location">
 						<label>Location</label>
 						<p id="customerLocation">--</p>
 					</div>
-					<div class="info-box">
-						<label>Status</label>
-						<span id="customerStatus" class="status">--</span>
+				</div>
+
+				<div class="info-row">
+					<div class="info-box1 status1">
+						<label>Status</label> <span id="customerStatus" class="status">--</span>
 					</div>
-					<div class="info-box">
+					<div class="info-box1 industry">
 						<label>Industry Focus</label>
 						<p id="industryFocus">--</p>
 					</div>
-					<div class="info-box">
+					<div class="info-box property">
 						<label>Property Focus</label>
 						<p id="propertyFocus">--</p>
 					</div>
-					<div class="info-box">
+					<div class="info-box id">
 						<label>AM ID</label>
 						<p id="amIdDisplay">--</p>
 					</div>
 				</div>
 
-				<!-- Document Images -->
 				<div class="info-row">
-					<div class="info-box">
+					<div class="info-box1 status1">
 						<label>Aadhar Card</label>
-						<img id="aadharCardPhoto" src="default-doc.png" alt="Aadhar Card" class="doc-img" />
+						<button class="view-btn"
+							onclick="openPopup('http://103.14.99.198:8082/PropSarthiProject/images/AreaAdmin_aadharCardPhoto_9.jpeg')">View</button>
 					</div>
-					<div class="info-box">
+					<div class="info-box1 industry">
 						<label>RERA Certificate</label>
-						<img id="reraCertificationPhoto" src="default-doc.png" alt="RERA Certificate" class="doc-img" />
+						<button class="view-btn"
+							onclick="openPopup('http://103.14.99.198:8082/PropSarthiProject/images/AreaAdmin_aadharCardPhoto_9.jpeg')">View</button>
 					</div>
 				</div>
+
+				<!-- Popup -->
+				<div id="popup" class="popup">
+					<div class="popup-content">
+						<span class="close" onclick="closePopup()">&times;</span> <img
+							id="popupImage" src="" alt="Document">
+					</div>
+				</div>
+
+				<div class="btn-group1">
+					<button class="approve-btn" id="approveBtn">Approve</button>
+					<button class="reject-btn">Reject</button>
+				</div>
+
 
 			</div>
 		</div>
@@ -816,7 +1061,7 @@ main {
 	                if (imageBasePath && areaAdmin.photo) {
 	                    $("#profileImage")
 	                        .attr("src", `${imageBasePath}/${areaAdmin.photo}`)
-	                        .on("error", function () { $(this).attr("src", "default-profile.png"); });
+	                        .on("error", function () { $(this).attr("src", ""); });
 	                }
 
 	                // Basic Info
@@ -845,14 +1090,14 @@ main {
 	                if (areaAdmin.aadharCardPhoto) {
 	                    $("#aadharCardPhoto")
 	                        .attr("src", `${imageBasePath}/${areaAdmin.aadharCardPhoto}`)
-	                        .on("error", function () { $(this).attr("src", "default-doc.png"); });
+	                        .on("error", function () { $(this).attr("src", " "); });
 	                }
 
 	                // RERA Certificate Photo
 	                if (areaAdmin.reraCertificationPhoto) {
 	                    $("#reraCertificationPhoto")
 	                        .attr("src", `${imageBasePath}/${areaAdmin.reraCertificationPhoto}`)
-	                        .on("error", function () { $(this).attr("src", "default-doc.png"); });
+	                        .on("error", function () { $(this).attr("src", " "); });
 	                }
 	            } else {
 	                alert("areaAdmin not found.");
@@ -866,7 +1111,85 @@ main {
 	});
 	</script>
 
+	<script>
+	$("#approveBtn").click(function () {
+	    const urlParams = new URLSearchParams(window.location.search);
+	    const amId = urlParams.get('amId'); // From URL
+	    const adminId = amId; // From hidden or input field
+	    const status = "N"; // Approve
+
+	    if (!amId || !adminId) {
+	        alert("IDs are missing!");
+	        return;
+	    }
+
+	    $.ajax({
+	        url: '/PropSarthiProject/api/AreaAdmin/updateAreaAdminStatus/' + encodeURIComponent(amId)
+	             + '?adminId=' + encodeURIComponent(adminId)
+	             + '&status=' + encodeURIComponent(status),
+	        type: 'PUT',
+	        success: function (response) {
+	            console.log("API Response:", response);
+	            if (response && response.status) {
+	                alert(response.message);
+	            } else {
+	                alert("Something went wrong!");
+	            }
+	        },
+	        error: function (xhr) {
+	            console.error("Error:", xhr);
+	            alert("Error while approving Area Admin");
+	        }
+	    });
+	});
+
+
+</script>
+
+
+
+ <script>
+  // new portion start
+// Popup functionality
+  // Open the popup with the given image
+function openPopup(imageSrc) {
+  const popup = document.getElementById("popup");
+  const popupImage = document.getElementById("popupImage");
+
+  popupImage.src = imageSrc;
+  popup.style.display = "flex";
+  
+  // Small fade-in animation
+  setTimeout(() => {
+    popup.classList.add("show");
+  }, 10);
+}
+
+// Close the popup
+function closePopup() {
+  const popup = document.getElementById("popup");
+  popup.classList.remove("show");
+  
+  // Wait for animation to finish before hiding
+  setTimeout(() => {
+    popup.style.display = "none";
+    document.getElementById("popupImage").src = "";
+  }, 200);
+}
+
+// Close popup when clicking outside the image
+document.getElementById("popup").addEventListener("click", function (e) {
+  if (e.target === this) {
+    closePopup();
+  }
+});
+// end of new portion
+
+</script>
+
 	<script src="js/adminscript.js"></script>
+	
+	
 </body>
 
 </html>
