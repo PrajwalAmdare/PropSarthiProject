@@ -109,18 +109,16 @@ pageEncoding="ISO-8859-1"%> -->
   <!-- Row 5 -->
    <div class="input-fields">
     <div class="input-box">
-      <label for="city">Postal Code</label>
+      <label for="city">Country</label>
       <input type="text" id="city" name="city"  />
     </div>
 
     <div class="input-box">
-      <label for="pincode">Country</label>
+      <label for="pincode">Postal Code</label>
       <input type="number" id="pincode" name="pincode"  />
     </div>
   </div>
-  <div class="save-button-wrapper">
-  <button type="submit" class="save-button">Save</button>
-</div>
+
 
     </form>
   </div>
