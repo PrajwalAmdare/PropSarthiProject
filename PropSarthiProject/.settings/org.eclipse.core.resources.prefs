@@ -3,6 +3,7 @@ encoding//src/main/java=UTF-8
 encoding//src/main/resources=UTF-8
 encoding//src/main/webapp/WEB-INF/jsp/index.jsp=UTF-8
 encoding//src/main/webapp/WEB-INF/jsp/property.jsp=UTF-8
+encoding//src/main/webapp/WEB-INF/jsp/viewPendingAreaMaster.jsp=UTF-8
 encoding//src/main/webapp/WEB-INF/jsp/viewagent.jsp=UTF-8
 encoding//src/main/webapp/WEB-INF/jsp/viewenquiry.jsp=UTF-8
 encoding//src/main/webapp/WEB-INF/jsp/viewleads.jsp=UTF-8
