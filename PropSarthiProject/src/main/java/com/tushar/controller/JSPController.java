@@ -70,6 +70,11 @@ public class JSPController {
 		 return "viewagent";
 	 }
 	 
+	 @GetMapping({"/viewleads"})
+	 public String viewLeads() {
+		 return "viewleads";
+	 }
+	 
 	 @GetMapping({"/pendingAreaMaster"})
 	 public String pendingAreaMaster() {
 		 return "pendingAreaMaster";

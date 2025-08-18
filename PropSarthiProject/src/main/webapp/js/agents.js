@@ -1,4 +1,35 @@
 $(document).ready(function() {
+	
+	/*$.ajax({
+				url: "/api/Leads/getOwnLeadByAgent",
+				method: 'GET',
+				success: function(response) {
+					if (response.status && response.data && response.data.length > 0) {
+						$.each(agents, function(index, agent) {
+									rows += `
+						            <tr>
+						                <td class="text-center align-middle">${index + 1}</td>
+						                <td class="text-center align-middle">${agent.name || '-'}</td>
+						                <td class="text-center align-middle">${agent.adres || '-'}</td>
+						                <td class="text-center align-middle">${agent.email || '-'}</td>
+						                <td class="text-center align-middle">${agent.mobile || '-'}</td>
+										<td class="text-center align-middle">${agent.propertyName || '-'}</td>
+										<td class="text-center align-middle">${agent.propertyAddress || '-'}</td>
+										<td class="text-center align-middle">${agent.bhkSize || '-'}</td>
+						            </tr>
+						        `;
+								});
+								$('table tbody').html(rows);
+							}
+					 else {
+						$('table tbody').html('<tr><td colspan="6" class="text-center text-warning">No active agents found for selected location.</td></tr>');
+					}
+				
+				},
+				error: function() {
+								$('table tbody').html('<tr><td colspan="6" class="text-center text-danger">Error loading agent data.</td></tr>');
+							}
+			});*/
 	// Load states on page load
 	$.ajax({
 		url: "/PropSarthiProject/api/AreaAdmin/getAllStatesFromAreaAdmin",
@@ -92,6 +123,8 @@ $(document).ready(function() {
                 <td class="text-center align-middle">${statusBadge}</td>
                 <td>
   <a href="/PropSarthiProject/viewagent?cpid=${agent.cpid}" class="btn btn-sm btn-outline-info">View</a>
+  </td>
+  <td>  <a href="/PropSarthiProject/viewleads?cpid=${agent.cpid}" class="btn btn-sm btn-outline-info">Leads</a>
 </td>
             </tr>
         `;

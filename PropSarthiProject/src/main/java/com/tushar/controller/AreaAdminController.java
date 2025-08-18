@@ -349,6 +349,16 @@ public class AreaAdminController extends BaseControler {
 	    }
 	}
 
-
+	
+	@GetMapping("/countAllAreaAdmin")
+	public ResponseEntity<ApiResponse<Long>> countAllAreaAdmin() {
+	    try {
+	        Long count = areaAdminRepo.count();
+	        return ResponseEntity.ok(new ApiResponse<>(true, "Total Area Admin in system", count));
+	    } catch (Exception ex) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	            .body(new ApiResponse<>(false, "Error occurred: " + ex.getMessage(), null));
+	    }
+	}
 
 }

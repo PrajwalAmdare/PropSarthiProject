@@ -289,5 +289,17 @@ public class LeadsController extends BaseControler {
 
 	    return ResponseEntity.ok(new ApiResponse<>(true, "Notes fetched successfully", dtoList));
 	}
+	
+	
+	@GetMapping("/countAllLeads")
+	public ResponseEntity<ApiResponse<Long>> countAllLeads() {
+	    try {
+	        Long count = leadsRepo.count();
+	        return ResponseEntity.ok(new ApiResponse<>(true, "Total properties in system", count));
+	    } catch (Exception ex) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	            .body(new ApiResponse<>(false, "Error occurred: " + ex.getMessage(), null));
+	    }
+	}
 
 }

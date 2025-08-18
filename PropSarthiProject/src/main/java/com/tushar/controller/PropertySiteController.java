@@ -370,6 +370,7 @@ public class PropertySiteController extends BaseControler {
 	    }
 	}
 
+	//Total property
 	@GetMapping("/countAllProperties")
 	public ResponseEntity<ApiResponse<Long>> countAllProperties() {
 	    try {
@@ -380,6 +381,33 @@ public class PropertySiteController extends BaseControler {
 	            .body(new ApiResponse<>(false, "Error occurred: " + ex.getMessage(), null));
 	    }
 	}
+	
+	
+	//sold property
+	@GetMapping("/countAllSoldProperties/{status}")
+	public ResponseEntity<ApiResponse<Long>> countAgentsByStatus(@PathVariable IsActive status) {
+	    try {
+	        Long count = propertySiteRepository.countByIsActive(status);
+	        String message = (status == IsActive.N ? "Active" : "Inactive") + " agent count fetched";
 
+	        return ResponseEntity.ok(new ApiResponse<>(true, message, count));
+	    } catch (Exception e) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                .body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
+	    }
+	}
 
+	@PutMapping("/updatePropertyStatus/{Id}")
+	public ResponseEntity<ApiResponse<Void>> updateAreaAdminStatus(@PathVariable long Id,
+			@RequestParam String adminId, @RequestParam IsActive status) {
+
+		PropertySite prop = propertySiteRepository.getById(Id);
+		prop.setIsActive(status);
+		prop.setUpdateAt(new Date());
+		prop.setUpdatedBy(adminId);
+		propertySiteRepository.save(prop);
+
+		String message = status == IsActive.Y ? "Area Admin verified" : "Area Admin blocked";
+		return ResponseEntity.ok(new ApiResponse<>(true, message, null));
+	}
 }
