@@ -944,22 +944,19 @@ main {
 
 				<!-- Customer Profile -->
 				<div class="customer-card">
-					<img id="profileImage" src=""
-						alt="Profile Picture" class="profile-img" />
+					<!-- <img id="profileImage" src=""
+						alt="Profile Picture" class="profile-img" /> -->
 
+					<div class="profile-head-img">
+						<img src="upload/profiledemo.webp" alt="Admin Profile"
+							width="60px" height="60px">
+					</div>
 					<div class="customer-details">
 						<div id="customerName" class="customername">--</div>
 						<p id="customerState" class="customerstate">--</p>
 					</div>
 
-					<div class="customer-actions">
-						<button class="action-btn">
-							<i class="fas fa-pen"></i>
-						</button>
-						<button class="action-btn">
-							<i class="fas fa-share-nodes"></i>
-						</button>
-					</div>
+					
 				</div>
 
 				<!-- new portion -->
@@ -996,7 +993,7 @@ main {
 					</div>
 					<div class="info-box id">
 						<label>AM ID</label>
-						<p id="amIdDisplay">--</p>
+						<!--  <p id="amIdDisplay">--</p>-->
 					</div>
 				</div>
 

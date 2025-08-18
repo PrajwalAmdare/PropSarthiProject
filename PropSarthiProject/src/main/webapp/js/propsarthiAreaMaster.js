@@ -36,7 +36,6 @@ function populateAgentTable(areaMaster) {
                 <td class="text-center align-middle">${areaMaster.mobile || '-'}</td>
 				<td class="text-center align-middle">${areaMaster.districtName || '-'}</td>
                 <td class="text-center align-middle">${areaMaster.area || '-'}</td>
-				<td class="text-center align-middle">${areaMaster.updateAt|| '-'}</td>
                 <td class="text-center align-middle">${statusBadge}</td>
                 <td>
   <a href="/PropSarthiProject/viewPropSarthiAreaMaster?amId=${areaMaster.amId}" class="btn btn-sm btn-outline-info">View</a>

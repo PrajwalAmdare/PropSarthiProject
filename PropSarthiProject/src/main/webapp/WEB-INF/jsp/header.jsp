@@ -29,6 +29,8 @@ pageEncoding="ISO-8859-1"%> -->
 	src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
 	integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
 	crossorigin="anonymous"></script>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	
 <title>Header</title>
 <link rel="stylesheet" href="css/admin.css" />
 <link rel="stylesheet"
@@ -68,6 +70,30 @@ pageEncoding="ISO-8859-1"%> -->
 	</header>
 
 	<script src="js/adminscript.js"></script>
+	
+	<script>
+	$.ajax({
+	    url: '/PropSarthiProject/api/Admin/AllUser',
+	    type: 'GET',
+	    success: function (response) {
+	        console.log("full response", response);
+
+	        if (response.status && Array.isArray(response.data) && response.data.length > 0) {
+	            let admin = response.data[0]; // take first admin
+
+	            // update HTML
+	            $("#adminId").text(admin.adminId);
+	            $("#mobile").text(admin.mobile);
+	        }
+	    },
+	    error: function (xhr) {
+	        console.error("Error fetching admin details:", xhr);
+	    }
+	});
+
+
+
+	</script>
 </body>
 
 </html>
