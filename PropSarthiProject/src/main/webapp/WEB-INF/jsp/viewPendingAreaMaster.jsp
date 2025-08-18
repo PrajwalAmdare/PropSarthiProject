@@ -1023,7 +1023,7 @@ main {
 
 				<div class="btn-group1">
 					<button class="approve-btn" id="approveBtn">Approve</button>
-					<button class="reject-btn">Reject</button>
+					<button class="reject-btn" id="rejectBtn">Reject</button>
 				</div>
 
 
@@ -1143,10 +1143,53 @@ main {
 	    });
 	});
 
-
 </script>
 
+<script>
 
+$("#rejectBtn").click(function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const amId = urlParams.get('amId');  // from URL ?amId=PAM1
+
+    if (!amId) {
+        alert("amId not found in URL");
+        return;
+    }
+
+    // Step 1: Get numeric ID from amId
+    $.get("/PropSarthiProject/api/AreaAdmin/GetByAmId/" + amId, function (response) {
+        let id =(response.data?.id); 
+        if (!id) {
+            alert("Area Admin not found!");
+            return;
+        }
+
+        // Step 2: Confirm and delete by ID
+        if (!confirm("Are you sure you want to delete Area Admin with ID " + id + "?")) {
+            return;
+        }
+
+        $.ajax({
+            url: '/PropSarthiProject/api/AreaAdmin/deleteAreaAdmin/' + id,
+            type: 'DELETE',
+            success: function (response) {
+                if (response.success) {
+                    alert(response.message);
+                    window.location.href = "/PropSarthiProject/pendingAreaMaster";
+                } else {
+                    alert("Failed: " + response.message);
+                }
+            },
+            error: function (xhr) {
+                alert("Error deleting Area Admin: " + xhr.responseText);
+            }
+        });
+    }).fail(function () {
+        alert("Invalid amId: " + amId);
+    });
+});
+
+</script>
 
  <script>
   // new portion start
