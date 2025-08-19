@@ -53,7 +53,7 @@ pageEncoding="ISO-8859-1"%> -->
 		</div>
 		<div class="header-right">
 			<div class="d-flex align-items-center">
-				<i class="fa-solid fa-bell toggle-sidebar-btn"></i>
+				
 				<div class="profile-head d-flex" style="gap: 20px">
 					<div style="margin-top: 5px;">
 						<h4 style="margin-bottom: 0px; font-family: Jost;" id="adminId">Admin</h4>

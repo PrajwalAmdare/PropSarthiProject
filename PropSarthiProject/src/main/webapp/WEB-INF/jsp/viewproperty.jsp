@@ -913,15 +913,7 @@ main {
 		<div class="photo-gallery-view">
 			<button class="scroll-btn left" onclick="scrollGallery(-1)">&#10094;</button>
 			<div class="photo-track" id="galleryTrack2">
-				<img
-					src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914"
-					alt="Gallery 1"> <img
-					src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
-					alt="Gallery 2"> <img src="cityview.jpg" alt="Gallery 3">
-				<img src="https://images.unsplash.com/photo-1554995207-c18c203602cb"
-					alt="Gallery 4"> <img
-					src="https://images.unsplash.com/photo-1554995207-c18c203602cb"
-					alt="Gallery 5">
+				
 			</div>
 			<button class="scroll-btn right" onclick="scrollGallery(1)">&#10095;</button>
 		</div>

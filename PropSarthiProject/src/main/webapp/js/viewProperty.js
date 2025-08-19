@@ -122,6 +122,7 @@ $(document).ready(function() {
 				if (response.status && response.data && response.data.Property) {
 					const property = response.data.Property;
 					const basePath = response.data.basePath;
+					
 					renderProperty(basePath, property);
 				} else {
 					$('#property-details').html('<p class="text-danger">Property not found.</p>');
@@ -195,7 +196,7 @@ $(document).ready(function() {
 		galleryTrack.empty(); // Clear existing images
 
 		if (photos.length > 0) {
-			const basePath = property.basePath || 'http://103.14.99.198:8082/PropSarthiProject/images';
+			const basePath ='http://103.14.99.198:8082/PropSarthiProject/images';
 			console.log("Image Base Path:", basePath); // 🔍 log base path
 
 			photos.forEach(photo => {

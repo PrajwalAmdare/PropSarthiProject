@@ -177,7 +177,7 @@ tbody tr{
               <th style="width: 150px; text-align:center;">Area</th>
               <th style="width: 100px; text-align:center;">Status</th>
               <th style="width: 100px; text-align:center;">Action</th>
-               <th style="width: 100px; text-align:center;">Leads</th>
+               <th style="width: 100px; text-align:center;">Own Leads</th>
             </tr>
           </thead>
           <tbody>
