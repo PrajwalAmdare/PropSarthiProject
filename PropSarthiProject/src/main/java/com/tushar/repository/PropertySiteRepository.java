@@ -51,5 +51,7 @@ public interface PropertySiteRepository extends JpaRepository<PropertySite, Long
 
 	List<PropertySite> findByIsActiveOrderByCreateAtDesc(IsActive status);
 
+	PropertySite findAllById(String id);
+
 
 }

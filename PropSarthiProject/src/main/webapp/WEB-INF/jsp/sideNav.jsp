@@ -103,10 +103,10 @@ pageEncoding="ISO-8859-1"%> -->
 					style="font-family: 'Jost', sans-serif">Inquiry</span>
 			</a></li>
 
-			<li class="nav-item"><a href="profile" class="nav-link"
+			<!-- <li class="nav-item"><a href="profile" class="nav-link"
 				style="display: block"> <i class="fa-solid fa-circle-user"></i>
 					<span style="font-family: 'Jost', sans-serif">Profile</span>
-			</a></li>
+			</a></li> -->
 	</aside>
 	<script src="js/adminscript.js"></script>
 </body>
