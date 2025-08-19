@@ -36,9 +36,9 @@ public class JSPController {
 	  }
 
 	 
-	 @GetMapping({"/profile"})
+	 @GetMapping({"/advertisement"})
 	  public String profile() {
-	    return "profile";
+	    return "advertisement";
 	  }
 	 
 	 
