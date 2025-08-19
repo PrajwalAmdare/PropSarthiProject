@@ -398,7 +398,7 @@ public class PropertySiteController extends BaseControler {
 	}
 
 	@PutMapping("/updatePropertyStatus/{Id}")
-	public ResponseEntity<ApiResponse<Void>> updateAreaAdminStatus(@PathVariable long Id,
+	public ResponseEntity<ApiResponse<Void>> updatePropertyStatus(@PathVariable long Id,
 			@RequestParam String adminId, @RequestParam IsActive status) {
 
 		PropertySite prop = propertySiteRepository.getById(Id);
@@ -407,7 +407,7 @@ public class PropertySiteController extends BaseControler {
 		prop.setUpdatedBy(adminId);
 		propertySiteRepository.save(prop);
 
-		String message = status == IsActive.Y ? "Area Admin verified" : "Area Admin blocked";
+		String message = status == IsActive.Y ? "property is verified" : "Property is blocked";
 		return ResponseEntity.ok(new ApiResponse<>(true, message, null));
 	}
 }
