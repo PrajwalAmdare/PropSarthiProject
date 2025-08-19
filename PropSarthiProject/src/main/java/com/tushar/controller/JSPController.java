@@ -90,6 +90,11 @@ public class JSPController {
 		 return "viewPendingAreaMaster";
 	 }
 
+	 @GetMapping({"/viewPropSarthiAreaMaster"})
+	 public String viewPropSarthiAreaMaster() {
+		 return "viewPropSarthiAreaMaster";
+	 }
+
 	 @GetMapping({"viewenquiry"})
 	 public String viewenquiry() {
 		 return "viewenquiry";
