@@ -100,7 +100,7 @@ pageEncoding="ISO-8859-1"%> -->
 			<li class="nav-item"><a href="propertyInquiries"
 				class="nav-link" style="display: block"> <i
 					class="fa-solid fa-circle-user"></i> <span
-					style="font-family: 'Jost', sans-serif">Inquiry</span>
+					style="font-family: 'Jost', sans-serif">Leads</span>
 			</a></li>
 
 			 <li class="nav-item"><a href="advertisement" class="nav-link"
