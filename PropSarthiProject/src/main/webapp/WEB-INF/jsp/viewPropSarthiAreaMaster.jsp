@@ -992,7 +992,7 @@ main {
 						<p id="propertyFocus">--</p>
 					</div>
 					<div class="info-box id">
-						<label>AM ID</label>
+						<!-- <label>AM ID</label> -->
 						<!--  <p id="amIdDisplay">--</p>-->
 					</div>
 				</div>
