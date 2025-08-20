@@ -156,18 +156,48 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 100
+
+
+
+
 %
 {
 opacity
+
+
+
+
 :
-1;
+
+
+
+
+1
+
+
+;
 }
 0
+
+
+
+
 %
 {
 opacity
+
+
+
+
 :
-0;
+
+
+
+
+0
+
+
+;
 }
 }
 @
@@ -176,18 +206,48 @@ keyframes dropdown-animate { 0% {
 }
 
 100
+
+
+
+
 %
 {
 opacity
+
+
+
+
 :
-1;
+
+
+
+
+1
+
+
+;
 }
 0
+
+
+
+
 %
 {
 opacity
+
+
+
+
 :
-0;
+
+
+
+
+0
+
+
+;
 }
 }
 
@@ -956,7 +1016,7 @@ main {
 						<p id="customerState" class="customerstate">--</p>
 					</div>
 
-					
+
 				</div>
 
 				<!-- new portion -->
@@ -1000,13 +1060,11 @@ main {
 				<div class="info-row">
 					<div class="info-box1 status1">
 						<label>Aadhar Card</label>
-						<button class="view-btn"
-							onclick="openPopup('http://103.14.99.198:8082/PropSarthiProject/images/AreaAdmin_aadharCardPhoto_9.jpeg')">View</button>
+						<button class="view-btn" id="viewAadharBtn">View</button>
 					</div>
 					<div class="info-box1 industry">
 						<label>RERA Certificate</label>
-						<button class="view-btn"
-							onclick="openPopup('http://103.14.99.198:8082/PropSarthiProject/images/AreaAdmin_aadharCardPhoto_9.jpeg')">View</button>
+						<button class="view-btn" id="viewReraBtn">View</button>
 					</div>
 				</div>
 
@@ -1017,7 +1075,7 @@ main {
 							id="popupImage" src="" alt="Document">
 					</div>
 				</div>
-		</div>
+			</div>
 		</div>
 
 	</main>
@@ -1044,11 +1102,10 @@ main {
 
 	            if (response.status && response.data) {
 	                const areaAdmin = response.data;
-	                const imageBasePath = "http://103.14.99.198:8082/PropSarthiProject/images";
+	                const imageBasePath =  "http://103.14.99.198:8082/PropSarthiProject/images";
 
-	                console.log("imageBasePath Response:", imageBasePath);
 	                // Profile Image
-	                if (imageBasePath && areaAdmin.photo) {
+	                if (areaAdmin.photo) {
 	                    $("#profileImage")
 	                        .attr("src", `${imageBasePath}/${areaAdmin.photo}`)
 	                        .on("error", function () { $(this).attr("src", ""); });
@@ -1076,21 +1133,37 @@ main {
 	                $("#propertyFocus").text(areaAdmin.propertyFocus || "--");
 	                $("#amIdDisplay").text(areaAdmin.amId || "--");
 
-	                // Aadhar Card Photo
-	                if (areaAdmin.aadharCardPhoto) {
-	                    $("#aadharCardPhoto")
-	                        .attr("src", `${imageBasePath}/${areaAdmin.aadharCardPhoto}`)
-	                        .on("error", function () { $(this).attr("src", ""); });
-	                }
+	                // ===================== IMAGE BUTTONS =====================
+					
+	                // Aadhaar button
+	                $("#viewAadharBtn").off("click").on("click", function () {
+	                    if (areaAdmin.aadharCardPhoto) {
+	                        openPopup(imageBasePath +"/"+ areaAdmin.aadharCardPhoto);
+	                    } else {
+	                        alert("Aadhar Card not uploaded!");
+	                    }
+	                });
 
-	                // RERA Certificate Photo
-	                if (areaAdmin.reraCertificationPhoto) {
-	                    $("#reraCertificationPhoto")
-	                        .attr("src", `${imageBasePath}/${areaAdmin.reraCertificationPhoto}`)
-	                        .on("error", function () { $(this).attr("src", ""); });
-	                }
+	                // RERA button
+	                $("#viewReraBtn").off("click").on("click", function () {
+	                    if (areaAdmin.reraCertificationPhoto) {
+	                    	openPopup(imageBasePath +"/"+ areaAdmin.reraCertificationPhoto);
+	                    } else {
+	                        alert("RERA Certificate not uploaded!");
+	                    }
+	                });
+
+	                // Profile button (optional if you want a "View Profile Photo" button)
+	                $("#viewProfileBtn").off("click").on("click", function () {
+	                    if (areaAdmin.photo) {
+	                        openPopup(`${imageBasePath}/${areaAdmin.photo}`);
+	                    } else {
+	                        alert("Profile photo not uploaded!");
+	                    }
+	                });
+
 	            } else {
-	                alert("areaAdmin not found.");
+	                alert("AreaAdmin not found.");
 	            }
 	        },
 	        error: function (xhr) {
@@ -1099,9 +1172,11 @@ main {
 	        }
 	    });
 	});
+
+
 	</script>
 
- <script>
+	<script>
   // new portion start
 // Popup functionality
   // Open the popup with the given image
@@ -1111,26 +1186,22 @@ function openPopup(imageSrc) {
 
   popupImage.src = imageSrc;
   popup.style.display = "flex";
-  
-  // Small fade-in animation
+
   setTimeout(() => {
     popup.classList.add("show");
   }, 10);
 }
 
-// Close the popup
 function closePopup() {
   const popup = document.getElementById("popup");
   popup.classList.remove("show");
-  
-  // Wait for animation to finish before hiding
+
   setTimeout(() => {
     popup.style.display = "none";
     document.getElementById("popupImage").src = "";
   }, 200);
 }
 
-// Close popup when clicking outside the image
 document.getElementById("popup").addEventListener("click", function (e) {
   if (e.target === this) {
     closePopup();
@@ -1141,8 +1212,8 @@ document.getElementById("popup").addEventListener("click", function (e) {
 </script>
 
 	<script src="js/adminscript.js"></script>
-	
-	
+
+
 </body>
 
 </html>
