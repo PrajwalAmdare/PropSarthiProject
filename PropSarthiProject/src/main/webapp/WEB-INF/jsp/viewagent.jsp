@@ -333,26 +333,26 @@ main {
 		<!-- card -->
 		<div class="card-container">
 			<div class="lead-card hot-lead">
-				<h3>8</h3>
+				<h3 id="HotCount"></h3>
 				<p>Hot Lead</p>
 			</div>
 			<div class="lead-card warm-lead">
-				<h3>15</h3>
+				<h3 id="WarmCount"></h3>
 				<p>Warm Lead</p>
 			</div>
 			<div class="lead-card cold-lead">
-				<h3>6</h3>
+				<h3 id="ColdCount"></h3>
 				<p>Cold Lead</p>
 			</div>
 			<div class="lead-card1">
-				<h3>29</h3>
+				<h3 id="Totallead"></h3>
 				<p>Total Lead</p>
 			</div>
 		</div>
 
 		<div class="card-container">
-			<div class="total-deal-card">
-				<span>Total Deal Closed = 6 Units</span>
+			<div class="total-deal-card">Total Deal Closed = 
+				<span id="Dealclose"> </span> Units
 			</div>
 		</div>
 
@@ -492,7 +492,7 @@ updateSlider();
 	            if (response.status && response.data && response.data.data) {
 	                const agent = response.data.data;
 
-	                // ✅ Force working path to avoid localhost problem
+	                
 	                const imageBasePath = "http://103.14.99.198:8082/PropSarthiProject/images";
 
 	                console.log("📷 Agent photo from API:", agent.photo);
@@ -515,7 +515,7 @@ updateSlider();
 	                    $("#profileImage").attr("src", "/PropSarthiProject/resources/images/default-profile.png");
 	                }
 
-	                // Fill other details
+	                
 	                $("#customerName").text(agent.name || "--");
 	                $("#customerState").text(agent.stateName || "--");
 	                $("#customerEmail").text(agent.email || "--");
@@ -527,6 +527,9 @@ updateSlider();
 	                }
 	                $("#customerLocation").text(locationText || "--");
 	                $("#customerStatus").text(agent.isActive === "Y" ? "Available" : "Inactive");
+	                loadAllLeadCounts();
+	              
+	               
 	            } else {
 	                alert("Agent not found.");
 	            }
@@ -537,7 +540,52 @@ updateSlider();
 	        }
 	    });
 	});
+	
+	function fetchLeadCount(status, targetId) {
+		
+	    const cpId = new URLSearchParams(window.location.search).get('cpid');
 
+	    if (!cpId) {
+	        console.error("❌ No Agent ID provided in URL");
+	        return;
+	    }
+
+	    $.ajax({
+	        url: "api/Leads/countByAgentAndStatus",
+	        type: "GET",
+	        data: { cpId: cpId, status: status },
+	        success: function (response) {
+	            console.log(status + " Lead Count:", response);
+
+	            $("#" + targetId).text(response.data.count);
+	            TotalLeads();
+	        },
+	        error: function (xhr, status, error) {
+	            console.error("❌ Error fetching " + status + " lead count:", error);
+	        }
+	    });
+	}
+
+	// Fetch Hot, Cold, Warm leads
+	function loadAllLeadCounts() {
+	    fetchLeadCount("Hot", "HotCount");
+	    fetchLeadCount("Cold", "ColdCount");
+	    fetchLeadCount("Warm", "WarmCount");
+	    fetchLeadCount("Complete", "Dealclose");
+	}
+
+	// Calculate total leads
+	function TotalLeads() {
+	    var hot  = parseInt($("#HotCount").text(), 10) || 0;
+	    var cold = parseInt($("#ColdCount").text(), 10) || 0;
+	    var warm = parseInt($("#WarmCount").text(), 10) || 0;
+	    
+
+	    var total = hot + cold + warm;
+
+	    $("#Totallead").text(total);
+	    console.log("🔥 Total Leads:", total);
+	}
 
 </script>
 	<script src="js/adminscript.js"></script>
