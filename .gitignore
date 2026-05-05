@@ -1,0 +1,10 @@
+target/
+bin/
+*.class
+.settings/
+.classpath
+.project
+uploads/
+*.log
+*.tmp
+.DS_Store
