@@ -34,16 +34,21 @@ public interface PropertySiteRepository extends JpaRepository<PropertySite, Long
 	List<PropertySite> findAllByIsActiveOrderByIdDesc(IsActive flag);
 
 	List<PropertySite> findByAreaAdmin_AmIdOrderByIdDesc(String areaAdminId);
-	
+
+	@Query("SELECT DISTINCT p.stateName FROM PropertySite p WHERE p.stateName IS NOT NULL AND p.isActive = com.tushar.enumClasses.IsActive.Y")
+	List<String> findDistinctActiveStateNames();
+
+	@Query("SELECT DISTINCT p.districtName FROM PropertySite p WHERE p.stateName = :stateName AND p.districtName IS NOT NULL AND p.isActive = com.tushar.enumClasses.IsActive.Y")
+	List<String> findDistinctActiveDistrictNames(@Param("stateName") String stateName);
+
 	@Query("SELECT DISTINCT p.stateName FROM PropertySite p WHERE p.stateName IS NOT NULL")
 	List<String> findDistinctStates();
 
 	@Query("SELECT DISTINCT p.districtName FROM PropertySite p WHERE p.stateName = :stateName AND p.districtName IS NOT NULL")
 	List<String> findDistrictsByState(@Param("stateName") String stateName);
 
-	
 	List<PropertySite> findByIsActiveAndStateNameIgnoreCaseAndDistrictNameIgnoreCaseOrderByIdDesc(
-	        IsActive isActive, String stateName, String districtName);
+			IsActive isActive, String stateName, String districtName);
 
 	Long countByAreaAdmin_AmId(String amId);
 
@@ -52,6 +57,5 @@ public interface PropertySiteRepository extends JpaRepository<PropertySite, Long
 	List<PropertySite> findByIsActiveOrderByCreateAtDesc(IsActive status);
 
 	PropertySite findAllById(String id);
-
 
 }

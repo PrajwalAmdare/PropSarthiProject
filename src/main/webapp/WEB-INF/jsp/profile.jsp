@@ -23,143 +23,111 @@ pageEncoding="ISO-8859-1"%> -->
     crossorigin="anonymous"></script>
   <title>Profile</title>
   <link rel="stylesheet" href="css/admin.css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Jost&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Jost&display=swap" rel="stylesheet">
 
 </head>
 
 
 <body>
- <jsp:include page="sideNav.jsp"></jsp:include>
-	<jsp:include page="header.jsp"></jsp:include>
+  <jsp:include page="sideNav.jsp"></jsp:include>
+  <jsp:include page="header.jsp"></jsp:include>
   <main id="main" class="main">
-   
 
-<!-- profile section -->
+
+    <!-- profile section -->
     <div class="security-card">
 
       <div class="profile-tabs">
-   
-  <button class="tab-button active" onclick="showTab('edit')">Edit Profile</button>
-  <button class="tab-button" onclick="showTab('security')">Security</button>
-</div>
 
-<div id="edit-section" class="profile-section">
-  <div class="edit-profile-content">
-    <!-- Profile Image -->
-    <div class="profile-image-wrapper"  id="prof-img">
-      <img src="https://i.pravatar.cc/150?img=5" alt="Profile" class="profile-image" />
-      <button class="edit-icon">
-        <i class="fas fa-pen"></i>
-      </button>
-    </div>
+        <button class="tab-button active" onclick="showTab('edit')">Edit Profile</button>
+        <button class="tab-button" onclick="showTab('security')">Security</button>
+      </div>
 
-    <!-- Form beside image -->
-    <form>
-      <div class="input-fields">
-        <div class="input-box">
-          <label for="firstName">Your Name</label>
-          <input type="text" id="firstName" name="firstName" />
-        </div>
+      <div id="edit-section" class="profile-section">
+        <div class="edit-profile-content">
+          <!-- Profile Image -->
+          <div class="profile-image-wrapper" id="prof-img">
+            <img src="https://i.pravatar.cc/150?img=5" alt="Profile" class="profile-image" />
+            <button class="edit-icon">
+              <i class="fas fa-pen"></i>
+            </button>
+          </div>
 
-        <div class="input-box">
-          <label for="lastName">User Name</label>
-          <input type="text" id="lastName" name="lastName"  />
+          <!-- Form beside image -->
+          <form>
+            <div class="input-fields">
+              <div class="input-box">
+                <label for="adminName">Full Name</label>
+                <input type="text" id="adminName" name="adminName" />
+              </div>
+
+              <div class="input-box">
+                <label for="adminEmail">Email Address</label>
+                <input type="email" id="adminEmail" name="adminEmail" />
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="input-fields">
+              <div class="input-box">
+                <label for="adminMobile">Mobile Number</label>
+                <input type="text" id="adminMobile" name="adminMobile" readonly />
+              </div>
+
+              <div class="input-box">
+                <label for="adminPassword">Password</label>
+                <input type="text" id="adminPassword" name="adminPassword" />
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="input-fields">
+              <div class="input-box">
+                <label for="adminIdText">Admin ID</label>
+                <input type="text" id="adminIdText" name="adminIdText" readonly />
+              </div>
+            </div>
+          </form>
         </div>
       </div>
-       
-    <!-- Row 2 -->
-     <div class="input-fields">
-    <div class="input-box">
-      <label for="city">Email</label>
-      <input type="email" id="city" name="city"  />
-    </div>
+      <!-- security -->
 
-    <div class="input-box">
-      <label for="pincode">Password</label>
-      <input type="text" id="pincode" name="pincode"  />
-    </div>
-  </div>
+      <div id="security-section" class="tab-content" style="display: none;">
 
-  <!-- Row 3 -->
-   <div class="input-fields">
-    <div class="input-box">
-      <label for="city">Date of Birth</label>
-      <input type="date" id="city" name="city"  />
-    </div>
+        <h2>Two-Factor Authentication</h2>
 
-    <div class="input-box">
-      <label for="pincode">Present Address</label>
-      <input type="text" id="pincode" name="pincode"  />
-    </div>
-  </div>
-
-  <!-- Row 4 -->
-   <div class="input-fields">
-    <div class="input-box">
-      <label for="city">Permanent Address</label>
-      <input type="text" id="city" name="city"  />
-    </div>
-
-    <div class="input-box">
-      <label for="pincode">City</label>
-      <input type="text" id="pincode" name="pincode"  />
-    </div>
-  </div>
-  <!-- Row 5 -->
-   <div class="input-fields">
-    <div class="input-box">
-      <label for="city">Country</label>
-      <input type="text" id="city" name="city"  />
-    </div>
-
-    <div class="input-box">
-      <label for="pincode">Postal Code</label>
-      <input type="number" id="pincode" name="pincode"  />
-    </div>
-  </div>
+        <div class="security-toggle">
+          <label class="switch">
+            <input type="checkbox" />
+            <span class="slider round"></span>
+          </label>
+          <span>Enable or disable two factor authentication</span>
+        </div>
 
 
-    </form>
-  </div>
-</div>
-<!-- security -->
- 
- <div id="security-section" class="tab-content" style="display: none;">
+        <div class="security-input-group">
+          <label>Current Password</label>
+          <input type="password" placeholder="************" />
+        </div>
 
-  <h2>Two-Factor Authentication</h2>
+        <div class="security-input-group">
+          <label>New Password</label>
+          <input type="password" placeholder="************" />
+        </div>
 
-  <div class="security-toggle">
-    <label class="switch">
-      <input type="checkbox" />
-      <span class="slider round"></span>
-    </label>
-    <span>Enable or disable two factor authentication</span>
-  </div>
-
- 
-  <div class="security-input-group">
-    <label>Current Password</label>
-    <input type="password" placeholder="************" />
-  </div>
-
-  <div class="security-input-group">
-    <label>New Password</label>
-    <input type="password" placeholder="************" />
-  </div>
-
-  <div class="security-btn-wrapper">
-  <button class="security-save-btn">Save</button>
-</div>
+        <div class="security-btn-wrapper">
+          <button class="security-save-btn">Save</button>
+        </div>
 
 
-</div>
+      </div>
 
 
     </div>
-       
 
-</div>
+
+    </div>
 
 
     </div>
@@ -168,24 +136,46 @@ pageEncoding="ISO-8859-1"%> -->
   <script src="./profile.js"></script>
 
   <script>
-  function showTab(tab) {
-    const edit = document.getElementById('edit-section');
-    const security = document.getElementById('security-section');
-    const buttons = document.querySelectorAll('.tab-button');
+    $(document).ready(function () {
+      $.ajax({
+        url: '/PropSarthiProject/api/Admin/AllUser',
+        type: 'GET',
+        success: function (response) {
+          if (response.status && Array.isArray(response.data) && response.data.length > 0) {
+            const admin = response.data[0]; // Fetch the first admin
 
-    buttons.forEach(btn => btn.classList.remove('active'));
+            // Populate fields
+            $('#adminName').val(admin.name);
+            $('#adminIdText').val(admin.adminId);
+            $('#adminEmail').val(admin.email);
+            $('#adminMobile').val(admin.mobile);
+            $('#adminPassword').val(admin.password);
+          }
+        },
+        error: function (xhr) {
+          console.error("Error fetching admin profile:", xhr);
+        }
+      });
+    });
 
-    if (tab === 'edit') {
-      edit.style.display = 'block';
-      security.style.display = 'none';
-      buttons[0].classList.add('active');
-    } else {
-      edit.style.display = 'none';
-      security.style.display = 'block';
-      buttons[1].classList.add('active');
+    function showTab(tab) {
+      const edit = document.getElementById('edit-section');
+      const security = document.getElementById('security-section');
+      const buttons = document.querySelectorAll('.tab-button');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      if (tab === 'edit') {
+        edit.style.display = 'block';
+        security.style.display = 'none';
+        buttons[0].classList.add('active');
+      } else {
+        edit.style.display = 'none';
+        security.style.display = 'block';
+        buttons[1].classList.add('active');
+      }
     }
-  }
-</script>
+  </script>
 </body>
 
 </html>

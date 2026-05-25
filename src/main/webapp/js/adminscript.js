@@ -142,9 +142,15 @@ document.addEventListener('DOMContentLoaded', () => {
 // if you are having single search dropdown in your entire page use the below code
 
 const wrapper = document.querySelector('.wrapper');
-selectBtn = wrapper.querySelector('.select-btn');
-optionsdropbtn = wrapper.querySelector(".options");
-dropBtnSearchInput = wrapper.querySelector(".dropsearchinp")
+if (wrapper) {
+	selectBtn = wrapper.querySelector('.select-btn');
+	optionsdropbtn = wrapper.querySelector(".options");
+	dropBtnSearchInput = wrapper.querySelector(".dropsearchinp");
+
+	if (selectBtn && optionsdropbtn && dropBtnSearchInput) {
+		// Existing logic
+	}
+}
 
 const countries = [
 	"Afghanistan", "Algeria", "Argentina", "Australia", "Austria", "Bangladesh", "Botswana", "Brazil", "Cabo Verde", "Cambodia", "Cameroon", "Canada",
@@ -172,13 +178,13 @@ function updateName(selectedLi) {
 	selectBtn.firstElementChild.innerText = selectedLi.innerText
 }
 
-dropBtnSearchInput.addEventListener("keyup", ()=>{
+dropBtnSearchInput.addEventListener("keyup", () => {
 	let arr = [];
 	let searchVal = dropBtnSearchInput.value.toLowerCase();
 	arr = countries.filter(data => {
 		return data.toLowerCase().startsWith(searchVal);
 
-	}).map(data =>`<li onclick="updateName(this)">${data}</li>`).join("")
+	}).map(data => `<li onclick="updateName(this)">${data}</li>`).join("")
 	optionsdropbtn.innerHTML = arr ? arr : `<p>Oops! Country not found</p>`;
 })
 
@@ -187,15 +193,15 @@ selectBtn.addEventListener("click", () => {
 })
 
 function showTab(tabName) {
-  const buttons = document.querySelectorAll('.tab-button');
-  buttons.forEach(btn => btn.classList.remove('active'));
+	const buttons = document.querySelectorAll('.tab-button');
+	buttons.forEach(btn => btn.classList.remove('active'));
 
-  if (tabName === 'edit') {
-    document.querySelector('.tab-button:nth-child(1)').classList.add('active');
-    // Show Edit Profile content
-  } else if (tabName === 'security') {
-    document.querySelector('.tab-button:nth-child(2)').classList.add('active');
-    // Show Security content
-  }
+	if (tabName === 'edit') {
+		document.querySelector('.tab-button:nth-child(1)').classList.add('active');
+		// Show Edit Profile content
+	} else if (tabName === 'security') {
+		document.querySelector('.tab-button:nth-child(2)').classList.add('active');
+		// Show Security content
+	}
 }
 

@@ -18,9 +18,7 @@ pageEncoding="ISO-8859-1"%> -->
 	crossorigin="anonymous" />
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-	integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-	crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script
 	src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
 	integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
@@ -826,47 +824,44 @@ main {
 		<div class="view-container">
 			<div class="view-card">
 				<div class="image-wrapper">
-					<img
+					<img id="mainPropertyImage"
 						src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
 						alt="Property Image">
 				</div>
 
 				<div class="content-view">
-					<div class="title-view">98AB Alexander Court, London</div>
+					<div class="title-view" id="propertyTitle">98AB Alexander Court, London</div>
 					<div class="title1-view">
 						<i class="fa-solid fa-location-dot"
 							style="color: #8C57FF; margin-right: 6px;"></i> <span
-							style="font-weight: normal;">45 Connor St. London, 44523</span>
+							id="propertyLocation" style="font-weight: normal;">45 Connor St. London, 44523</span>
 					</div>
 					<div class="price-row-view">
 						<div class="price-text-view">
-							<p class="description-price-view">Price Range</p>
-							<span class="price-view">&#8377; 75,00,000 - 85,00,000</span>
+							<p class="description-price-view" id="priceRangeLabel">Price Range</p>
+							<span class="price-view" id="propertyPrice">&#8377; 75,00,000 - 85,00,000</span>
 						</div>
 					</div>
 
-					<div class="status-badge">
-						<i class="fa-solid fa-tools"></i> Under Construction
+					<div class="status-badge" id="propertyStatusBadge">
+						<i class="fa-solid fa-tools"></i> <span id="propertyStatusText">Under Construction</span>
 					</div>
 
-					<p class="description-view">Completion by Mar, 2026</p>
+					<p class="description-view" id="propertyCompletion">Completion by Mar, 2026</p>
 
-					<p class="description1-view">3 BHK</p>
+					<p class="description1-view" id="propertyBhk">3 BHK</p>
 
-					<p class="long-description">
-					<h4>
-						<strong>Description</strong>
-					</h4>
-					<p>This luxurious 3 BHK apartment offers spacious interiors,
-						modern amenities, and a prime location in the heart of the city.
-						Designed with attention to detail, the unit features high
-						ceilings, large windows for ample natural light, and top-quality
-						fittings. Ideal for families looking for comfort, convenience, and
-						a prestigious address. Lorem ipsum dolor sit, amet consectetur
-						adipisicing elit. Odit, eveniet corrupti tenetur, ratione voluptas
-						iusto commodi sit totam soluta, repellendus doloremque. Facere
-						fuga exercitationem voluptatum saepe nihil expedita et iusto?</p>
-
+					<div class="long-description">
+						<h4>
+							<strong>Description</strong>
+						</h4>
+						<p id="propertyDescription">This luxurious 3 BHK apartment offers spacious interiors,
+							modern amenities, and a prime location in the heart of the city.
+							Designed with attention to detail, the unit features high
+							ceilings, large windows for ample natural light, and top-quality
+							fittings. Ideal for families looking for comfort, convenience, and
+							a prestigious address.</p>
+					</div>
 				</div>
 			</div>
 
@@ -896,7 +891,7 @@ main {
 							id="floorValue"></span>
 					</div>
 					<div class="detail-item">
-						<span class="label">Owner5ship</span> <span class="value"
+						<span class="label">Ownership:</span> <span class="value"
 							id="ownershipTypeValue"></span>
 					</div>
 					<div class="detail-item">
@@ -1070,7 +1065,6 @@ updateSlider();
 
 
 
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 	<script src="js/adminscript.js"></script>
 

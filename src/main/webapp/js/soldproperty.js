@@ -1,48 +1,48 @@
 
-$(document).ready(function() {
+$(document).ready(function () {
 	$.ajax({
 		url: "/PropSarthiProject/api/propertieSite/getAllStatesFromPropertySite",
 		method: "GET",
-		success: function(response) {
+		success: function (response) {
 			if (response.status && Array.isArray(response.data)) {
 				const $dropdown = $('#locationDropdown1');
 				$dropdown.empty().append('<option value="">Select State</option>');
 
-				response.data.forEach(function(state) {
+				response.data.forEach(function (state) {
 					$dropdown.append('<option value="' + state + '">' + state + '</option>');
 				});
 			} else {
 				console.error("Unexpected API format:", response);
 			}
 		},
-		error: function(xhr, status, error) {
+		error: function (xhr, status, error) {
 			console.error("Failed to fetch states:", error);
 		}
 	});
 });
 
-$(document).ready(function() {
+$(document).ready(function () {
 	// On change of state dropdown
-	$('#locationDropdown1').change(function() {
+	$('#locationDropdown1').change(function () {
 		var selectedState = $(this).val();
 
 		if (selectedState !== "") {
 			$.ajax({
 				url: "/PropSarthiProject/api/propertieSite/getDistrictsByStateFromPropertySite/" + encodeURIComponent(selectedState),
 				method: "GET",
-				success: function(response) {
+				success: function (response) {
 					const $districtDropdown = $('#locationDropdown2');
 					$districtDropdown.empty().append('<option value="">Select District</option>');
 
 					if (response.status && Array.isArray(response.data)) {
-						response.data.forEach(function(district) {
+						response.data.forEach(function (district) {
 							$districtDropdown.append('<option value="' + district + '">' + district + '</option>');
 						});
 					} else {
 						console.error("Invalid district response:", response);
 					}
 				},
-				error: function(xhr, status, error) {
+				error: function (xhr, status, error) {
 					console.error("Error fetching districts:", error);
 				}
 			});
@@ -52,9 +52,9 @@ $(document).ready(function() {
 	});
 });
 
-$(document).ready(function() {
+$(document).ready(function () {
 	// Trigger on dropdown change
-	$('#locationDropdown1, #locationDropdown2').on('change', function() {
+	$('#locationDropdown1, #locationDropdown2').on('change', function () {
 		const state = $('#locationDropdown1').val();
 		const district = $('#locationDropdown2').val();
 		const isActiveStatus = 'N';
@@ -69,14 +69,15 @@ $(document).ready(function() {
 		$.ajax({
 			url: apiUrl,
 			method: 'GET',
-			success: function(response) {
-				if (response.status && response.data && response.data.readyToMove.length > 0) {
-					populateTable(response.data.readyToMove);
+			success: function (response) {
+				const properties = response.data.allProperties || response.data.readyToMove || [];
+				if (response.status && properties.length > 0) {
+					populateTable(properties);
 				} else {
 					$('table tbody').html('<tr><td colspan="5" class="text-center">No properties found.</td></tr>');
 				}
 			},
-			error: function() {
+			error: function () {
 				$('table tbody').html('<tr><td colspan="5" class="text-danger text-center">Error loading data.</td></tr>');
 			}
 		});
@@ -84,7 +85,7 @@ $(document).ready(function() {
 
 	function populateTable(properties) {
 		let rows = '';
-		$.each(properties, function(index, item) {
+		$.each(properties, function (index, item) {
 			rows += `
         <tr>
           <td>${index + 1}</td>
@@ -97,13 +98,13 @@ $(document).ready(function() {
 
         
         </tr > `;
-    });
-    $('table tbody').html(rows);
-  }
+		});
+		$('table tbody').html(rows);
+	}
 });
 
 
-$(document).ready(function() {
+$(document).ready(function () {
 	const urlParams = new URLSearchParams(window.location.search);
 	const id = urlParams.get('id');
 
@@ -117,16 +118,16 @@ $(document).ready(function() {
 		$.ajax({
 			url: `/PropSarthiProject/api/propertieSite/GetById/${id}`,
 			method: 'GET',
-			success: function(response) {
+			success: function (response) {
 				if (response.status && response.data && response.data.Property) {
 					const property = response.data.Property;
-					const basePath = response.data.basePath;
+					const basePath = "http://103.14.99.198:8082/PropSarthiProject/images";
 					renderProperty(basePath, property);
 				} else {
 					$('#property-details').html('<p class="text-danger">Property not found.</p>');
 				}
 			},
-			error: function() {
+			error: function () {
 				$('#property-details').html('<p class="text-danger">Error fetching property data.</p>');
 			}
 		});

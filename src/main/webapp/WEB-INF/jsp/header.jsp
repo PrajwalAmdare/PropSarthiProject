@@ -54,15 +54,40 @@ pageEncoding="ISO-8859-1"%> -->
 		<div class="header-right">
 			<div class="d-flex align-items-center">
 				
-				<div class="profile-head d-flex" style="gap: 20px">
-					<div style="margin-top: 5px;">
-						<h4 style="margin-bottom: 0px; font-family: Jost;" id="adminId">Admin</h4>
-						<p style="margin-bottom: 0px; font-family: Jost;" id="mobile">Mobile</p>
-					</div>
-					<div class="profile-head-img">
-						<img src="upload/profiledemo.webp" alt="Admin Profile"
-							width="60px" height="60px">
-					</div>
+				<div class="nav-item dropdown pr-3">
+					<a class="nav-link nav-profile d-flex align-items-center pr-0"
+						href="#" data-toggle="dropdown">
+						<div class="profile-head d-flex" style="gap: 20px; cursor: pointer;">
+							<div style="margin-top: 5px; text-align: right;">
+								<h4 style="margin-bottom: 0px; font-family: Jost; color: #333;" id="adminId">Admin</h4>
+								<p style="margin-bottom: 0px; font-family: Jost; color: #666; font-size: 14px;" id="mobile">Mobile</p>
+							</div>
+							<div class="profile-head-img">
+								<img src="upload/profiledemo.webp" alt="Admin Profile"
+									width="60px" height="60px" class="rounded-circle shadow-sm">
+							</div>
+						</div>
+					</a>
+					<ul class="dropdown-menu dropdown-menu-right shadow border-0 mt-2" style="border-radius: 10px; min-width: 200px;">
+						<li class="dropdown-header text-center py-3">
+							<h6 id="adminId2" style="margin-bottom: 0; font-weight: 600; color: #8C57FF;">Admin</h6>
+							<span style="font-size: 12px; color: #999;">Administrator</span>
+						</li>
+						<li><hr class="dropdown-divider"></li>
+						<li>
+							<a class="dropdown-item d-flex align-items-center py-2" href="profile">
+								<i class="bi bi-person mr-2"></i>
+								<span>My Profile</span>
+							</a>
+						</li>
+						<li><hr class="dropdown-divider"></li>
+						<li>
+							<a class="dropdown-item d-flex align-items-center py-2 text-danger" href="logout">
+								<i class="bi bi-box-arrow-right mr-2"></i>
+								<span>Sign Out</span>
+							</a>
+						</li>
+					</ul>
 				</div>
 			</div>
 		</div>
@@ -83,6 +108,7 @@ pageEncoding="ISO-8859-1"%> -->
 
 	            // update HTML
 	            $("#adminId").text(admin.adminId);
+	            $("#adminId2").text(admin.adminId);
 	            $("#mobile").text(admin.mobile);
 	        }
 	    },
@@ -90,6 +116,25 @@ pageEncoding="ISO-8859-1"%> -->
 	        console.error("Error fetching admin details:", xhr);
 	    }
 	});
+
+	// Inactivity Logout (24 Hours)
+	let inactivityTimer;
+	const logoutTime = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
+
+	function resetTimer() {
+	    clearTimeout(inactivityTimer);
+	    inactivityTimer = setTimeout(function() {
+	        window.location.href = "logout";
+	    }, logoutTime);
+	}
+
+	// Track activity
+	$(document).on('mousemove keypress click scroll', function() {
+	    resetTimer();
+	});
+
+	// Initial start
+	resetTimer();
 
 
 

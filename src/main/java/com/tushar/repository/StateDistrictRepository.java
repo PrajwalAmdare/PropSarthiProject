@@ -10,5 +10,7 @@ import com.tushar.Model.StateDistrict;
 @Repository
 public interface StateDistrictRepository extends JpaRepository<StateDistrict, Long> {
     List<StateDistrict> findByStateId(int stateId);
+    
+    List<StateDistrict> findByStateIdAndDistrictNameIn(int stateId, List<String> districtNames);
 }
 

@@ -107,6 +107,38 @@ public class AdminController  extends BaseControler{
         }
     }
     
+    
+    @PostMapping("/Register")
+    public ResponseEntity<ApiResponse<Admin>> registerAdmin(@RequestParam String name,
+                                                           @RequestParam String email,
+                                                           @RequestParam String mobile,
+                                                           @RequestParam String password,
+                                                           @RequestParam(required = false) String adminId) {
+        try {
+            if (adminRepo.findByMobile(mobile) != null) {
+                return ResponseEntity.ok(new ApiResponse<>(false, "Mobile number already registered", null));
+            }
+            if (adminRepo.findByEmail(email) != null) {
+                return ResponseEntity.ok(new ApiResponse<>(false, "Email already registered", null));
+            }
+
+            Admin admin = new Admin();
+            admin.setName(name);
+            admin.setEmail(email);
+            admin.setMobile(mobile);
+            admin.setPassword(password);
+            admin.setAdminId(adminId != null ? adminId : "ADM" + System.currentTimeMillis() % 100000);
+            admin.setIsActive(IsActive.Y);
+            admin.setCreateAt(new Date());
+
+            Admin savedAdmin = adminRepo.save(admin);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Registration Success", savedAdmin));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ApiResponse<>(false, "Registration Error: " + e.getMessage(), null));
+        }
+    }
+    
     @GetMapping("/AllUser")
 	public ResponseEntity<ApiResponse<List<Admin>>> AllUser(HttpServletRequest req) {
 		try {

@@ -32,14 +32,14 @@ $(document).ready(function() {
 			});*/
 	// Load states on page load
 	$.ajax({
-		url: "/PropSarthiProject/api/AreaAdmin/getAllStatesFromAreaAdmin",
+		url: "/PropSarthiProject/api/propertieSite/states",
 		method: "GET",
 		success: function(response) {
 			const $stateDropdown = $("#locationDropdown1");
 			$stateDropdown.empty().append('<option value="">Select State</option>');
 			if (response.status && Array.isArray(response.data)) {
 				response.data.forEach(function(state) {
-					$stateDropdown.append(`<option value="${state}">${state}</option>`);
+					$stateDropdown.append(`<option value="${state.stateName}" data-id="${state.stateId}">${state.stateName}</option>`);
 				});
 			}
 		},
@@ -50,20 +50,20 @@ $(document).ready(function() {
 
 	// Load districts when a state is selected
 	$("#locationDropdown1").on("change", function() {
-		const state = $(this).val();
+		const stateId = $(this).find(':selected').data('id');
 		const $districtDropdown = $("#locationDropdown2");
 
 		$districtDropdown.empty().append('<option value="">Select District</option>');
 
-		if (!state) return;
+		if (!stateId) return;
 
 		$.ajax({
-			url: `/PropSarthiProject/api/AreaAdmin/getDistrictsByStateFromAreaAdmin/${encodeURIComponent(state)}`,
+			url: `/PropSarthiProject/api/propertieSite/districts/${stateId}`,
 			method: "GET",
 			success: function(response) {
 				if (response.status && Array.isArray(response.data)) {
 					response.data.forEach(function(district) {
-						$districtDropdown.append(`<option value="${district}">${district}</option>`);
+						$districtDropdown.append(`<option value="${district.districtName}">${district.districtName}</option>`);
 					});
 				}
 			},

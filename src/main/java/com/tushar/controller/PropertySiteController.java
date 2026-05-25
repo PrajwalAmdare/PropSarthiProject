@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -48,17 +49,27 @@ public class PropertySiteController extends BaseControler {
 
 	@GetMapping("/states")
 	public ResponseEntity<ApiResponse<List<State>>> getAllStates() {
-		List<State> states = stateRepository.findAll();
+		List<String> activeStateNames = propertySiteRepository.findDistinctActiveStateNames();
+		List<State> states = stateRepository.findByStateNameIn(activeStateNames);
 		return ResponseEntity.ok(new ApiResponse<>(true, "States fetched successfully", states));
 	}
 
 	@GetMapping("/districts/{stateId}")
 	public ResponseEntity<ApiResponse<List<StateDistrict>>> getDistrictsByStateId(@PathVariable int stateId) {
-		List<StateDistrict> districts = stateDistrictRepository.findByStateId(stateId);
+		Optional<State> stateOpt = stateRepository.findByStateId(stateId);
+		if (!stateOpt.isPresent()) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND)
+					.body(new ApiResponse<>(false, "State not found for stateId: " + stateId, null));
+		}
+
+		String stateName = stateOpt.get().getStateName();
+		List<String> activeDistrictNames = propertySiteRepository.findDistinctActiveDistrictNames(stateName);
+		List<StateDistrict> districts = stateDistrictRepository.findByStateIdAndDistrictNameIn(stateId,
+				activeDistrictNames);
 
 		if (districts.isEmpty()) {
-			return ResponseEntity.status(HttpStatus.NOT_FOUND)
-					.body(new ApiResponse<>(false, "No districts found for stateId: " + stateId, null));
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse<>(false,
+					"No districts found for stateId: " + stateId + " with properties", null));
 		}
 
 		return ResponseEntity.ok(new ApiResponse<>(true, "Districts fetched successfully", districts));
@@ -95,31 +106,28 @@ public class PropertySiteController extends BaseControler {
 						.collect(Collectors.toList());
 				entity.setPhotos(paths);
 			}
-			
+
 			propertySiteRepository.save(entity); // second save (files)
 			propertySiteRepository.updateCreateDate(id);
 
-			
-			 // ---------- FCM: property uploaded notification to Area Admin ----------
-	        try {
-	            String areaAdminToken = owner.getFcmToken();   // adjust getter name
-	            if (areaAdminToken != null && !areaAdminToken.isEmpty()) {
-	            	String title = entity.getTitle() != null
-	            	        ? entity.getTitle()
-	            	        : "New Property";
+			// ---------- FCM: property uploaded notification to Area Admin ----------
+			try {
+				String areaAdminToken = owner.getFcmToken(); // adjust getter name
+				if (areaAdminToken != null && !areaAdminToken.isEmpty()) {
+					String title = entity.getTitle() != null
+							? entity.getTitle()
+							: "New Property";
 
-	                notificationService.notifyPropertyUploaded(
-	                        areaAdminToken,
-	                        entity.getId(),
-	                        title
-	                );
-	            }
-	        } catch (Exception pushEx) {
-	            // log only; do not break main flow
-	            pushEx.printStackTrace();
-	        }
-	        
-	        
+					notificationService.notifyPropertyUploaded(
+							areaAdminToken,
+							entity.getId(),
+							title);
+				}
+			} catch (Exception pushEx) {
+				// log only; do not break main flow
+				pushEx.printStackTrace();
+			}
+
 			Map<String, Object> payload = new HashMap<>();
 			payload.put("id", id);
 			payload.put("amId", amId);
@@ -177,11 +185,15 @@ public class PropertySiteController extends BaseControler {
 
 			// Filter for READY_TO_MOVE and UNDER_CONSTRUCTION
 			List<PropertySiteDTO> readyToMove = dtoList.stream()
-					.filter(p -> "READY_TO_MOVE".equalsIgnoreCase(p.getConstructionStatus()))
+					.filter(p -> p.getConstructionStatus() != null &&
+							(p.getConstructionStatus().equalsIgnoreCase("READY_TO_MOVE") ||
+									p.getConstructionStatus().equalsIgnoreCase("READY TO MOVE")))
 					.collect(Collectors.toList());
 
 			List<PropertySiteDTO> underConstruction = dtoList.stream()
-					.filter(p -> "UNDER_CONSTRUCTION".equalsIgnoreCase(p.getConstructionStatus()))
+					.filter(p -> p.getConstructionStatus() != null &&
+							(p.getConstructionStatus().equalsIgnoreCase("UNDER_CONSTRUCTION") ||
+									p.getConstructionStatus().equalsIgnoreCase("UNDER CONSTRUCTION")))
 					.collect(Collectors.toList());
 
 			// Get distinct area names
@@ -196,6 +208,7 @@ public class PropertySiteController extends BaseControler {
 			// Prepare response data
 			Map<String, Object> data = new HashMap<>();
 			data.put("basePath", basePath);
+			data.put("allProperties", dtoList);
 			data.put("readyToMove", readyToMove);
 			data.put("underConstruction", underConstruction);
 			data.put("distinctAreas", distinctAreas);
@@ -237,40 +250,36 @@ public class PropertySiteController extends BaseControler {
 					.body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
 		}
 	}
-	
-	
+
 	@GetMapping("/filterPropertyByDashboard")
 	public ResponseEntity<ApiResponse<Map<String, Object>>> filterPropertyDashboard(
-	        @RequestParam(required = false) String stateName,
-	        @RequestParam(required = false) String districtName,
-	        @RequestParam(required = false) IsActive isActiveStatus,
-	        @RequestParam(required = false) String area,
-	        @RequestParam(required = false) String propertyType,
-	        @RequestParam(required = false) Double priceMin,
-	        @RequestParam(required = false) Double priceMax,
-	        HttpServletRequest req) {
+			@RequestParam(required = false) String stateName,
+			@RequestParam(required = false) String districtName,
+			@RequestParam(required = false) IsActive isActiveStatus,
+			@RequestParam(required = false) String area,
+			@RequestParam(required = false) String propertyType,
+			@RequestParam(required = false) Double priceMin,
+			@RequestParam(required = false) Double priceMax,
+			HttpServletRequest req) {
 
-	    try {
-	        String basePath = UrlUtils.getBaseImagePath(req);
+		try {
+			String basePath = UrlUtils.getBaseImagePath(req);
 
-	        List<PropertySiteDTO> filtered = propertySiteService.filterProperties(
-	                stateName, districtName, isActiveStatus, area, propertyType, priceMin, priceMax
-	        );
+			List<PropertySiteDTO> filtered = propertySiteService.filterProperties(
+					stateName, districtName, isActiveStatus, area, propertyType, priceMin, priceMax);
 
-	        Map<String, Object> data = new HashMap<>();
-	        data.put("basePath", basePath);
-	        data.put("property", filtered);
+			Map<String, Object> data = new HashMap<>();
+			data.put("basePath", basePath);
+			data.put("property", filtered);
 
-	        return ResponseEntity.ok(new ApiResponse<>(true, "Filtered property list", data));
+			return ResponseEntity.ok(new ApiResponse<>(true, "Filtered property list", data));
 
-	    } catch (Exception e) {
-	        e.printStackTrace(); // for server logs
-	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	                .body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
-	    }
+		} catch (Exception e) {
+			e.printStackTrace(); // for server logs
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
+		}
 	}
-
-
 
 	/* ------------ READ all ------------ */
 	@GetMapping("/AllProperties")
@@ -381,44 +390,43 @@ public class PropertySiteController extends BaseControler {
 					.body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
 		}
 	}
-	
+
 	@GetMapping("/countPropertiesByAreaAdmin/{amId}")
 	public ResponseEntity<ApiResponse<Long>> countPropertiesByAreaAdmin(@PathVariable String amId) {
-	    try {
-	        Long count = propertySiteRepository.countByAreaAdmin_AmId(amId);
-	        return ResponseEntity.ok(new ApiResponse<>(true, "Total properties fetched", count));
-	    } catch (Exception ex) {
-	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	            .body(new ApiResponse<>(false, "Error occurred: " + ex.getMessage(), null));
-	    }
+		try {
+			Long count = propertySiteRepository.countByAreaAdmin_AmId(amId);
+			return ResponseEntity.ok(new ApiResponse<>(true, "Total properties fetched", count));
+		} catch (Exception ex) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body(new ApiResponse<>(false, "Error occurred: " + ex.getMessage(), null));
+		}
 	}
 
-	//Total property
+	// Total property
 	@GetMapping("/countAllProperties")
 	public ResponseEntity<ApiResponse<Long>> countAllProperties() {
-	    try {
-	        Long count = propertySiteRepository.count();
-	        return ResponseEntity.ok(new ApiResponse<>(true, "Total properties in system", count));
-	    } catch (Exception ex) {
-	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	            .body(new ApiResponse<>(false, "Error occurred: " + ex.getMessage(), null));
-	    }
+		try {
+			Long count = propertySiteRepository.count();
+			return ResponseEntity.ok(new ApiResponse<>(true, "Total properties in system", count));
+		} catch (Exception ex) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body(new ApiResponse<>(false, "Error occurred: " + ex.getMessage(), null));
+		}
 	}
-	
-	
-	//sold property
+
+	// sold property
 	@GetMapping("/countAllSoldProperties/{status}")
 	public ResponseEntity<ApiResponse<Long>> countAllSoldProperties(@PathVariable IsActive status) {
-	    try {
-	        Long count = propertySiteRepository.countByIsActive(status);
-	        String statusLabel = (status == IsActive.N ? "Sold/Inactive" : "Active");
-	        String message = statusLabel + " property count fetched successfully";
+		try {
+			Long count = propertySiteRepository.countByIsActive(status);
+			String statusLabel = (status == IsActive.N ? "Sold/Inactive" : "Active");
+			String message = statusLabel + " property count fetched successfully";
 
-	        return ResponseEntity.ok(new ApiResponse<>(true, message, count));
-	    } catch (Exception e) {
-	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	                .body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
-	    }
+			return ResponseEntity.ok(new ApiResponse<>(true, message, count));
+		} catch (Exception e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body(new ApiResponse<>(false, "Error: " + e.getMessage(), null));
+		}
 	}
 
 	@PutMapping("/updatePropertyStatus/{Id}")
@@ -427,7 +435,7 @@ public class PropertySiteController extends BaseControler {
 
 		PropertySite prop = propertySiteRepository.findById(Id)
 				.orElseThrow(() -> new IllegalArgumentException("Property not found with id: " + Id));
-		
+
 		prop.setIsActive(status);
 		prop.setUpdateAt(new Date());
 		prop.setUpdatedBy(adminId);
@@ -520,11 +528,11 @@ public class PropertySiteController extends BaseControler {
 					.orElseThrow(() -> new IllegalArgumentException("Property not found with id: " + id));
 
 			// ✅ Step 1: Delete any Leads linked to this property's Inquiries
-			//    (Lead.AddNotes cascade automatically; Lead has FK to Inquiry)
+			// (Lead.AddNotes cascade automatically; Lead has FK to Inquiry)
 			List<com.tushar.Model.Inquiry> inquiries = inquiryRepository.findByProperty_Id(id);
 			for (com.tushar.Model.Inquiry inquiry : inquiries) {
 				List<com.tushar.Model.Lead> leads = leadsRepo.findByInquiry_Id(inquiry.getId());
-				leadsRepo.deleteAll(leads);   // notes cascade via CascadeType.ALL
+				leadsRepo.deleteAll(leads); // notes cascade via CascadeType.ALL
 			}
 
 			// ✅ Step 2: Delete associated files from storage

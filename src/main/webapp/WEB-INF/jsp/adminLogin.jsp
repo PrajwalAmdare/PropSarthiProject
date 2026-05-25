@@ -227,7 +227,7 @@ input[type="number"], input[type="password"] {
 			<div id="loader" style="display: none;">Loading...</div>
 			<div class="divider">or</div>
 			<div class="register-link">
-				Don't have an account? <a href="index">Register</a>
+				Don't have an account? <a href="registration">Register</a>
 			</div>
 		</div>
 	</div>

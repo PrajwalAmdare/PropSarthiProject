@@ -1,48 +1,47 @@
-
-$(document).ready(function() {
+$(document).ready(function () {
 	$.ajax({
 		url: "/PropSarthiProject/api/propertieSite/getAllStatesFromPropertySite",
 		method: "GET",
-		success: function(response) {
+		success: function (response) {
 			if (response.status && Array.isArray(response.data)) {
 				const $dropdown = $('#locationDropdown1');
 				$dropdown.empty().append('<option value="">Select State</option>');
 
-				response.data.forEach(function(state) {
-					$dropdown.append('<option value="' + state + '">' + state + '</option>');
+				response.data.forEach(function (state) {
+					$dropdown.append(`<option value="${state}">${state}</option>`);
 				});
 			} else {
 				console.error("Unexpected API format:", response);
 			}
 		},
-		error: function(xhr, status, error) {
+		error: function (xhr, status, error) {
 			console.error("Failed to fetch states:", error);
 		}
 	});
 });
 
-$(document).ready(function() {
+$(document).ready(function () {
 	// On change of state dropdown
-	$('#locationDropdown1').change(function() {
+	$('#locationDropdown1').change(function () {
 		var selectedState = $(this).val();
 
-		if (selectedState !== "") {
+		if (selectedState) {
 			$.ajax({
 				url: "/PropSarthiProject/api/propertieSite/getDistrictsByStateFromPropertySite/" + encodeURIComponent(selectedState),
 				method: "GET",
-				success: function(response) {
+				success: function (response) {
 					const $districtDropdown = $('#locationDropdown2');
 					$districtDropdown.empty().append('<option value="">Select District</option>');
 
 					if (response.status && Array.isArray(response.data)) {
-						response.data.forEach(function(district) {
-							$districtDropdown.append('<option value="' + district + '">' + district + '</option>');
+						response.data.forEach(function (district) {
+							$districtDropdown.append(`<option value="${district}">${district}</option>`);
 						});
 					} else {
 						console.error("Invalid district response:", response);
 					}
 				},
-				error: function(xhr, status, error) {
+				error: function (xhr, status, error) {
 					console.error("Error fetching districts:", error);
 				}
 			});
@@ -55,9 +54,9 @@ $(document).ready(function() {
 
 
 
-$(document).ready(function() {
+$(document).ready(function () {
 	// Trigger on dropdown change
-	$('#locationDropdown1, #locationDropdown2').on('change', function() {
+	$('#locationDropdown1, #locationDropdown2').on('change', function () {
 		const state = $('#locationDropdown1').val();
 		const district = $('#locationDropdown2').val();
 		const isActiveStatus = 'Y';
@@ -72,14 +71,18 @@ $(document).ready(function() {
 		$.ajax({
 			url: apiUrl,
 			method: 'GET',
-			success: function(response) {
-				if (response.status && response.data && response.data.readyToMove.length > 0) {
-					populateTable(response.data.readyToMove);
+			success: function (response) {
+				console.log("Filtered Property Response:", response);
+				// Check all possible data keys: property, allProperties, readyToMove
+				const properties = (response.data && (response.data.property || response.data.allProperties || response.data.readyToMove)) || [];
+				console.log("Extracted Properties Count:", properties.length);
+				if (response.status && properties.length > 0) {
+					populateTable(properties);
 				} else {
 					$('table tbody').html('<tr><td colspan="5" class="text-center">No properties found.</td></tr>');
 				}
 			},
-			error: function() {
+			error: function () {
 				$('table tbody').html('<tr><td colspan="5" class="text-danger text-center">Error loading data.</td></tr>');
 			}
 		});
@@ -87,7 +90,7 @@ $(document).ready(function() {
 
 	function populateTable(properties) {
 		let rows = '';
-		$.each(properties, function(index, item) {
+		$.each(properties, function (index, item) {
 			rows += `
         <tr>
           <td>${index + 1}</td>
@@ -104,7 +107,7 @@ $(document).ready(function() {
 	}
 });
 
-$(document).ready(function() {
+$(document).ready(function () {
 	const urlParams = new URLSearchParams(window.location.search);
 	const id = urlParams.get('id');
 
@@ -118,52 +121,66 @@ $(document).ready(function() {
 		$.ajax({
 			url: `/PropSarthiProject/api/propertieSite/GetById/${id}`,
 			method: 'GET',
-			success: function(response) {
+			success: function (response) {
 				if (response.status && response.data && response.data.Property) {
 					const property = response.data.Property;
-					const basePath = response.data.basePath;
-					
+					const basePath = "http://103.14.99.198:8082/PropSarthiProject/images";
+
 					renderProperty(basePath, property);
 				} else {
 					$('#property-details').html('<p class="text-danger">Property not found.</p>');
 				}
 			},
-			error: function() {
+			error: function () {
 				$('#property-details').html('<p class="text-danger">Error fetching property data.</p>');
 			}
 		});
 	}
 
 	function renderProperty(basePath, property) {
+		// Update images
+		const photos = property.photos || [];
+		const galleryTrack = $('#galleryTrack2');
+		galleryTrack.empty();
+
+		if (photos.length > 0) {
+			// Set main image to the first photo
+			$('#mainPropertyImage').attr('src', `${basePath}/${photos[0]}`);
+
+			photos.forEach(photo => {
+				const imgUrl = `${basePath}/${photo}`;
+				const imgElement = `<img src="${imgUrl}" alt="Property Image"
+			style="width: 100%; max-width: 250px; margin: 10px;">`;
+				galleryTrack.append(imgElement);
+			});
+		} else {
+			galleryTrack.html('<p>No images available.</p>');
+		}
+
 		// Basic property details
+		$('#propertyTitle').text(property.title || 'Untitled Property');
+		$('#propertyLocation').text(`${property.area || ''}, ${property.districtName || ''}, ${property.stateName || ''}`);
+		$('#propertyPrice').text(`₹ ${property.price || 'N/A'}`);
+		$('#propertyBhk').text(property.bhkConfiguration || 'N/A');
+		$('#propertyDescription').text(property.description || 'No description available.');
+
+		// Status Badge handling
+		const statusText = property.constructionStatus ? property.constructionStatus.replace(/_/g, ' ') : 'N/A';
+		$('#propertyStatusText').text(statusText);
+		$('#propertyCompletion').text(property.ageOfProperty ? `Age: ${property.ageOfProperty}` : '');
+
+		// Side card details
 		$('#layoutValue').text(property.layout || 'N/A');
-		$('#ownershipValue').text(property.ownership || 'N/A');
-		$('#superBuiltupAreaValue').text(property.builtupArea || 'N/A');
-		$('#constructionStatusValue').text(property.constructionStatus || 'N/A');
+		$('#superBuiltupAreaValue').text(property.superBuiltupArea || property.builtupArea || 'N/A');
+		$('#constructionStatusValue').text(statusText);
 		$('#waterSourceValue').text(property.waterSource || 'N/A');
 		$('#floorValue').text(property.bhkConfiguration || 'N/A');
 		$('#ownershipTypeValue').text(property.ownershipType || 'N/A');
 		$('#furnishingStatusValue').text(property.furnishingStatus || 'N/A');
 
-		// Property info section
-		$('#propertyInfo').html(`
-			<h2>${property.title || 'Untitled Property'}</h2>
-			<p><strong>Price:</strong> ₹${property.price || 'N/A'}</p>
-			<p><strong>Location:</strong> ${property.area || ''}, ${property.districtName || ''}, ${property.stateName || ''}</p>
-			<p><strong>Type:</strong> ${property.propertyType || ''}</p>
-			<p><strong>BHK Configuration:</strong> ${property.bhkConfiguration || ''}</p>
-			<p><strong>Carpet Area:</strong> ${property.carpetArea || ''}</p>
-			<p><strong>Description:</strong> ${property.description || ''}</p>
-			<p><strong>Nearby Landmark:</strong> ${property.nearbyLandmark || ''}</p>
-			<p><strong>Bedrooms:</strong> ${property.noOfBedrooms || ''}</p>
-			<p><strong>Bathrooms:</strong> ${property.noOfBathroom || ''}</p>
-			<p><strong>Balconies:</strong> ${property.noOfBalconies || ''}</p>
-			<p><strong>Parking:</strong> ${property.coveredParking || 0} Covered, ${property.openParking || 0} Open</p>
-		`);
-
 		// Amenities
 		const amenitiesString = property.amenities || '';
-		const featureList = $('.feature-list');
+		const featureList = $('.feature-list-view').first(); // Target the first one (Amenities)
 		featureList.empty();
 		if (amenitiesString.trim()) {
 			const amenitiesArray = amenitiesString.split(',');
@@ -175,11 +192,10 @@ $(document).ready(function() {
 			featureList.html('<li>No amenities listed</li>');
 		}
 
-		// Nearby Landmark section
-		const landmarkList = $('.landmark-list');
-		landmarkList.empty(); // Clear existing hardcoded list
-
+		// Landmarks
 		const landmarkString = property.nearbyLandmark || '';
+		const landmarkList = $('.feature-list-view').last(); // Target the second one (Landmark)
+		landmarkList.empty();
 		if (landmarkString.trim()) {
 			const landmarkArray = landmarkString.split(',');
 			landmarkArray.forEach(item => {
@@ -189,27 +205,5 @@ $(document).ready(function() {
 		} else {
 			landmarkList.html('<li>No nearby landmarks listed</li>');
 		}
-
-
-		const photos = property.photos || [];
-		const galleryTrack = $('#galleryTrack2'); // Container div
-		galleryTrack.empty(); // Clear existing images
-
-		if (photos.length > 0) {
-			const basePath ='http://103.14.99.198:8082/PropSarthiProject/images';
-			console.log("Image Base Path:", basePath); // 🔍 log base path
-
-			photos.forEach(photo => {
-				const imgUrl = `${basePath}/${photo}`;
-				console.log("Full Image URL:", imgUrl); // 🔍 log each image URL
-				const imgElement = `<img src="${imgUrl}" alt="Property Image"
-			style="width: 100%; max-width: 250px; margin: 10px;">`;
-				galleryTrack.append(imgElement);
-			});
-		} else {
-			galleryTrack.html('<p>No images available.</p>');
-		}
-
-
 	}
 });

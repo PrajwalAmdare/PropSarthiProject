@@ -1,20 +1,33 @@
 package com.tushar.controller;
 
+import javax.servlet.http.HttpSession;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class JSPController {
 	
-	 @GetMapping({"/"})
+	 @GetMapping({"/" , "/adminLogin"})
 	  public String getLogin() {
 	    return "adminLogin";
+	  }
+	 
+	 @GetMapping({"/logout"})
+	  public String logout(HttpSession session) {
+	    session.invalidate();
+	    return "redirect:/";
 	  }
 	 
 
 	 @GetMapping({"/index"})
 	  public String getindex() {
 	    return "index";
+	  }
+	 
+	 @GetMapping({"/registration"})
+	  public String registration() {
+	    return "registration";
 	  }
 
 	 
@@ -37,8 +50,13 @@ public class JSPController {
 
 	 
 	 @GetMapping({"/advertisement"})
-	  public String profile() {
+	  public String advertisement() {
 	    return "advertisement";
+	  }
+	 
+	 @GetMapping({"/profile"})
+	  public String profile() {
+	    return "profile";
 	  }
 	 
 	 
