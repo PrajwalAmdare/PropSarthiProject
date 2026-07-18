@@ -31,6 +31,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import com.tushar.DTOs.ApiResponse;
 import com.tushar.DTOs.PropertySiteDTO;
@@ -78,9 +79,9 @@ public class PropertySiteController extends BaseControler {
 	@PostMapping(path = "/createPropertieSite/{amId}", consumes = "multipart/form-data")
 	public ResponseEntity<ApiResponse> createPropertyWithFiles(@PathVariable String amId,
 			@ModelAttribute PropertySiteRequest dto,
-			@RequestPart(value = "brochurePdf", required = false) MultipartFile brochurePdf,
-			@RequestPart(value = "reraQrCode", required = false) MultipartFile reraQrCode,
-			@RequestPart(value = "photos", required = false) List<MultipartFile> photos) {
+			@RequestParam(value = "brochurePdf", required = false) MultipartFile brochurePdf,
+			@RequestParam(value = "reraQrCode", required = false) MultipartFile reraQrCode,
+			@RequestParam(value = "photos", required = false) List<MultipartFile> photos) {
 
 		try {
 			AreaAdmin owner = areaAdminRepo.findByAmId(amId)
@@ -470,9 +471,9 @@ public class PropertySiteController extends BaseControler {
 			@PathVariable String amId,
 			@PathVariable long id,
 			@ModelAttribute PropertySiteRequest dto,
-			@RequestPart(value = "brochurePdf", required = false) MultipartFile brochurePdf,
-			@RequestPart(value = "reraQrCode", required = false) MultipartFile reraQrCode,
-			@RequestPart(value = "photos", required = false) List<MultipartFile> photos) {
+			@RequestParam(value = "brochurePdf", required = false) MultipartFile brochurePdf,
+			@RequestParam(value = "reraQrCode", required = false) MultipartFile reraQrCode,
+			@RequestParam(value = "photos", required = false) List<MultipartFile> photos) {
 
 		try {
 			PropertySite existing = propertySiteRepository.findById(id)
@@ -501,7 +502,9 @@ public class PropertySiteController extends BaseControler {
 						.filter(i -> !photos.get(i).isEmpty())
 						.mapToObj(i -> fileStorageService.storeFile(photos.get(i), "photo_" + id + "_" + (i + 1)))
 						.collect(Collectors.toList());
-				existing.setPhotos(paths);
+				if (!paths.isEmpty()) {
+					existing.setPhotos(paths);
+				}
 			}
 
 			propertySiteRepository.save(existing);
@@ -560,5 +563,315 @@ public class PropertySiteController extends BaseControler {
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
 					.body(new ApiResponse<>(false, "Error deleting property: " + ex.getMessage(), null));
 		}
+	}
+
+	@PostMapping(path = "/save", consumes = "application/json")
+	public ResponseEntity<Map<String, Object>> savePropertyDetails(
+			@RequestBody PropertySiteRequest dto,
+			@RequestParam(value = "amId", required = false) String amId) {
+		Map<String, Object> response = new HashMap<>();
+		try {
+			String targetAmId = amId;
+			if (targetAmId == null || targetAmId.isEmpty()) {
+				targetAmId = areaAdminRepo.findAll().stream()
+						.findFirst()
+						.map(AreaAdmin::getAmId)
+						.orElse(null);
+			}
+
+			if (targetAmId == null) {
+				response.put("status", "Failure");
+				response.put("message", "No AreaAdmin available in system to assign property");
+				return ResponseEntity.badRequest().body(response);
+			}
+
+			final String finalTargetAmId = targetAmId;
+			AreaAdmin owner = areaAdminRepo.findByAmId(finalTargetAmId)
+					.orElseThrow(() -> new IllegalArgumentException("AreaAdmin not found: " + finalTargetAmId));
+
+			PropertySite entity = mapDtoToEntity(dto);
+			entity.setAreaAdmin(owner);
+			entity.setIsActive(IsActive.Y);
+			entity.setCreatedBy(finalTargetAmId);
+			entity.setCreateAt(new Date());
+			entity.setUpdateAt(new Date());
+			propertySiteRepository.save(entity);
+
+			response.put("propertyId", entity.getId());
+			response.put("message", "Property saved successfully");
+			response.put("status", "Success");
+			return ResponseEntity.ok(response);
+		} catch (Exception ex) {
+			response.put("status", "Failure");
+			response.put("message", "Error: " + ex.getMessage());
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+		}
+	}
+
+	@PostMapping(path = "/uploadImages")
+	public ResponseEntity<Map<String, Object>> uploadImages(
+			@RequestParam("propertyId") long propertyId,
+			@RequestParam("files") List<MultipartFile> files) {
+		Map<String, Object> response = new HashMap<>();
+		try {
+			PropertySite entity = propertySiteRepository.findById(propertyId)
+					.orElseThrow(() -> new IllegalArgumentException("Property not found with id: " + propertyId));
+
+			List<String> paths = new ArrayList<>();
+			if (files != null && !files.isEmpty()) {
+				paths = IntStream.range(0, files.size()).filter(i -> !files.get(i).isEmpty())
+						.mapToObj(i -> fileStorageService.storeFile(files.get(i), "photo_" + propertyId + "_" + (i + 1)))
+						.collect(Collectors.toList());
+				entity.setPhotos(paths);
+				propertySiteRepository.save(entity);
+			}
+
+			response.put("propertyId", propertyId);
+			response.put("imageUrls", paths);
+			response.put("status", "Success");
+			return ResponseEntity.ok(response);
+		} catch (Exception ex) {
+			response.put("status", "Failure");
+			response.put("message", ex.getMessage());
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+		}
+	}
+
+	@PostMapping(path = "/uploadLayout")
+	public ResponseEntity<Map<String, Object>> uploadLayout(
+			@RequestParam("propertyId") long propertyId,
+			@RequestParam("file") MultipartFile file) {
+		Map<String, Object> response = new HashMap<>();
+		try {
+			PropertySite entity = propertySiteRepository.findById(propertyId)
+					.orElseThrow(() -> new IllegalArgumentException("Property not found with id: " + propertyId));
+
+			String path = "";
+			if (file != null && !file.isEmpty()) {
+				path = fileStorageService.storeFile(file, "layout_" + propertyId);
+				entity.setLayoutUrl(path);
+				propertySiteRepository.save(entity);
+			}
+
+			response.put("propertyId", propertyId);
+			response.put("layoutUrl", path);
+			response.put("status", "Success");
+			return ResponseEntity.ok(response);
+		} catch (Exception ex) {
+			response.put("status", "Failure");
+			response.put("message", ex.getMessage());
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+		}
+	}
+
+	@PostMapping(path = "/uploadReraCertificate")
+	public ResponseEntity<Map<String, Object>> uploadReraCertificate(
+			@RequestParam("propertyId") long propertyId,
+			@RequestParam("file") MultipartFile file) {
+		Map<String, Object> response = new HashMap<>();
+		try {
+			PropertySite entity = propertySiteRepository.findById(propertyId)
+					.orElseThrow(() -> new IllegalArgumentException("Property not found with id: " + propertyId));
+
+			String path = "";
+			if (file != null && !file.isEmpty()) {
+				path = fileStorageService.storeFile(file, "rera_" + propertyId);
+				entity.setReraCertificateUrl(path);
+				propertySiteRepository.save(entity);
+			}
+
+			response.put("propertyId", propertyId);
+			response.put("reraCertificateUrl", path);
+			response.put("status", "Success");
+			return ResponseEntity.ok(response);
+		} catch (Exception ex) {
+			response.put("status", "Failure");
+			response.put("message", ex.getMessage());
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+		}
+	}
+
+	@PostMapping(path = "/uploadBrochure")
+	public ResponseEntity<Map<String, Object>> uploadBrochure(
+			@RequestParam("propertyId") long propertyId,
+			@RequestParam("file") MultipartFile file) {
+		Map<String, Object> response = new HashMap<>();
+		try {
+			PropertySite entity = propertySiteRepository.findById(propertyId)
+					.orElseThrow(() -> new IllegalArgumentException("Property not found with id: " + propertyId));
+
+			String path = "";
+			if (file != null && !file.isEmpty()) {
+				path = fileStorageService.storeFile(file, "brochure_" + propertyId);
+				entity.setBrochureUrl(path);
+				propertySiteRepository.save(entity);
+			}
+
+			response.put("propertyId", propertyId);
+			response.put("brochureUrl", path);
+			response.put("status", "Success");
+			return ResponseEntity.ok(response);
+		} catch (Exception ex) {
+			response.put("status", "Failure");
+			response.put("message", ex.getMessage());
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+		}
+	}
+
+	@GetMapping(path = "/list")
+	public ResponseEntity<Map<String, Object>> listProperties(
+			@RequestParam(value = "state", required = false) String state,
+			@RequestParam(value = "district", required = false) String district,
+			@RequestParam(value = "taluka", required = false) String taluka,
+			@RequestParam(value = "village", required = false) String village,
+			@RequestParam(value = "minPrice", required = false) Double minPrice,
+			@RequestParam(value = "maxPrice", required = false) Double maxPrice,
+			@RequestParam(value = "propertyType", required = false) String propertyType,
+			@RequestParam(value = "transactionType", required = false) String transactionType,
+			@RequestParam(value = "possessionStatus", required = false) String possessionStatus,
+			@RequestParam(value = "gatedCommunity", required = false) String gatedCommunity,
+			@RequestParam(value = "priceNegotiable", required = false) String priceNegotiable,
+			@RequestParam(value = "isOwnProject", required = false) Boolean isOwnProject,
+			@RequestParam(value = "pageNumber", defaultValue = "0") int pageNumber,
+			@RequestParam(value = "pageSize", defaultValue = "10") int pageSize,
+			HttpServletRequest req) {
+
+		Map<String, Object> response = new HashMap<>();
+		try {
+			List<PropertySite> all = propertySiteRepository.findAll();
+
+			List<PropertySite> filtered = all.stream()
+					.filter(p -> state == null || state.isEmpty() || (p.getState() != null && p.getState().equalsIgnoreCase(state)))
+					.filter(p -> district == null || district.isEmpty() || (p.getDistrict() != null && p.getDistrict().equalsIgnoreCase(district)))
+					.filter(p -> taluka == null || taluka.isEmpty() || (p.getTaluka() != null && p.getTaluka().equalsIgnoreCase(taluka)))
+					.filter(p -> village == null || village.isEmpty() || (p.getVillage() != null && p.getVillage().equalsIgnoreCase(village)))
+					.filter(p -> minPrice == null || (p.getPropertyPrice() != null && p.getPropertyPrice() >= minPrice))
+					.filter(p -> maxPrice == null || (p.getPropertyPrice() != null && p.getPropertyPrice() <= maxPrice))
+					.filter(p -> propertyType == null || propertyType.isEmpty() || (p.getPropertyType() != null && p.getPropertyType().equalsIgnoreCase(propertyType)))
+					.filter(p -> transactionType == null || transactionType.isEmpty() || (p.getTransactionType() != null && p.getTransactionType().equalsIgnoreCase(transactionType)))
+					.filter(p -> possessionStatus == null || possessionStatus.isEmpty() || (p.getPossessionStatus() != null && p.getPossessionStatus().equalsIgnoreCase(possessionStatus)))
+					.filter(p -> gatedCommunity == null || gatedCommunity.isEmpty() || (p.getGatedCommunity() != null && p.getGatedCommunity().equalsIgnoreCase(gatedCommunity)))
+					.filter(p -> priceNegotiable == null || priceNegotiable.isEmpty() || (p.getPriceNegotiable() != null && p.getPriceNegotiable().equalsIgnoreCase(priceNegotiable)))
+					.filter(p -> isOwnProject == null || (p.getIsOwnProject() != null && p.getIsOwnProject().equals(isOwnProject)))
+					.collect(Collectors.toList());
+
+			int totalElements = filtered.size();
+			int totalPages = (int) Math.ceil((double) totalElements / pageSize);
+			int fromIndex = Math.min(pageNumber * pageSize, totalElements);
+			int toIndex = Math.min(fromIndex + pageSize, totalElements);
+			List<PropertySite> paginated = filtered.subList(fromIndex, toIndex);
+
+			String basePath = UrlUtils.getBaseImagePath(req);
+			List<Map<String, Object>> propertiesJson = paginated.stream().map(entity -> {
+				Map<String, Object> map = new HashMap<>();
+				map.put("propertyId", entity.getId());
+				map.put("propertyName", entity.getPropertyName() != null ? entity.getPropertyName() : entity.getTitle());
+				map.put("propertyPrice", entity.getPropertyPrice() != null ? entity.getPropertyPrice() : (entity.getPrice() != null ? Double.parseDouble(entity.getPrice()) : 0.0));
+				map.put("propertyDiscount", entity.getPropertyDiscount() != null ? entity.getPropertyDiscount() : 0.0);
+				map.put("state", entity.getState() != null ? entity.getState() : entity.getStateName());
+				map.put("district", entity.getDistrict() != null ? entity.getDistrict() : entity.getDistrictName());
+				map.put("propertyType", entity.getPropertyType());
+				
+				String firstPhoto = (entity.getPhotos() != null && !entity.getPhotos().isEmpty()) ? entity.getPhotos().get(0) : "";
+				map.put("imageUrl", firstPhoto.isEmpty() ? "" : (firstPhoto.startsWith("http") ? firstPhoto : basePath + firstPhoto));
+				map.put("isOwnProject", entity.getIsOwnProject() != null ? entity.getIsOwnProject() : false);
+				map.put("createdDate", entity.getCreateAt());
+				return map;
+			}).collect(Collectors.toList());
+
+			response.put("properties", propertiesJson);
+			response.put("totalElements", totalElements);
+			response.put("totalPages", totalPages);
+			response.put("pageNumber", pageNumber);
+			response.put("pageSize", pageSize);
+			return ResponseEntity.ok(response);
+		} catch (Exception ex) {
+			response.put("status", "Failure");
+			response.put("message", ex.getMessage());
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+		}
+	}
+
+	@GetMapping(path = "/details/{propertyId}")
+	public ResponseEntity<Map<String, Object>> getPropertyDetails(
+			@PathVariable("propertyId") long propertyId,
+			HttpServletRequest req) {
+		try {
+			PropertySite entity = propertySiteRepository.findById(propertyId)
+					.orElseThrow(() -> new IllegalArgumentException("Property not found with id: " + propertyId));
+
+			Map<String, Object> response = mapPropertyToDetailsJson(entity, req);
+			return ResponseEntity.ok(response);
+		} catch (IllegalArgumentException e) {
+			Map<String, Object> err = new HashMap<>();
+			err.put("status", "Failure");
+			err.put("message", e.getMessage());
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(err);
+		} catch (Exception ex) {
+			Map<String, Object> err = new HashMap<>();
+			err.put("status", "Failure");
+			err.put("message", ex.getMessage());
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(err);
+		}
+	}
+
+	private Map<String, Object> mapPropertyToDetailsJson(PropertySite entity, HttpServletRequest req) {
+		String basePath = UrlUtils.getBaseImagePath(req);
+		Map<String, Object> map = new HashMap<>();
+		map.put("propertyId", entity.getId());
+		map.put("propertyType", entity.getPropertyType());
+		map.put("propertyName", entity.getPropertyName() != null ? entity.getPropertyName() : entity.getTitle());
+		map.put("aboutProperty", entity.getAboutProperty() != null ? entity.getAboutProperty() : entity.getDescription());
+		map.put("propertyAddress", entity.getPropertyAddress() != null ? entity.getPropertyAddress() : entity.getLocation());
+		map.put("state", entity.getState() != null ? entity.getState() : entity.getStateName());
+		map.put("district", entity.getDistrict() != null ? entity.getDistrict() : entity.getDistrictName());
+		map.put("taluka", entity.getTaluka());
+		map.put("village", entity.getVillage());
+		map.put("latitude", entity.getLatitude() != null ? entity.getLatitude() : entity.getLat());
+		map.put("longitude", entity.getLongitude() != null ? entity.getLongitude() : entity.getLongi());
+		map.put("totalPlotArea", entity.getTotalPlotArea() != null ? entity.getTotalPlotArea() : entity.getCarpetArea());
+		map.put("reraNumber", entity.getReraNumber());
+		map.put("amenities", entity.getAmenitiesList());
+		map.put("propertyPrice", entity.getPropertyPrice() != null ? entity.getPropertyPrice() : (entity.getPrice() != null ? Double.parseDouble(entity.getPrice()) : 0.0));
+		map.put("propertyDiscount", entity.getPropertyDiscount() != null ? entity.getPropertyDiscount() : 0.0);
+		map.put("commissionType", entity.getCommissionType());
+		map.put("commissionValue", entity.getCommissionValue());
+		map.put("agentBenefits", entity.getAgentBenefits());
+		map.put("propertyStatus", entity.getPropertyStatus());
+		map.put("reraStatus", entity.getReraStatus());
+		map.put("pincode", entity.getPincode());
+		map.put("possessionStatus", entity.getPossessionStatus());
+		map.put("transactionType", entity.getTransactionType());
+		map.put("furnishing", entity.getFurnishing());
+		map.put("boundaryWall", entity.getBoundaryWall());
+		map.put("gatedCommunity", entity.getGatedCommunity());
+		map.put("constructionAge", entity.getConstructionAge());
+		map.put("facing", entity.getFacing());
+		map.put("overlooking", entity.getOverlooking());
+		map.put("priceNegotiable", entity.getPriceNegotiable());
+		map.put("khataNumber", entity.getKhataNumber());
+		map.put("isOwnProject", entity.getIsOwnProject() != null ? entity.getIsOwnProject() : false);
+		map.put("numberOfPlots", entity.getNumberOfPlots());
+
+		List<String> imageUrls = new ArrayList<>();
+		if (entity.getPhotos() != null) {
+			for (String photo : entity.getPhotos()) {
+				imageUrls.add(photo.startsWith("http") ? photo : basePath + photo);
+			}
+		}
+		map.put("imageUrls", imageUrls);
+
+		String lUrl = entity.getLayoutUrl();
+		map.put("layoutUrl", lUrl == null || lUrl.isEmpty() ? "" : (lUrl.startsWith("http") ? lUrl : basePath + lUrl));
+
+		String rUrl = entity.getReraCertificateUrl();
+		map.put("reraCertificateUrl", rUrl == null || rUrl.isEmpty() ? "" : (rUrl.startsWith("http") ? rUrl : basePath + rUrl));
+
+		String bUrl = entity.getBrochureUrl();
+		map.put("brochureUrl", bUrl == null || bUrl.isEmpty() ? "" : (bUrl.startsWith("http") ? bUrl : basePath + bUrl));
+
+		map.put("createdDate", entity.getCreateAt());
+		map.put("lastModifiedDate", entity.getUpdateAt());
+		return map;
 	}
 }

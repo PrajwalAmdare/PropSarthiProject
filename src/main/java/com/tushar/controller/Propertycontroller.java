@@ -27,15 +27,6 @@ public class Propertycontroller extends BaseControler{
 	public ResponseEntity<String> healthCheck() {
 		return ResponseEntity.ok("API is UP - Version 1.2");
 	}
-
-	@GetMapping("/listAllInfo")
-	public ResponseEntity<Map<String, Object>> listAllInfo() {
-		Map<String, Object> info = new HashMap<>();
-		info.put("current_db", jdbcTemplate.queryForObject("SELECT DATABASE()", String.class));
-		info.put("all_databases", jdbcTemplate.queryForList("SHOW DATABASES", String.class));
-		info.put("tables_in_current_db", jdbcTemplate.queryForList("SHOW TABLES", String.class));
-		return ResponseEntity.ok(info);
-	}
 	
 	@GetMapping("/PropertyTypeList")
 	public ResponseEntity<Map> getPropertyType(){
