@@ -29,15 +29,19 @@ This document serves as the official response to the **Application Handover Chec
 
 ## Environment
 - [x] **Development environment details**:
-  - Language: Java 8 (1.8)
-  - Framework: Spring Boot 2.5.4
-  - Port: `8082` (Context Path: `/PropSarthiProject`)
-  - DB: MySQL 5.5+
+  - **Backend**:
+    - Language: Java 8 (1.8)
+    - Framework: Spring Boot 2.5.4
+    - Port: `8082` (Context Path: `/PropSarthiProject`)
+    - DB: MySQL 5.5+
+  - **Frontend**:
+    - Framework: Flutter
+    - Language: Dart
+    - Font: Poppins
 - [ ] **Test/UAT environment details**: Pending specific server allocation.
 - [ ] **Production environment details**: Pending specific server allocation.
 - [x] **Environment variables documented**: All required properties are in `application.properties`, notably:
   - Database URL: `jdbc:mysql://103.14.99.198:3306/PropSarthiAppDB?serverTimezone=UTC`
-  - Firebase Key: `fcm.server-key`
 
 ## Database
 - [ ] **Database backup provided**: Currently relying on live DB at `103.14.99.198:3306/PropSarthiAppDB`. DB SQL export can be provided upon request.
@@ -54,14 +58,14 @@ This document serves as the official response to the **Application Handover Chec
 - [ ] **Email service**: Not specifically detailed in current config.
 - [x] **SMS service**: OTP generation logic is implemented (`/SendOTP`, `/VerifyOTPandLogin`).
 - [ ] **External APIs**: Uses external database connection.
-- [x] **Authentication/SSO**: Uses OTP-based login and Email/Password fallback. Uses Firebase Admin SDK for Push Notifications.
+- [x] **Authentication/SSO**: Uses OTP-based login and Email/Password fallback.
 
 ## Access
 - [x] **Git access**: Administered via GitHub (`PrajwalAmdare/PropertyProject`).
 - [ ] **Server access**: Please reach out for hosting credentials.
 - [ ] **Cloud access**: N/A
 - [x] **Database access**: Connection string is available in `application.properties`.
-- [x] **API keys transferred securely**: FCM Server Key is defined in properties.
+- [x] **API keys transferred securely**: All necessary keys are defined in properties.
 
 ## Testing
 - [x] **Test cases shared**: Example controller tests available (e.g., `src/test/java/com/tushar/controller/PropertySiteControllerTest.java`).
@@ -93,66 +97,100 @@ This document serves as the official response to the **Application Handover Chec
 ---
 
 ## Appendix A: Frontend Views (JSP Pages) Detailed Overview
-The web application provides an administrative panel rendered via Spring MVC and JSP. Below are the primary frontend routes mapped in `JSPController`:
+The web application provides an administrative panel rendered via Spring MVC and JSP. Below are all frontend routes mapped in `JSPController`:
 
 | URL Route | View Rendered (JSP) | Description / Purpose |
 | :--- | :--- | :--- |
-| `/` or `/adminLogin` | `adminLogin.jsp` | The initial login page for system administrators. |
+| `/`, `/adminLogin` | `adminLogin.jsp` | The initial login page for system administrators. |
 | `/logout` | (Redirects to `/`) | Invalidates the user session and redirects to login. |
 | `/index` | `index.jsp` | The main administrative dashboard providing high-level metrics. |
 | `/registration` | `registration.jsp` | Page to handle the registration of new administrative staff or users. |
 | `/agent` | `agent.jsp` | Administrative view to list, manage, and verify Agent Users (Channel Partners). |
-| `/viewagent` | `viewagent.jsp` | Detailed profile view for a specific Agent User. |
-| `/customer`, `/customerData` | `customer.jsp`, `customerData.jsp` | Administrative views to manage and inspect registered Customers. |
-| `/property` | `property.jsp` | A comprehensive table view to manage all property listings on the platform. |
-| `/viewproperty` | `viewproperty.jsp` | Detailed single-property inspection page (images, amenities, pricing). |
-| `/soldProperties` | `soldProperties.jsp` | View containing historical data of properties marked as sold. |
-| `/propertyInquiries`, `viewenquiry` | `propertyInquiries.jsp`, `viewenquiry.jsp` | Interface to view direct inquiries made by customers on specific properties. |
-| `/viewleads` | `viewleads.jsp` | Dashboard to oversee lead progression, statuses, and agent pipelines. |
-| `/advertisement` | `advertisement.jsp` | Interface to upload and manage promotional banners for the mobile/web app. |
+| `/customer` | `customer.jsp` | Administrative view for customer management overview. |
+| `/customerData` | `customerData.jsp` | Detailed administrative view to inspect registered Customers data. |
+| `/advertisement` | `advertisement.jsp` | Interface to upload and manage promotional banners. |
 | `/profile` | `profile.jsp` | The currently logged-in administrator's profile and settings page. |
-| `/pendingAreaMaster`, `/propSarthiAreaMaster`, `/viewPendingAreaMaster`, `/viewPropSarthiAreaMaster` | (Various Area Master JSPs) | Interfaces for managing the Location/Area Hierarchy (States, Districts, sub-areas). |
+| `/property` | `property.jsp` | A comprehensive table view to manage all property listings on the platform. |
+| `/propertyInquiries` | `propertyInquiries.jsp` | Interface to view inquiries made by customers on specific properties. |
+| `/soldProperties` | `soldProperties.jsp` | View containing historical data of properties marked as sold. |
+| `/viewproperty` | `viewproperty.jsp` | Detailed single-property inspection page. |
+| `/viewagent` | `viewagent.jsp` | Detailed profile view for a specific Agent User. |
+| `/viewleads` | `viewleads.jsp` | Dashboard to oversee lead progression, statuses, and agent pipelines. |
+| `/pendingAreaMaster` | `pendingAreaMaster.jsp` | Interface for managing pending Location/Area Master approvals. |
+| `/propSarthiAreaMaster` | `propSarthiAreaMaster.jsp` | Interface for managing PropSarthi Area Master data. |
+| `/viewPendingAreaMaster` | `viewPendingAreaMaster.jsp` | Interface to view pending Area Master records in detail. |
+| `/viewPropSarthiAreaMaster`| `viewPropSarthiAreaMaster.jsp` | Detailed view for PropSarthi Area Master records. |
+| `/viewenquiry` | `viewenquiry.jsp` | Interface to view direct inquiries made by customers in detail. |
 
 ---
 
 ## Appendix B: REST API Endpoints Overview
-Below is a high-level summary of the core REST APIs powering the mobile/frontend clients. For the absolute full list of endpoints (including all GET parameters and JSON bodies), please import the provided Postman Collection or access the **Swagger UI** at `/PropSarthiProject/swagger-ui.html`.
+Below is a detailed list of the core REST APIs mapped in the application's controllers.
 
-### 1. `AgentUserController` (`/api/AgentUser`)
-- **POST `/sendOtpForRegistration` & `/verifyOtpForRegistration`**: Generates and validates OTPs for new agents.
-- **POST `/SignUp`**: Multipart form data endpoint capturing agent details, RERA docs, Aadhar, and Pan card images.
-- **POST `/SendOTP` & `/VerifyOTPandLogin`**: Secure mobile login via OTP.
-- **POST `/Login/Email`**: Fallback login using email and password.
-- **GET `/getAgentsByStatusAndLocation/{status}/{state}/{district}`**: Fetch agents based on active status and geographical region.
-- **PUT `/updateAgentDetails`**: Allows an agent to update their profile and uploaded documents.
+### 1. `BannerController` (`/api/Banner`)
+- **POST `/saveBannerImage`**: Uploads a new promotional banner image.
+- **GET `/getAllBannerImages`**: Retrieves a list of all active banners.
+- **DELETE `/deleteBannerImage/{id}`**: Deletes a specific banner image by ID.
 
-### 2. `CustomerController` (`/api/Customer`)
-- **POST `/SignUp`**: Registers a new customer looking to buy/rent properties.
-- **POST `/SendOTP` & `/VerifyOTPandLogin`**: Secure customer login.
-- **GET `/AllUser`**: Retrieves a list of all registered customers for admin dashboards.
+### 2. `Propertycontroller` (`/api/master`) - Configuration Master APIs
+- **GET `/health`**: Health check endpoint for the property service.
+- **GET `/PropertyTypeList`**: Returns valid property types (e.g. Residential, Commercial).
+- **GET `/AmenitiesList`**: Returns a standardized list of amenities.
+- **GET `/AllConstructionStatusList`**: Returns valid construction statuses (e.g. Ready to Move).
+- **GET `/FurnishingStatusList`**: Returns valid furnishing statuses.
+- **GET `/BHKConfiguration`**: Returns available BHK configurations.
 
-### 3. `PropertySiteController` (`/api/PropertySite`)
-- **POST `/addPropertySite`**: Extensive multipart endpoint allowing Agents/Admins to add new properties along with property photos, layout URLs, and brochures.
-- **GET `/getAllPropertySites`**: Fetches all active property listings.
-- **GET `/searchPropertySites`**: Advanced filtering endpoint (by location, price range, BHK, and property type).
-- **PUT `/updatePropertySite/{id}`**: Modifies existing property details.
-- **DELETE `/deletePropertySite/{id}`**: Removes a property from the listings.
-- **POST `/{cId}/favorites/{propertyId}`**: Adds a specific property to a customer's favorite list.
+### 3. `PropertySiteController` (`/api/propertieSite`)
+- **GET `/states`**: Retrieves all available states.
+- **GET `/districts/{stateId}`**: Retrieves districts within a given state.
+- **GET `/getAllStatesFromPropertySite`**: Retrieves a distinct list of states from existing property sites.
+- **GET `/getDistrictsByStateFromPropertySite/{stateName}`**: Retrieves districts by state name from existing property sites.
+- **POST `/createPropertieSite/{amId}`**: Creates a property site for a specific area admin with uploaded files.
+- **POST `/save`**: Saves base property details.
+- **POST `/uploadImages`**, **`/uploadLayout`**, **`/uploadReraCertificate`**, **`/uploadBrochure`**: Upload specific documents and media for a property.
+- **GET `/GetpropertyByStatusStateAndDistrictForDashboard`**: Filters properties based on status, state, and district for the dashboard.
+- **GET `/searchPropertyByStatusStateDistrictAndSearchkeywordForDashboard`**: Advanced dashboard property search with a keyword.
+- **GET `/filterPropertyByDashboard`**: Specific dashboard property filters.
+- **GET `/getPropertiesByAreaAdmin/{areaAdminId}`**: Retrieves properties managed by a specific area admin.
+- **GET `/AllProperties`**, **`/list`**: Fetches all property listings.
+- **GET `/AllSiteList/isActive/{flag}`**: Fetches property sites based on their active flag.
+- **GET `/GetById/{id}`**, **`/details/{propertyId}`**: Fetches full details for a specific property.
+- **GET `/countPropertiesByAreaAdmin/{amId}`**, **`/countAllProperties`**, **`/countAllSoldProperties/{status}`**: Provides counts and metrics for dashboard analytics.
+- **PUT `/UpdateisActive/{flag}`**: Updates the active status of a property.
+- **PUT `/updatePropertyStatus/{Id}`**: Updates general property status.
+- **PUT `/markPropertyAsSold/{amId}/{Id}`**: Marks a specific property as sold.
+- **PUT `/updatePropertieSite/{amId}/{id}`**: Modifies existing property details including files.
+- **DELETE `/deletePropertySite/{id}`**: Deletes a property site listing.
 
 ### 4. `LeadsController` (`/api/Leads`)
-- **POST `/createLead`**: Creates a new lead in the pipeline for an agent.
-- **GET `/getLeadsByAgentId/{agentId}`**: Retrieves all active leads assigned to a specific agent.
-- **PUT `/updateLeadStatus/{leadId}`**: Moves a lead through the sales pipeline (e.g., Contacted, Interested, Closed).
+- **POST `/saveLead`**: Converts an inquiry to a lead.
+- **POST `/saveOwnLead`**: Saves a self-generated lead for an agent.
+- **GET `/getLeadsByAssingByAndStatus/{assingBy}/{status}`**: Retrieves leads assigned by a user under a specific status.
+- **GET `/getLeadsByAreaAdmin`**: Retrieves leads scoped to an area admin.
+- **GET `/getLeadsByAgentCpIdAndStatus`**: Retrieves leads scoped to a specific agent and status.
+- **GET `/getOwnLeadByAgent`**, **`/getOwnLeadByAreaAdmin`**, **`/getAllOwnLeads`**: Fetches self-generated leads based on role.
+- **GET `/countByAgent/{cpId}`**, **`/countByAgentAndStatus`**, **`/countAllLeads`**: Dashboard metrics for leads.
+- **PUT `/updateLeadStatus/{leadId}`**: Updates a lead's status in the pipeline.
+- **POST `/{leadId}/saveNotes`**: Appends notes/visit details to a specific lead.
+- **GET `/notesByLead/{leadId}`**, **`/notesByLeadAndVisitType`**: Retrieves history of notes for a lead.
 
-### 5. `AdminController` & `AreaAdminController` (`/api/Admin`, `/api/AreaAdmin`)
-- **POST `/SendOTP` & `/VerifyOTPandLogin`**: Authentication for high-level and regional administrators.
-- **GET `/AllUser`**: Global user overview.
+### 5. `CustomerController` (`/api/Customer`)
+- **POST `/sendOtpForRegistration`**, **`/verifyOtpForRegistration`**, **`/SignUp`**: Registration flow for new customers.
+- **POST `/SendOTP`**, **`/VerifyOTPandLogin`**: Authentication flow via OTP.
+- **PUT `/UpdateCustomer/{pcid}`**: Updates customer profile information.
+- **GET `/GetByCId/{cId}`**: Fetches a customer by their unique ID.
+- **GET `/CustomersList`**: Retrieves a complete list of customers.
+- **POST `/{cId}/favorites/{propertyId}`**, **`DELETE` `/{cId}/favorites/{propertyId}`**, **GET `/{cId}/favorites`**: Manage a customer's favorite properties.
+- **POST `/createInquiry/{customerId}/{propertyId}`**: Generates a new inquiry for a property.
+- **GET `/getInquiriesByPropertyId/{propertyId}`**, **`/getInquiriesByCustomerId/{cId}`**, **`/GetInquiryById/{id}`**, **`/inquiriesByAreaAdminAmId/{areaAdminAmId}/{isActive}`**, **`/getInquiriesByStateDistrict/{stateName}/{districtName}`**: Search, filter, and fetch inquiries.
+- **GET `/countInquiriesByAreaAdmin/{amId}`**, **`/countAllInquiries`**: Analytical counts for inquiries.
 
-### 6. `BannerController` (`/api/Banner`)
-- **POST `/addBanner`**: Uploads a new promotional image.
-- **GET `/getAllBanners`**: Retrieves a list of active banners to be displayed on the application's homepage.
+### 6. `AreaAdminController` (`/api/AreaAdmin`)
+- **POST `/sendOtpForRegistration`**, **`/verifyOtpForRegistration`**, **`/SignUp`**: Registration flow for Area Admins.
+- **POST `/SendOTP`**, **`/VerifyOTPandLogin`**: Authentication flow via mobile/OTP.
+- **POST `/Login/Email`**: Authentication fallback via Email.
 
-### 7. Core Configuration Controllers (`Propertycontroller`)
-- **GET `/PropertyTypeList`**: Returns valid property types (Residential, Commercial, etc.).
-- **GET `/AmenitiesList`**: Returns a standardized list of amenities for property tagging.
-- **GET `/AllConstructionStatusList`**: Returns valid statuses (Ready to Move, Under Construction).
+### 7. `imageController` (File serving APIs)
+- **GET `/downloadFile/{fileName:.+}`**: Endpoint to download attached files.
+- **GET `/file/{fileName:.+}`**: Endpoint to view general files.
+- **GET `/images/{fileName:.+}`**: Endpoint to serve property/banner images directly.

@@ -24,14 +24,14 @@ import com.tushar.services.AreaAdminServices;
 import com.tushar.services.BannerService;
 import com.tushar.services.CustomerServices;
 import com.tushar.services.LeadHistoryServices;
-import com.tushar.services.NotificationService;
+
 import com.tushar.services.OtpService;
 import com.tushar.services.PropertySiteService;
 
 public class BaseControler {
 	
 
-	@Autowired  NotificationService notificationService;   
+
 	
     @Autowired	AdminServices adminServices;
 	
