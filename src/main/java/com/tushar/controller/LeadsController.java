@@ -90,18 +90,7 @@ public class LeadsController extends BaseControler {
 		lead.setUpdatedAt(LocalDateTime.now());
 		Lead updatedLead = leadsRepo.save(lead);
 
-		// ✅ Notify Admin and Agent about the status change
-		try {
-			String agentToken = (updatedLead.getAssignedAgent() != null) ? updatedLead.getAssignedAgent().getFcmToken() : null;
-			String adminToken = null;
-			if (updatedLead.getAssingBy() != null) {
-				adminToken = areaAdminRepo.findByAmId(updatedLead.getAssingBy())
-						.map(com.tushar.Model.AreaAdmin::getFcmToken).orElse(null);
-			}
-			notificationService.notifyLeadStatusChanged(adminToken, agentToken, leadId, status.name());
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+
 
 		return ResponseEntity
 				.ok(new ApiResponse<>(true, "Lead status updated successfully", LeadDTO.fromEntity(updatedLead)));

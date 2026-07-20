@@ -111,23 +111,7 @@ public class PropertySiteController extends BaseControler {
 			propertySiteRepository.save(entity); // second save (files)
 			propertySiteRepository.updateCreateDate(id);
 
-			// ---------- FCM: property uploaded notification to Area Admin ----------
-			try {
-				String areaAdminToken = owner.getFcmToken(); // adjust getter name
-				if (areaAdminToken != null && !areaAdminToken.isEmpty()) {
-					String title = entity.getTitle() != null
-							? entity.getTitle()
-							: "New Property";
 
-					notificationService.notifyPropertyUploaded(
-							areaAdminToken,
-							entity.getId(),
-							title);
-				}
-			} catch (Exception pushEx) {
-				// log only; do not break main flow
-				pushEx.printStackTrace();
-			}
 
 			Map<String, Object> payload = new HashMap<>();
 			payload.put("id", id);
@@ -442,18 +426,7 @@ public class PropertySiteController extends BaseControler {
 		prop.setUpdatedBy(adminId);
 		propertySiteRepository.save(prop);
 
-		// ✅ Notify Area Admin
-		try {
-			if (prop.getAreaAdmin() != null && prop.getAreaAdmin().getFcmToken() != null) {
-				if (status == IsActive.N) {
-					notificationService.notifyPropertySold(prop.getAreaAdmin().getFcmToken(), Id, "Confirmed");
-				} else if (status == IsActive.Y) {
-					notificationService.notifyPropertyUploaded(prop.getAreaAdmin().getFcmToken(), Id, prop.getTitle());
-				}
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+
 
 		String message = status == IsActive.Y ? "property is verified" : "Property is blocked/Sold";
 		return ResponseEntity.ok(new ApiResponse<>(true, message, null));
